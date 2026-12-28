@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="SLPO">
+    <Package name="Core">
+        <Key ID="STR_SLPO_CAT_CABIN">
+            <Original>Cabin</Original>
+            <English>Cabin</English>
+        </Key>
+        <Key ID="STR_SLPO_CAT_DIAGNOSTICS">
+            <Original>Diagnostics</Original>
+            <English>Diagnostics</English>
+        </Key>
+        <Key ID="STR_SLPO_CAT_EXIT">
+            <Original>Exit</Original>
+            <English>Exit</English>
+        </Key>
+        <Key ID="STR_SLPO_CAT_PRESENTATION">
+            <Original>Presentation</Original>
+            <English>Presentation</English>
+        </Key>
+        <Key ID="STR_SLPO_CAT_SIGNALS">
+            <Original>Signals</Original>
+            <English>Signals</English>
+        </Key>
+        <Key ID="STR_SLPO_CAT_STATIONS">
+            <Original>Stations</Original>
+            <English>Stations</English>
+        </Key>
+        <Key ID="STR_SLPO_CLOSE">
+            <Original>Close jump door</Original>
+            <English>Close jump door</English>
+        </Key>
+        <Key ID="STR_SLPO_DENIED">
+            <Original>Check your position, the door and the jump light.</Original>
+            <English>Check your position, the door and the jump light.</English>
+        </Key>
+        <Key ID="STR_SLPO_GIVE">
+            <Original>Relinquish station</Original>
+            <English>Relinquish station</English>
+        </Key>
+        <Key ID="STR_SLPO_GREEN">
+            <Original>Green light</Original>
+            <English>Green light</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_CONTROLRANGE">
+            <Original>Maximum horizontal distance to the assigned aft station for controls and lean.</Original>
+            <English>Maximum horizontal distance to the assigned aft station for controls and lean.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_DEBUG">
+            <Original>Record role-neutral transition and deployment timings in the local RPT.</Original>
+            <English>Record role-neutral transition and deployment timings in the local RPT.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_DELAY">
+            <Original>Time from confirmed physical separation to the native open action. Captured at commitment.</Original>
+            <English>Time from confirmed physical separation to the native open action. Captured at commitment.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_DETAIL">
+            <Original>Segment count for the moving strap.</Original>
+            <English>Segment count for the moving strap.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_FEEDBACK">
+            <Original>Brief notice when the jump key cannot be used in a supported aircraft.</Original>
+            <English>Brief notice when the jump key cannot be used in a supported aircraft.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_HOLD">
+            <Original>Release the lean key to come inside. Off selects toggle. The action menu always uses Lean outside and Return inside.</Original>
+            <English>Release the lean key to come inside. Off selects toggle. The action menu always uses Lean outside and Return inside.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_HOOKRANGE">
+            <Original>Distance from upper pack to cable for Hook On, capped by working span.</Original>
+            <English>Distance from upper pack to cable for Hook On, capped by working span.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_JUMPRANGE">
+            <Original>Horizontal tolerance at the first position or the assigned aft station.</Original>
+            <English>Horizontal tolerance at the first position or the assigned aft station.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_LIGHT">
+            <Original>Local illumination. Fixture colour always follows server permission.</Original>
+            <English>Local illumination. Fixture colour always follows server permission.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_LIMIT">
+            <Original>Restrict movement to the connected cable side and available length.</Original>
+            <English>Restrict movement to the connected cable side and available length.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_MODE">
+            <Original>Independent sides, either master controls both, or two fresh votes. Changing mode resets both to red.</Original>
+            <English>Independent sides, either master controls both, or two fresh votes. Changing mode resets both to red.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_PACE">
+            <Original>Maximum deck-relative pace before weight adjustment.</Original>
+            <English>Maximum deck-relative pace before weight adjustment.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_PACKS">
+            <Original>Extra native main backpacks, separated by commas. B_Parachute and detected JH mains work automatically. Reserves and ordinary bags are excluded.</Original>
+            <English>Extra native main backpacks, separated by commas. B_Parachute and detected JH mains work automatically. Reserves and ordinary bags are excluded.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_RANGE">
+            <Original>Build local props within this distance of the aircraft.</Original>
+            <English>Build local props within this distance of the aircraft.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_REACH">
+            <Original>Effective pack-to-cable working span, including height. The rest remains stowed.</Original>
+            <English>Effective pack-to-cable working span, including height. The rest remains stowed.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_SEATRANGE">
+            <Original>Search radius for the closest vacant passenger place.</Original>
+            <English>Search radius for the closest vacant passenger place.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_STATIONRANGE">
+            <Original>Stand within this distance of a free station, aft of the door. Limited by station reach.</Original>
+            <English>Stand within this distance of a free station, aft of the door. Limited by station reach.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_STRICT">
+            <Original>Block ordinary exits on red. Off gives procedural enforcement. Local jumpmasters are exempt.</Original>
+            <English>Block ordinary exits on red. Off gives procedural enforcement. Local jumpmasters are exempt.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_VIEWWALK">
+            <Original>Walk toward your view. During free look, or with this setting off, move relative to your body.</Original>
+            <English>Walk toward your view. During free look, or with this setting off, move relative to your body.</English>
+        </Key>
+        <Key ID="STR_SLPO_HOOK">
+            <Original>Hook On</Original>
+            <English>Hook On</English>
+        </Key>
+        <Key ID="STR_SLPO_INSIDE">
+            <Original>Return inside</Original>
+            <English>Return inside</English>
+        </Key>
+        <Key ID="STR_SLPO_JUMP">
+            <Original>Jump</Original>
+            <English>Jump</English>
+        </Key>
+        <Key ID="STR_SLPO_LEAN">
+            <Original>Brace at door</Original>
+            <English>Brace at door</English>
+        </Key>
+        <Key ID="STR_SLPO_LEAN_OUTSIDE">
+            <Original>Lean outside</Original>
+            <English>Lean outside</English>
+        </Key>
+        <Key ID="STR_SLPO_LEFT">
+            <Original>Assume left jumpmaster</Original>
+            <English>Assume left jumpmaster</English>
+        </Key>
+        <Key ID="STR_SLPO_OFF">
+            <Original>Unhook</Original>
+            <English>Unhook</English>
+        </Key>
+        <Key ID="STR_SLPO_OPEN">
+            <Original>Open jump door</Original>
+            <English>Open jump door</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_CONTROLRANGE">
+            <Original>Station reach (m)</Original>
+            <English>Station reach (m)</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_DEBUG">
+            <Original>Log release times</Original>
+            <English>Log release times</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_DELAY">
+            <Original>Opening delay (s)</Original>
+            <English>Opening delay (s)</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_DETAIL">
+            <Original>Webbing detail</Original>
+            <English>Webbing detail</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_FEEDBACK">
+            <Original>Show blocked jump hint</Original>
+            <English>Show blocked jump hint</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_HOLD">
+            <Original>Hold to lean</Original>
+            <English>Hold to lean</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_HOOKRANGE">
+            <Original>Hook range (m)</Original>
+            <English>Hook range (m)</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_JUMPRANGE">
+            <Original>Jump radius (m)</Original>
+            <English>Jump radius (m)</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_LIGHT">
+            <Original>Lamp spill</Original>
+            <English>Lamp spill</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_LIMIT">
+            <Original>Limit travel after hookup</Original>
+            <English>Limit travel after hookup</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_MODE">
+            <Original>Coordination</Original>
+            <English>Coordination</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_PACE">
+            <Original>Walking speed (m/s)</Original>
+            <English>Walking speed (m/s)</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_PACKS">
+            <Original>Other native parachute classes</Original>
+            <English>Other native parachute classes</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_RANGE">
+            <Original>Cabin detail range (m)</Original>
+            <English>Cabin detail range (m)</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_REACH">
+            <Original>Unstowed length (m)</Original>
+            <English>Unstowed length (m)</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_SEATRANGE">
+            <Original>Reseat distance (m)</Original>
+            <English>Reseat distance (m)</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_STATIONRANGE">
+            <Original>Take station radius (m)</Original>
+            <English>Take station radius (m)</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_STRICT">
+            <Original>Strict red light</Original>
+            <English>Strict red light</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_VIEWWALK">
+            <Original>Walk in view direction</Original>
+            <English>Walk in view direction</English>
+        </Key>
+        <Key ID="STR_SLPO_RED">
+            <Original>Red light</Original>
+            <English>Red light</English>
+        </Key>
+        <Key ID="STR_SLPO_RIGHT">
+            <Original>Assume right jumpmaster</Original>
+            <English>Assume right jumpmaster</English>
+        </Key>
+        <Key ID="STR_SLPO_SIT">
+            <Original>Return to seat</Original>
+            <English>Return to seat</English>
+        </Key>
+        <Key ID="STR_SLPO_STAND">
+            <Original>Stand</Original>
+            <English>Stand</English>
+        </Key>
+        <Key ID="STR_SLPO_TITLE">
+            <Original>Static Line</Original>
+            <English>Static Line</English>
+        </Key>
+    </Package>
+</Project>

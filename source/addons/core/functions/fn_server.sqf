@@ -1,0 +1,136 @@
+// Server PFH. Keep only active aircraft. Clean invalid rows before processing new claims.
+if (!isServer || {isRemoteExecuted}) exitWith {};
+private _world = localNamespace getVariable "SLPO_world";
+private _now = diag_tickTime;
+// A client can vanish after commitment, before locality returns. A deletion
+// request only starts removal. Keep the original references until Arma has
+// actually cleared every object. A retired chain never enters a new trip.
+private _retired = localNamespace getVariable ["SLPO_retired",[]];
+for "_i" from (count _retired - 1) to 0 step -1 do {
+    private _job = _retired # _i;
+    _job params ["_body","_pair","_time",["_tries",0]];
+    if ((_pair findIf {!isNull _x}) < 0) then {
+        _retired deleteAt _i;
+    } else {
+        if (_now >= _time) then {
+            private _place = _pair # 2;
+            if (!isNull _place && {!isNull _body} && {objectParent _body == _place} && {local _body} && {!alive _body || {isNull attachedTo (_pair # 0)}}) then {
+                moveOut _body;
+            };
+            // Ordinary release and recovery own the passenger. Never destroy
+            // a carrier, or any of its parents, while anybody occupies it.
+            if (isNull _place || {crew _place isEqualTo []}) then {
+                private _axis = _pair # 3;
+                // The only simple object handed to a client during play.
+                // Request it back once the carrier is empty. Do not change
+                // ownership of the aircraft, passenger, group or equipment.
+                if (!isNull _axis && {!local _axis} && {isSimpleObject _axis} && {_tries < 3}) then {
+                    _axis setOwner clientOwner;
+                };
+                {
+                    private _part = _pair # _x;
+                    if (!isNull _part && {local _part || {_tries >= 2}}) then {deleteVehicle _part};
+                } forEach [2,3,1,0];
+                if (SLPO_debug && {_tries in [1,3,6]}) then {
+                    diag_log format ["[SLPO] retirement retry %1 owners %2",_tries,_pair apply {if (isNull _x) then {-1} else {owner _x}}];
+                };
+                _job set [3,_tries+1];
+                _job set [2,_now+([0.20,0.45,1,2,4] # (4 min _tries))];
+            };
+        };
+    };
+};
+// Follow an abandoned passenger only until the handoff, the next trip or
+// a safe recovery on the authority that now controls the passenger.
+private _returns = localNamespace getVariable ["SLPO_returns",[]];
+for "_i" from (count _returns - 1) to 0 step -1 do {
+    (_returns # _i) params ["_u","_a"];
+    if (isNull _u || {isNull _a} || {([_u] call SLPO_fnc_plane) != _a} || {(_u getVariable ["SLPO_trip",[]]) isNotEqualTo []}) then {
+        _returns deleteAt _i;
+    } else {
+        if (local _u && {!isPlayer _u}) then {
+            [_u,_a] call SLPO_fnc_recover;
+            _returns deleteAt _i;
+        };
+    };
+};
+for "_fi" from (count _world - 1) to 0 step -1 do {
+    private _f = _world # _fi;
+    _f params ["_a","_b","_rows","_locks"];
+    private _roles = _b # 0;
+    private _dirty = false;
+    if ((_b # 4) != SLPO_mode) then {
+        _b set [4,SLPO_mode]; _b set [1,[false,false]]; _b set [2,[false,false]]; _dirty = true;
+    };
+    {
+        _x params ["_until","_goal"];
+        private _actual = [_a,_forEachIndex] call SLPO_fnc_phase;
+        if (_until > 0 && {_now > _until || {_goal >= 0 && {_actual == _goal}}}) then {
+            _locks set [_forEachIndex,[0,-1]]; _dirty = true;
+        };
+        // A deleted actor may already compare equal to objNull. Invalidate its vote too.
+        if (isNull (_roles # _forEachIndex) && {(_b # 2) # _forEachIndex}) then {
+            [_f,_forEachIndex] call SLPO_fnc_clear; _dirty = true;
+        };
+    } forEach _locks;
+    for "_i" from (count _rows - 1) to 0 step -1 do {
+        private _r = _rows # _i;
+        _r params ["_u","_stage","_p","","_hook","_bag","","","_side","","_since","","_peer","_object"];
+        private _age = _now - _since;
+        private _lost = !alive _a || {!alive _u} || {isMultiplayer && {owner _u != _peer}} ||
+            {lifeState _u == "INCAPACITATED"} || {_u getVariable ["ACE_isUnconscious",false]} ||
+            {_stage == 0 && {[_u,_a] call SLPO_fnc_seat < 1}} ||
+            {_stage in [1,2] && {_age > 2.4} && {([_u] call SLPO_fnc_plane) != _a}} ||
+            {_stage >= 3 && {_age > 4}};
+        if (_lost) then {
+            private _role = _roles find _u;
+            if (_role >= 0 && {!isNull _u}) then {[_f,_role] call SLPO_fnc_clear};
+            if (isNull _u) then {
+                {if (isNull _x) then {[_f,_forEachIndex] call SLPO_fnc_clear}} forEach _roles;
+            };
+            if (!isNull _u && {!isNull _a} && {([_u] call SLPO_fnc_plane) == _a}) then {
+                if (local _u && {!isPlayer _u}) then {
+                    [_u,_a] call SLPO_fnc_recover;
+                } else {
+                    _returns pushBackUnique [_u,_a];
+                    localNamespace setVariable ["SLPO_returns",_returns];
+                };
+            };
+            [_f,_r,true] call SLPO_fnc_publish;
+        } else {
+            if (_stage > 0 && {!local _u}) then {[_u,_a] call SLPO_fnc_observe};
+            // Retain the ownership handoff for the zero-offset pivot.
+            // The server owns the stance target and both position links.
+            private _handoff = _r param [15,[]];
+            if (count _handoff == 2 && {_stage in [1,2]} && {_now >= _handoff # 0}) then {
+                private _pair = _r # 14;
+                private _axis = _pair # 3;
+                if (isNull _axis || {local _u} || {owner _axis == _peer} || {_handoff # 1 >= 3}) then {
+                    _r set [15,[]];
+                } else {
+                    if (objectParent _u == _pair # 2 && {attachedTo _axis == _pair # 1}) then {
+                        private _sent = _axis setOwner _peer;
+                        _r set [15,[_now+0.55,(_handoff # 1)+1]];
+                        if (SLPO_debug) then {diag_log format ["[SLPO] swivel transfer %1 to peer %2 age %3",_sent,_peer,_age]};
+                    };
+                };
+            };
+            private _update = false;
+            if (_stage in [1,2] && {_hook >= 0} && {unitBackpack _u != _object || {!([_u,_bag] call SLPO_fnc_usable)}}) then {
+                _r set [4,-1]; _r set [5,""]; _r set [13,objNull]; _update = true;
+            };
+            if (_stage == 2 && {[_a,_side] call SLPO_fnc_phase != 1}) then {
+                _r set [1,1]; _r set [3,0]; _update = true;
+            };
+            if (_update) then {[_f,_r] call SLPO_fnc_publish};
+        };
+    };
+    if (_dirty) then {[_f] call SLPO_fnc_publish};
+    if (count _rows == 0 && {_locks findIf {(_x # 0)>0} < 0}) then {
+        if (!isNull _a) then {_a setVariable ["SLPO_board",nil,true]};
+        _world deleteAt _fi;
+    };
+};
+private _queue = localNamespace getVariable "SLPO_queue";
+localNamespace setVariable ["SLPO_queue",[]];
+{_x call SLPO_fnc_handle} forEach _queue;

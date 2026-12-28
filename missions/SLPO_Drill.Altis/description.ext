@@ -1,0 +1,36 @@
+onLoadName = "Static Line | Altis corridor";
+onLoadMission = "Load up. Use the airport as your visual reference. All calls and exits are manual.";
+author = "Static-Line project";
+class Header {gameType = COOP; minPlayers = 1; maxPlayers = 9;};
+disabledAI = 1;
+respawn = 3;
+respawnDelay = 8;
+respawnOnStart = -1;
+briefing = 0;
+debriefing = 0;
+class Params {
+    class SLT_Light {
+        title = "Test time of day";
+        values[] = {12,21};
+        texts[] = {"Day","Night"};
+        default = 12;
+    };
+    class SLT_Height {
+        title = "Initial altitude ASL in metres";
+        values[] = {430,650,950};
+        texts[] = {"430","650","950"};
+        default = 650;
+    };
+    class SLT_Samples {
+        title = "Log body and view samples to RPT";
+        values[] = {0,1};
+        texts[] = {"Off","On"};
+        default = 1;
+    };
+    class SLT_Main {
+        title = "Training parachute (JH options require JH Parachutes)";
+        values[] = {0,1,2,3,4,5,6,7};
+        texts[] = {"Vanilla","JH T-11","Mixed T-11 and vanilla","JH T-10 Olive","JH T-10 Modern","JH MC6","JH Intruder","JH Intruder Blue AFF"};
+        default = 0;
+    };
+};

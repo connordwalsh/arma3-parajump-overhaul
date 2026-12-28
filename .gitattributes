@@ -1,0 +1,5 @@
+# Preserve file bytes for PBO builds on Windows.
+* -text whitespace=cr-at-eol
+*.p3d binary
+*.rtm binary
+*.paa binary

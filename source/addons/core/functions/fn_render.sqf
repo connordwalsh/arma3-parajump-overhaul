@@ -1,0 +1,73 @@
+params ["_scene"];
+_scene params ["_a","","_lights","_boxes","_sets","_last","_next"];
+if (!alive _a) exitWith {[_scene,true] call SLPO_fnc_chest};
+[_scene] call SLPO_fnc_chest;
+private _board = _a getVariable ["SLPO_board",SLPO_blank];
+{
+    private _i = _forEachIndex;
+    if ((_last # _i) isNotEqualTo _x) then {
+        deleteVehicle (_boxes # _i);
+        private _name = ["lamp_red","lamp_green"] select _x;
+        private _lamp = createSimpleObject [format ["\x\slpo\addons\core\art\%1.p3d",_name],getPosASL _a,true];
+        _lamp attachTo [_a,SLPO_signs # _i];
+        _lamp setDir ([27,-27] select _i);
+        _boxes set [_i,_lamp];
+        private _c = [[1,0.045,0.015],[0.04,1,0.07]] select _x;
+        (_lights # _i) setLightColor _c;
+        (_lights # _i) setLightAmbient (_c vectorMultiply 0.16);
+        _last set [_i,_x];
+    };
+} forEach (_board # 1);
+if (diag_tickTime >= _next) then {
+    _scene set [6,diag_tickTime+0.10];
+    {_x setLightIntensity (9*SLPO_light)} forEach _lights;
+    {
+        private _u = _x;
+        private _r = _u getVariable ["SLPO_trip",[]];
+        if ((_r param [4,-1]) >= 0 && {(_r # 1) in [1,2]} && {_sets findIf {(_x # 0) == _u} < 0}) then {
+            private _parts = [createSimpleObject ["\x\slpo\addons\core\art\snap.p3d",getPosASL _a,true]];
+            for "_j" from 1 to SLPO_detail do {
+                _parts pushBack createSimpleObject ["\x\slpo\addons\core\art\web.p3d",getPosASL _a,true];
+            };
+            _sets pushBack [_u,_parts];
+        };
+    } forEach (_board # 6);
+};
+for "_i" from (count _sets-1) to 0 step -1 do {
+    (_sets # _i) params ["_u","_parts"];
+    private _r = _u getVariable ["SLPO_trip",[]];
+    private _side = _r param [4,-1];
+    if (!alive _u || {_side < 0} || {_r # 0 != _a} || {!((_r # 1) in [1,2])} || {count _parts != SLPO_detail+1}) then {
+        {deleteVehicle _x} forEach _parts;
+        _sets deleteAt _i;
+    } else {
+        private _spine = _u selectionPosition ["spine3","Memory"];
+        private _pack = _u modelToWorldVisual (_spine vectorAdd [0,-0.265,0.025]);
+        private _b = _a worldToModelVisual _pack;
+        private _hook = [([-1,1] select _side)*SLPO_cable,((_b # 1) max SLPO_aftStop min SLPO_foreStop),SLPO_top-SLPO_snapDrop];
+        private _snap = _parts # 0;
+        _snap setVectorDirAndUp [vectorDirVisual _a,vectorUpVisual _a];
+        _snap setPosWorld (_a modelToWorldVisualWorld _hook);
+        private _top = _hook vectorAdd [0,0,-0.067];
+        private _span = _b vectorDiff _top;
+        private _length = vectorMagnitude _span;
+        private _sag = ((sqrt (0 max (SLPO_reach^2 - _length^2)))*0.39) min 0.38;
+        private _prev = _top;
+        private _right = [1,0,0];
+        private _sideways = [1,-1] select _side;
+        private _sway = 0.043*sin (diag_tickTime*113+(_b # 1)*70);
+        for "_j" from 1 to SLPO_detail do {
+            private _t = _j / SLPO_detail;
+            private _arc = 4*_t*(1-_t);
+            private _node = (_top vectorAdd (_span vectorMultiply _t)) vectorAdd ([_sideways*0.57,_sway,-0.85] vectorMultiply (_arc*_sag));
+            private _seg = _node vectorDiff _prev;
+            private _piece = _parts # _j;
+            private _dir = vectorNormalized _seg;
+            private _up = vectorNormalized (_right vectorCrossProduct _dir);
+            _piece setVectorDirAndUp [_a vectorModelToWorldVisual _dir,_a vectorModelToWorldVisual _up];
+            _piece setPosWorld (_a modelToWorldVisualWorld ((_prev vectorAdd _node) vectorMultiply 0.5));
+            _piece setObjectScale (0.13 max ((vectorMagnitude _seg + 0.003)/0.282));
+            _prev = _node;
+        };
+    };
+};

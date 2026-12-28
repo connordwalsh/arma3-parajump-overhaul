@@ -1,0 +1,41 @@
+// Server-only mutation. New token for discrete state changes, never for walking samples.
+if (!isServer || {isRemoteExecuted}) exitWith {};
+params ["_f",["_row",[]],["_forget",false]];
+_f params ["_a","_b","_rows","_locks"];
+if (_row isNotEqualTo []) then {
+    private _u = _row # 0;
+    if (_forget || {(_row # 1) == 0}) then {
+        private _pair = _row param [14,[]];
+        if (count _pair == 4) then {
+            private _retired = localNamespace getVariable ["SLPO_retired",[]];
+            _retired pushBack [_u,_pair,diag_tickTime+0.55];
+            localNamespace setVariable ["SLPO_retired",_retired];
+            _row set [14,[]];
+        };
+        if (!isNull _u) then {_u setVariable ["SLPO_pose",nil,true]};
+    };
+    if (_forget) then {
+        if ((_row # 1) == 3 && {_row # 8 >= 0} && {((_locks # (_row # 8)) # 1) == -2}) then {
+            _locks set [_row # 8,[0,-1]];
+        };
+        private _idx = _rows findIf {(_x # 0) isEqualTo _u};
+        if (_idx >= 0) then {_rows deleteAt _idx};
+        if (!isNull _u) then {_u setVariable ["SLPO_trip",[],true]};
+    } else {
+        private _ticket = 1 + (localNamespace getVariable ["SLPO_serial",0]);
+        localNamespace setVariable ["SLPO_serial",_ticket];
+        _row set [6,_ticket];
+        _row set [10,diag_tickTime];
+        private _snapshot = _row select [0,11];
+        _snapshot set [0,_a];
+        _snapshot set [10,_row # 13];
+        _snapshot set [11,_row param [14,[]]];
+        // Role and support share a ticket. The engine replicates the standing proxy.
+        _snapshot set [12,(_b # 0) find _u];
+        _u setVariable ["SLPO_trip",_snapshot,true];
+    };
+};
+_b set [3,(_b # 3) + 1];
+_b set [5,_locks apply {(_x # 0) > 0}];
+_b set [6,(_rows select {(_x # 1) > 0}) apply {_x # 0}];
+if (!isNull _a) then {_a setVariable ["SLPO_board",+_b,true]};

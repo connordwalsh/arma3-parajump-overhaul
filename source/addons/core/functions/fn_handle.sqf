@@ -1,0 +1,150 @@
+// Unscheduled, called only by the server's ordered queue drain.
+if (!isServer || {isRemoteExecuted}) exitWith {};
+params ["_u","_a","_op","_ticket","_extra","_peer"];
+if (!alive _u || {!alive _a} || {isMultiplayer && {owner _u != _peer}}) exitWith {};
+private _world = localNamespace getVariable "SLPO_world";
+private _fi = _world findIf {(_x # 0) == _a};
+private _cargo = [_u,_a] call SLPO_fnc_seat;
+if (_fi < 0) then {
+    if (_cargo > 0 && {_ticket == 0} && {_op == "stand"}) then {
+        _fi = _world pushBack [_a,[[objNull,objNull],[false,false],[false,false],0,SLPO_mode,[false,false],[]],[],[[0,-1],[0,-1]]];
+    };
+};
+if (_fi < 0) exitWith {};
+private _f = _world # _fi;
+_f params ["","_b","_rows","_locks"];
+_b params ["_roles","_lamps","_votes","","_mode"];
+private _idx = _rows findIf {(_x # 0) == _u};
+private _r = _rows param [_idx max 0,[]];
+if (_idx < 0) then {_r = []};
+if (_ticket != (_r param [6,0])) exitWith {};
+if (_idx < 0 && {(_world findIf {((_x # 2) findIf {(_x # 0) == _u}) >= 0}) >= 0}) exitWith {};
+private _role = _roles find _u;
+private _stage = _r param [1,0];
+if (_stage > 0 && {_stage < 3} && {_op != "abort"} && {([_u] call SLPO_fnc_plane) != _a}) exitWith {};
+if (_op in ["released","abort","seated"]) exitWith {
+    if (_idx < 0) exitWith {};
+    if (_op == "abort" || {_op == "released" && {_stage == 3}}) then {
+        if (_role >= 0) then {[_f,_role] call SLPO_fnc_clear};
+        [_f,_r,true] call SLPO_fnc_publish;
+    };
+    if (_op == "seated" && {_stage == 4} && {_cargo > 0}) then {
+        _r set [1,0]; _r set [7,_cargo];
+        [_f,_r,_role < 0] call SLPO_fnc_publish;
+    };
+};
+if (_op == "move") exitWith {
+    // Frame-end moves can precede the next invalid-row sweep.
+    if (_stage != 1 || {lifeState _u == "INCAPACITATED"} || {_u getVariable ["ACE_isUnconscious",false]}) exitWith {};
+    private _elapsed = diag_tickTime - (_r # 11);
+    if (_elapsed < 0.035) exitWith {};
+    private _from = _r # 2;
+    private _want = [_extra # 0,_extra # 1,SLPO_deck];
+    private _p = [_from,_want,_r # 4,_a,_u,_rows] call SLPO_fnc_constrain;
+    if (_want distance2D _p > 0.075 || {_from distance2D _p > (SLPO_pace * (1.1 min _elapsed) + 0.24)}) exitWith {
+        [_f,_r] call SLPO_fnc_publish;
+    };
+    // A movement sample can predate the handover. Never trust a client yaw.
+    _r set [2,_p]; _r set [11,diag_tickTime];
+    _u setVariable ["SLPO_pose",[_ticket,_p,_r # 3],true];
+};
+// A plausible path alone does not grant access at a door. Confirm the replicated
+// body as well. Allow for a few network frames, never a walk from another row.
+if (_stage == 1 && {_op in ["lean","open","close","green","hook","jump","sit","left","right"]} && {
+    (_a worldToModel ASLToAGL getPosASL vehicle _u) distance (_r # 2) > 0.43
+}) exitWith {[_f,_r] call SLPO_fnc_publish};
+if !([_u,_a,_op,_b,_r] call SLPO_fnc_allowed) exitWith {};
+if (_idx < 0) then {
+    _r = [_u,0,[0,0,0],180,-1,"",0,_cargo,-1,0,diag_tickTime,diag_tickTime,_peer,objNull];
+    _rows pushBack _r;
+};
+private _publishRow = true;
+private _remove = false;
+private _p = _r # 2;
+private _side = parseNumber ((_p # 0) > 0);
+switch _op do {
+    case "left";
+    case "right": {_roles set [_side,_u]; _r set [3,0]};
+    case "give": {[_f,_role] call SLPO_fnc_clear; _r set [3,180]; _remove = _stage == 0};
+    case "stand": {
+        private _seat = SLPO_seats # _cargo;
+        private _pos = +(SLPO_aisles # _cargo);
+        if (_rows findIf {(_x # 1) in [1,2] && {(_x # 2) distance2D _pos < 0.61}} >= 0) then {
+            _remove = _role < 0;
+        } else {
+            // Persistent support owned and retired by this server, even after a disconnect.
+            private _model = "\x\slpo\addons\core\art\slpo_pivot.p3d";
+            private _root = createSimpleObject [_model,getPosASL _a,false];
+            private _tip = createSimpleObject [_model,getPosASL _a,false];
+            // Rotate a SimpleObject, keeping the network vehicle fixed in its frame.
+            // Otherwise periodic vehicle snapshots interrupt a locally interpolated turn.
+            private _swivel = createSimpleObject [_model,getPosASL _a,false];
+            private _place = createVehicle ["SLPO_CabinPlace",[0,0,500],[],0,"CAN_COLLIDE"];
+            if (isNull _root || {isNull _tip} || {isNull _swivel} || {isNull _place}) exitWith {
+                {deleteVehicle _x} forEach [_root,_tip,_place,_swivel];
+                _remove = _role < 0;
+            };
+            _root attachTo [_a,SLPO_origin];
+            _tip attachTo [_root,[0,SLPO_arm,0]];
+            _place disableCollisionWith _a;
+            _swivel attachTo [_tip,[0,SLPO_arm,0]];
+            _place attachTo [_swivel,[0,0,0]];
+            _place lock 2;
+            _r set [14,[_root,_tip,_place,_swivel]];
+            private _facing = [180,0] select (_role >= 0);
+            [objNull,_r # 14,[_seat # 0,_seat # 1,SLPO_deck],_facing] call SLPO_fnc_pivot;
+            // Wait for the remote passenger to occupy this support before
+            // transferring the swivel. A creation-frame handoff can be rejected.
+            _r set [15,if (!local _u && {_peer > 2}) then {[diag_tickTime+0.2,0]} else {[]}];
+            _r set [1,1]; _r set [2,_pos]; _r set [3,_facing]; _r set [7,_cargo]; _r set [11,diag_tickTime];
+        };
+    };
+    case "sit": {
+        // Another seated return may still be animated. Reserve the seat
+        // in the ordered server queue before the engine marks it occupied.
+        private _held = (_rows select {(_x # 1) == 4}) apply {_x # 7};
+        private _seat = [_u,_a,_p,_held] call SLPO_fnc_seat;
+        if (_seat > 0) then {
+            _r set [1,4]; _r set [7,_seat];
+        };
+    };
+    case "open";
+    case "close": {
+        _publishRow = false;
+        private _goal = parseNumber (_op == "open");
+        if (_goal == 1 || {_rows findIf {(_x # 1) in [2,3] && {(_x # 8) == _role}} < 0}) then {
+            _locks set [_role,[diag_tickTime + 14,_goal]];
+            _a animateSource [SLPO_sources # _role,_goal];
+        };
+    };
+    case "lean": {
+        if (_rows findIf {(_x # 0) != _u && {(_x # 1) in [1,2]} && {(_x # 2) distance2D (SLPO_stations # _role) < 0.55}} < 0) then {
+            _r set [1,2]; _r set [2,SLPO_stations # _role]; _r set [8,_role];
+        };
+    };
+    case "inside": {
+        _r set [1,1]; _r set [3,0];
+        _locks set [_role,[diag_tickTime + 0.31,-1]];
+    };
+    case "red";
+    case "green": {
+        _publishRow = false;
+        private _result = [_mode,_role,_op == "green",_roles,_lamps,_votes] call SLPO_fnc_signal;
+        _b set [1,_result # 0]; _b set [2,_result # 1];
+    };
+    case "hook": {
+        _r set [4,_side]; _r set [5,backpack _u]; _r set [13,unitBackpack _u];
+    };
+    case "off": {_r set [4,-1]; _r set [5,""]; _r set [13,objNull]};
+    case "jump": {
+        if (_stage == 2) then {_side = _role};
+        // Atomic commit. Retain hookup, equipment identity and life through physical release.
+        if ((_r # 4) >= 0 && {unitBackpack _u != (_r # 13)}) exitWith {};
+        _r set [1,3]; _r set [8,_side]; _r set [9,SLPO_delay];
+        // Hold this opening only until confirmed clear. Four seconds is the
+        // stale transition timeout, never a scripted interval between jumpers.
+        _locks set [_side,[diag_tickTime + 4.1,-2]];
+        if (_role >= 0) then {[_f,_role] call SLPO_fnc_clear};
+    };
+};
+[_f,[_r,[]] select (!_publishRow),_remove] call SLPO_fnc_publish;

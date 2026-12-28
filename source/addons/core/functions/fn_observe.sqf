@@ -1,0 +1,95 @@
+// Reconstruct accepted cabin transforms on the authority and on every
+// observer. A first snapshot adopts the current target without replaying a turn.
+params ["_u","_a"];
+if (local _u || {isNull _u}) exitWith {};
+private _r = _u getVariable ["SLPO_trip",[]];
+if ((_r param [1,0]) < 1 || {(_r # 0) != _a}) exitWith {};
+private _pair = _r param [11,[]];
+if (count _pair != 4 || {isNull (_pair # 0)} || {isNull (_pair # 1)} || {isNull (_pair # 2)} || {objectParent _u != _pair # 2} || {isNull (_pair # 3)} || {attachedTo (_pair # 2) != _pair # 3} || {attachedTo (_pair # 3) != _pair # 1} || {attachedTo (_pair # 1) != _pair # 0} || {attachedTo (_pair # 0) != _a}) exitWith {};
+_r params ["","_stage","_p","_yaw","","","_ticket","_seat","_side"];
+private _pose = _u getVariable ["SLPO_pose",[]];
+if (_stage == 1 && {(_pose param [0,-1]) == _ticket}) then {_p = _pose # 1; _yaw = _pose # 2};
+private _sign = [-1,1] select (_side max 0);
+if (_stage == 2) then {_p = [_sign*SLPO_jamb,SLPO_doorY,SLPO_deck]; _yaw = _sign * 90};
+if (_stage == 3) then {_p = [_sign*2.89,SLPO_doorY,SLPO_deck-0.25]; _yaw = _sign * 90};
+if (_stage == 4) then {_p = +(SLPO_seats # _seat); _p set [2,SLPO_deck]};
+private _previous = _u getVariable ["SLPO_view",[]];
+private _now = diag_tickTime;
+if (count _previous == 0 || {(_previous # 0) isNotEqualTo _pair}) then {
+    _previous = [_pair,-1,_p,_yaw,_p,_yaw,_now,_p,_yaw,0,0,0,false,_stage];
+    _u setVariable ["SLPO_view",_previous];
+};
+if (_previous # 1 != _ticket || {_p isNotEqualTo (_previous # 2)} || {_yaw != (_previous # 3)}) then {
+    // Same heading during a position refresh cannot start a second half-turn.
+    if (_stage == 1 && {_previous # 12} && {_previous # 3 == _yaw} &&
+        {_now < (_previous # 6)+(_previous # 9)} && {_p distance2D (_previous # 2) <= 0.27}) exitWith {
+        _previous set [1,_ticket]; _previous set [2,_p];
+    };
+    private _new = _previous # 1 != _ticket;
+    private _turn = _new && {_stage == 1} && {_previous # 13 == 1} &&
+        {abs (((_yaw-(_previous # 8)+540)%360)-180) > 0.1};
+    // The engine already interpolates the linked support in render time.
+    // Apply a small accepted stride once. Never predict beyond a stop.
+    // Keep explicit blends for turns, discrete tickets and corrections.
+    private _step = _stage == 1 && {!_new} && {_yaw == (_previous # 3)} &&
+        {_p isNotEqualTo (_previous # 2)} && {_p distance2D (_previous # 2) <= 0.20};
+    _previous set [1,_ticket]; _previous set [2,_p]; _previous set [3,_yaw];
+    _previous set [4,_previous # 7]; _previous set [5,_previous # 8];
+    _previous set [6,_now];
+    private _seconds = [0,0.025,0.48,0.59,0.31] # _stage;
+    if (_new && {_stage == 1}) then {_seconds = 0.30};
+    if (_stage == 3 && {abs ((_previous # 4) # 0)>1.39}) then {_seconds = 0.37};
+    if (_turn) then {_seconds = SLPO_turnTime};
+    // A seated proxy can also miss a short exit completely. Once per new
+    // departure, while still attached, mirror the owner's animation locally.
+    // An initial late snapshot has no prior ticket and must never replay it.
+    if (_stage == 3 && {_new} && {_previous # 13 in [1,2]} && {!isDedicated} &&
+        {alive _u} && {lifeState _u != "INCAPACITATED"} && {!(_u getVariable ["ACE_isUnconscious",false])} &&
+        {animationState _u != "slpo_exit"}) then {_u switchMove ["SLPO_Exit",0,0.18,false]};
+    _previous set [12,_turn]; _previous set [13,_stage];
+    // Hosts are also observers. Only a headless authority can skip the visual turn.
+    if (isDedicated && {_stage == 1}) then {_seconds = 0.001};
+    if (_step) then {_seconds = 0; _previous set [10,0]};
+    _previous set [9,_seconds];
+};
+private _t = if (_previous # 9 == 0) then {1} else {(1 min ((_now - (_previous # 6))/(_previous # 9))) max 0};
+// Cabin cargo proxies can keep the idle state throughout an otherwise correct
+// replicated turn. Mirror just the owner's active step on this observer.
+// Track this observed step so a later walk, hook or role is left alone.
+if (!isDedicated && {alive _u} && {lifeState _u != "INCAPACITATED"} && {!(_u getVariable ["ACE_isUnconscious",false])}) then {
+    private _priorStep = _previous param [14,""];
+    if (_stage == 1 && {_previous # 12} && {_t < 1}) then {
+        private _begin = _previous # 5;
+        private _mid = [_begin,_yaw,(_previous # 4) # 0,0.5] call SLPO_fnc_turn;
+        private _stepAnim = ["slpo_left","slpo_right"] select (_mid > _begin);
+        if (_priorStep != _stepAnim) then {
+            if (animationState _u != _stepAnim) then {_u switchMove [_stepAnim,0,0.18,false]};
+            _previous set [14,_stepAnim];
+        };
+    } else {
+        if (_priorStep != "") then {
+            if (_stage == 1 && {animationState _u == _priorStep}) then {_u switchMove ["SLPO_Idle",0,0.19,false]};
+            _previous set [14,""];
+        };
+    };
+};
+// The engine may initialize a newly streamed cargo proxy in its base passenger
+// animation, even when the replicated stage is already braced. Repair only a
+// remote representation. Never reset an owner's head, stride, hook or rise.
+if (!isDedicated && {_now >= (_previous param [11,0])} && {alive _u} && {lifeState _u != "INCAPACITATED"} && {!(_u getVariable ["ACE_isUnconscious",false])}) then {
+    _previous set [11,_now+0.24];
+    private _state = animationState _u;
+    private _base = _state == "passenger_quadbike";
+    if (_stage == 2 && {_base || {_state == "slpo_idle"}}) then {_u switchMove ["SLPO_Brace",0,0.18,false]};
+    if (_stage == 1 && {_base || {_state == "slpo_brace"}}) then {_u switchMove ["SLPO_Idle",0,0.18,false]};
+};
+if (_t >= 1 && {(_previous param [10,-1]) > _now}) exitWith {};
+private _from = _previous # 4;
+private _hdg = _previous # 5;
+private _pos = _from vectorAdd ((_p vectorDiff _from) vectorMultiply _t);
+private _angle = if (_previous # 12) then {
+    [_hdg,_yaw,_from # 0,_t] call SLPO_fnc_turn
+} else {_hdg + (((_yaw-_hdg+540)%360)-180)*_t};
+[_u,_pair,_pos,_angle] call SLPO_fnc_pivot;
+_previous set [7,_pos]; _previous set [8,_angle];
+_previous set [10,_now+([0,0.5] select (_t >= 1))];

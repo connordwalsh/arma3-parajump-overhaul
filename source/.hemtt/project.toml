@@ -1,0 +1,14 @@
+name = "Static-Line Parajumping Overhaul"
+prefix = "slpo"
+mainprefix = "x"
+author = "Static-Line project"
+
+[version]
+major = 0
+minor = 1
+patch = 0
+build = 10
+git_hash = 0
+
+[files]
+include = ["/mod.cpp"]
