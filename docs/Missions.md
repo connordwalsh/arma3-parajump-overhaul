@@ -1,0 +1,40 @@
+# Pilots and mission makers
+
+## Set up the aircraft
+
+Use the **USAF Mod Utility passenger C-130J**, class `USAF_C130J`, supplied by patch `USAF_C130J_C`. The addon checks the exact class and provider. A similar name, subclass or cargo aircraft does not qualify. Leave the native passenger positions available. There is no module to synchronize. Give passengers their own back mains and load the [same provider stack](Compatibility.md) on all peers.
+
+Use the standard pilot position. The pilot flies the aircraft and provides route and timing calls over voice. The jumpmasters manage the two paratroop doors. The ramp, emergency exits and light commands are separate. Avoid scripts that force cargo changes, replace mains, close these doors or override cabin poses during the run.
+
+## Altis corridor
+
+[Editable exercise](../missions/SLPO_Drill.Altis) · [installation](Build.md)
+
+Host a private cooperative session. Leave the pilot empty for an AI flight north toward the airport. A joining pilot takes over. The pilot slot is separate from jump authority. First try one master and a jumper, then both lines and a human pilot.
+
+| Lobby role | Slot | Cargo index |
+|---|---|---|
+| Left jumpmaster | SLT_0 | 41 |
+| Pilot | SLT_1 | Driver |
+| Left one, left two / observer | SLT_2, SLT_3 | 39, 37 |
+| Right jumpmaster | SLT_4 | 42 |
+| Right one, right two | SLT_5, SLT_6 | 40, 38 |
+| Two headless slots | SLT_7, SLT_8 | No jumper assignment |
+
+| Lobby parameter | Choices |
+|---|---|
+| Test time of day | 12 day (default), 21 night |
+| Initial altitude ASL | 430, 650 (default), 950 metres |
+| Log body and view samples | Off or On (default). Disable for ordinary sessions. Keep diagnostic files private. |
+| Training parachute | Vanilla (default), T-11, mixed, T-10 Olive, T-10 Modern, MC6, Intruder, Intruder Blue AFF |
+
+Mixed assigns T-11 to slots 0, 2 and 6 and vanilla to the other passengers. Check actual bags before standing. If a selected JH main is unavailable the exercise can issue vanilla. A normal mission does not inherit this equipment logic. A respawning participant attempts to rejoin their assigned position. A busy seat is a failed boarding check.
+
+## Run a pass
+
+- Agree on the landmark, direction, door order, stop word and light policy. Call approach and the release point by voice. The exercise heads toward the airport reference near map grid 145167. Use the first pass for timing.
+- Hold a steady run while both masters take their stations. Have the first jumpers wait hooked at the forward frames. Masters should observe, signal and return without pushing the first pair aside.
+- Alternate release and hold on independent lights, then use coordinated consent. Confirm that no automatic ejection occurs. Compare calls with actual exits and canopy types.
+- Restart for another pass. Avoid airborne reseating. Validate your own respawn system, medical mods, AI routes, JIP and server policies separately.
+
+For a restricted remote execution policy use the [server entry](Administration.md). Preserve native flight controls and test a clean aircraft before introducing mission automation.

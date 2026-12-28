@@ -1,0 +1,82 @@
+version=12;
+class Mission {
+ addOns[]={"A3_Characters_F_BLUFOR","A3_Map_Altis"};
+ addOnsAuto[]={"A3_Characters_F_BLUFOR","A3_Map_Altis"};
+ randomSeed=45724;
+ class Intel {briefingName="Static Line | Respawn and normal reseat"; startWeather=0; forecastWeather=0; year=2035; month=6; day=16; hour=12; minute=0;};
+ class Groups {
+  items=9;
+  class Item0 {
+   side="WEST";
+   class Vehicles {items=1; class Item0 {
+    position[]={14600,18,16660}; id=0; side="WEST";
+    vehicle="B_Soldier_F"; player="PLAYER COMMANDER";
+    leader=1; rank="SERGEANT"; skill=0.6; text="SLT_0"; description="Left jumpmaster";
+   };};
+  };
+  class Item1 {
+   side="WEST";
+   class Vehicles {items=1; class Item0 {
+    position[]={14603,18,16660}; id=1; side="WEST";
+    vehicle="B_Soldier_F"; player="PLAY CDG";
+    leader=1; rank="SERGEANT"; skill=0.6; text="SLT_1"; description="Pilot";
+   };};
+  };
+  class Item2 {
+   side="WEST";
+   class Vehicles {items=1; class Item0 {
+    position[]={14606,18,16660}; id=2; side="WEST";
+    vehicle="B_Soldier_F"; player="PLAY CDG";
+    leader=1; rank="SERGEANT"; skill=0.6; text="SLT_2"; description="Left one";
+   };};
+  };
+  class Item3 {
+   side="WEST";
+   class Vehicles {items=1; class Item0 {
+    position[]={14609,18,16660}; id=3; side="WEST";
+    vehicle="B_Soldier_F"; player="PLAY CDG";
+    leader=1; rank="SERGEANT"; skill=0.6; text="SLT_3"; description="Left two / observer";
+   };};
+  };
+  class Item4 {
+   side="WEST";
+   class Vehicles {items=1; class Item0 {
+    position[]={14612,18,16660}; id=4; side="WEST";
+    vehicle="B_Soldier_F"; player="PLAY CDG";
+    leader=1; rank="SERGEANT"; skill=0.6; text="SLT_4"; description="Right jumpmaster";
+   };};
+  };
+  class Item5 {
+   side="WEST";
+   class Vehicles {items=1; class Item0 {
+    position[]={14615,18,16660}; id=5; side="WEST";
+    vehicle="B_Soldier_F"; player="PLAY CDG";
+    leader=1; rank="SERGEANT"; skill=0.6; text="SLT_5"; description="Right one";
+   };};
+  };
+  class Item6 {
+   side="WEST";
+   class Vehicles {items=1; class Item0 {
+    position[]={14618,18,16660}; id=6; side="WEST";
+    vehicle="B_Soldier_F"; player="PLAY CDG";
+    leader=1; rank="SERGEANT"; skill=0.6; text="SLT_6"; description="Right two";
+   };};
+  };
+  class Item7 {
+   side="LOGIC";
+   class Vehicles {items=1; class Item0 {
+    position[]={14621,18,16660}; id=7; side="LOGIC";
+    vehicle="HeadlessClient_F"; player="PLAY CDG";
+    leader=1; rank="SERGEANT"; skill=0.6; text="SLT_7"; description="HC1";
+   };};
+  };
+  class Item8 {
+   side="LOGIC";
+   class Vehicles {items=1; class Item0 {
+    position[]={14624,18,16660}; id=8; side="LOGIC";
+    vehicle="HeadlessClient_F"; player="PLAY CDG";
+    leader=1; rank="SERGEANT"; skill=0.6; text="SLT_8"; description="HC2";
+   };};
+  };
+ };
+};

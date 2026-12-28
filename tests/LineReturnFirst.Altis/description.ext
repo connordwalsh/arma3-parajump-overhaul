@@ -1,0 +1,10 @@
+disabledAI=1;
+respawn=3;
+respawnOnStart=-1;
+respawnDelay=4;
+skipLobby=1;
+joinUnassigned=1;
+briefing=0;
+onLoadName="Static Line | Respawn and normal reseat";
+class Header {gameType="COOP"; minPlayers=1; maxPlayers=7;};
+showMap=0;
