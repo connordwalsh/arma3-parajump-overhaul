@@ -88,7 +88,10 @@ if (_stage == 1 && {count _local == 0}) then {
     _u disableCollisionWith _a;
     private _status = [_u,_ticket,_a,_pair # 2,0] call SLPO_fnc_transfer;
     if (_status == -1) then {
-        if (isNull objectParent _u && {alive _a}) then {_u moveInCargo [_a,_r # 7]};
+        if (isNull objectParent _u && {alive _a} && {alive _u} && {isNull attachedTo _u}) then {
+            private _seat = [_u,_a,[],[],true] call SLPO_fnc_seat;
+            if (_seat > 0) then {_u moveInCargo [_a,_seat]};
+        };
         _u enableCollisionWith _a;
         _u setVariable ["SLPO_aborted",_ticket];
         ["abort",[],_u] call SLPO_fnc_send;

@@ -15,10 +15,13 @@ private _return = _seat > 0 && {typeOf _from == "SLPO_CabinPlace"};
 private _available = {[_to,_seat] call SLPO_fnc_vacant};
 if (_parent == _from && {!(_work # 2)}) then {
     if (_return && {!(call _available) || {!isNull attachedTo _u}}) exitWith {_work set [4,true]};
-    if (_return) then {[_u,_from,_to,_ticket] call SLPO_fnc_seatLink};
     _work set [2,true];
-    unassignVehicle _u;
-    moveOut _u;
+    if (_return) then {
+        [_u,_from,_to,_ticket] call SLPO_fnc_seatLink;
+    } else {
+        unassignVehicle _u;
+        moveOut _u;
+    };
     _parent = objectParent _u;
 };
 private _age = _now-(_work # 1);
@@ -71,8 +74,6 @@ if (_return && {_arrived}) then {
     if (!_arrived && {_index > 0} && {_work # 7} && {!(_work # 4)}) then {
         _work set [4,true];
         [_u,_from,_to,_ticket,true] call SLPO_fnc_seatLink;
-        unassignVehicle _u;
-        moveOut _u;
         _parent = objectParent _u;
     };
 };

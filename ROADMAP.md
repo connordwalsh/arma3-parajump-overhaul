@@ -4,7 +4,7 @@
 
 ## Phase One · reliability and multiplayer stability
 
-All five items are active. [Measured results](docs/Testing.md#reliability-preview) include successful recovery, timed conflicts and a failing last-moment seat claim. The observer still sees a delayed correction after separation. Headless delay, the vertical view change and forced reconnects remain open. Keep the warning against airborne reseating until the full matrix passes.
+All five items are active. [Measured results](docs/Testing.md#reliability-preview) include full-cabin recovery after a temporary shortage, timed conflicts and a failing last-moment seat claim. The observer still sees a delayed correction after separation. Headless delay, the vertical view change and forced reconnects remain open. Keep the warning against airborne reseating until the full matrix passes.
 
 | # | Gameplay outcome | Depends on | Completion evidence |
 |---|---|---|---|

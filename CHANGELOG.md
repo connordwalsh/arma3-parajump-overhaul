@@ -1,5 +1,16 @@
 # Development history
 
+## Unreleased
+
+Airborne reseating, remote movement, freefall presentation, forced replacement and interrupted actions remain under test. Keep the server and all clients on one build.
+
+## 0.5.1-dev.18 · reliability preview
+
+- Protect another passenger’s pending cargo place during recovery. Prefer the original bench if it is available. Ordinary returns still require walking within range.
+- Release the station and retain the occupied support if no passenger seat is free. Resume on the current authority when a place opens.
+- Cover either order of native cargo release and the exit event. This corrects an interrupted transfer in the full-cabin test from dev.16 and a frame without support in dev.17.
+- Keep the warning for last-moment external seat changes. No new dependencies, controls, settings or save migration. Use a fresh mission when upgrading. [Rebuild the previous version](docs/Build.md) to roll back.
+
 ## 0.5.1-dev.15 · development preview
 
 - Split the existing seat wait around server confirmation so that a late revocation can reach the passenger before native entry. The airborne reseating warning remains.

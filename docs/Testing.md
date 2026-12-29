@@ -4,7 +4,15 @@ Use a disposable test mission, clean profiles, matching providers and a separate
 
 ## Reliability preview
 
-**0.5.1-dev.15 remains a beta.** The measured behavior below covers separate builds and local scripted clients. Keep the airborne reseating warning in place.
+**0.5.1-dev.18 remains a beta.** The measured behavior below covers separate builds and local scripted clients. Keep the airborne reseating warning in place.
+
+### Recovery checks added in dev.18
+
+1. Start two loaded jumpers in cargo 41 and 42. Stand both. Request 42 for the second jumper, then incapacitate the first while the second is in the seated-return phase. Watch **every** native index, even if the result looks right. The original failure gave the first jumper 42. In the corrected test they reached 41 and 42 respectively, without damage or pack loss.
+2. In a disposable test mission, make all passenger places except 42 unavailable before the request. Confirm the first passenger remains on their own support with no active role and the second reaches 42. Reopen 41. Confirm the first passenger reaches it, keeps their medical state and has no old handler, attachment or support left. Check attachment on every frame that lacks a vehicle parent. The dev.18 server test had no unsupported sample.
+3. Repeat with an ownership change after jump commitment. Hold every place unavailable for 5.5 s, then return authority and open 41. The signed headless test recovered to 41 with the same backpack and no stale support. This check covers an interrupted jump. It does not establish exclusivity against unrelated mission scripts.
+
+### Earlier reference flights and outstanding checks
 
 | Check | Result | Reproduction |
 |---|---|---|
@@ -29,6 +37,8 @@ With the same vanilla equipment and AI flight, measure the last attached and fir
 | dev.15 first person | Right | +0.034 m | −1.396 m | 2.713 m | 2.402 s |
 | dev.15 third person | Left | −0.076 m | +0.873 m | 3.067 m | 2.402 s |
 | dev.15 third person | Right | −0.209 m | +0.929 m | 2.693 m | 2.402 s |
+
+In separate right-side controls, a seated passenger saw a 16.82 m step 200 ms after observing the jumper leave. Direct native cargo departure without any standing support produced 16.80 m at 196 ms. Letting the game select the freefall animation produced 16.89 m at 193 ms. All used a scripted release position and inherited aircraft speed. The delay can occur without the custom support or explicit animation call. These are passenger measurements, separate from the jumper’s first frame and from physical clearance.
 
 Each pair used the same camera setting on both doors. All six runs cleared the sampled geometry and opened once. The third-person camera moved upward and the first-person camera moved downward. **The seated observer still saw a delayed correction.** In the dev.13 first-person pair, the largest forward steps were 16.83 m and 16.92 m at 195 ms and 194 ms after the observer first saw separation. In the right-door trace, the remote jumper's world Y stayed unchanged at log precision for 87 ms while the plane covered 7.4 m. The owner moved continuously. Measure this independently of cabin walking. In the separate dev.15 mixed flight, the T-11 jumper saw a 16.84 m step in the vanilla jumper at 197 ms. The other view showed a 4.29 m step at 57 ms. Both observers were leaving the aircraft in this test.
 

@@ -7,6 +7,17 @@ if (_row isNotEqualTo []) then {
     if (_forget || {(_row # 1) == 0}) then {
         private _pair = _row param [14,[]];
         if (count _pair == 4) then {
+            // Retire the role immediately. If a living passenger still
+            // occupies this exact support, keep one recovery record until
+            // a seat opens or control moves to another machine.
+            private _place = _pair # 2;
+            if (_forget && {alive _u} && {alive _a} && {!isNull _place} && {objectParent _u == _place} &&
+                {([_u] call SLPO_fnc_plane) == _a}) then {
+                _place setVariable ["SLPO_retiring",[_u,_a],true];
+                private _returns = localNamespace getVariable ["SLPO_returns",[]];
+                _returns pushBackUnique [_u,_a,_place];
+                localNamespace setVariable ["SLPO_returns",_returns];
+            };
             private _retired = localNamespace getVariable ["SLPO_retired",[]];
             _retired pushBack [_u,_pair,diag_tickTime+0.55,0,0];
             localNamespace setVariable ["SLPO_retired",_retired];

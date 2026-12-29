@@ -55,13 +55,17 @@ for "_i" from (count _retired - 1) to 0 step -1 do {
 // a safe recovery on the authority that now controls the passenger.
 private _returns = localNamespace getVariable ["SLPO_returns",[]];
 for "_i" from (count _returns - 1) to 0 step -1 do {
-    (_returns # _i) params ["_u","_a"];
-    if (isNull _u || {isNull _a} || {([_u] call SLPO_fnc_plane) != _a} || {(_u getVariable ["SLPO_trip",[]]) isNotEqualTo []}) then {
+    private _entry = _returns # _i;
+    _entry params ["_u","_a","_place",["_retry",0]];
+    if (!alive _u || {!alive _a} || {isNull _place} || {objectParent _u != _place} ||
+        {([_u] call SLPO_fnc_plane) != _a} || {(_u getVariable ["SLPO_trip",[]]) isNotEqualTo []}) then {
         _returns deleteAt _i;
     } else {
-        if (local _u && {!isPlayer _u}) then {
-            [_u,_a] call SLPO_fnc_recover;
-            _returns deleteAt _i;
+        if (_now >= _retry && {local _u} && {!isPlayer _u} && {isNull attachedTo _u} &&
+            {isNil {_u getVariable "SLPO_transfer"}} && {isNil {_u getVariable "SLPO_seatLink"}} &&
+            {isNil {_u getVariable "SLPO_timer"}}) then {
+            _entry set [3,_now+0.45];
+            [_u,_a,true] call SLPO_fnc_recover;
         };
     };
 };
@@ -100,15 +104,7 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
                 {if (isNull _x) then {[_f,_forEachIndex] call SLPO_fnc_clear}} forEach _roles;
             };
             if (!isNull _u && {!isNull _a} && {([_u] call SLPO_fnc_plane) == _a}) then {
-                if (local _u && {!isPlayer _u}) then {
-                    [_u,_a] call SLPO_fnc_recover;
-                } else {
-                    // Give the current or next AI owner a recovery target tied
-                    // to this exact, retired support. Never transfer the group.
-                    (objectParent _u) setVariable ["SLPO_retiring",[_u,_a],true];
-                    _returns pushBackUnique [_u,_a];
-                    localNamespace setVariable ["SLPO_returns",_returns];
-                };
+                if (local _u && {!isPlayer _u}) then {[_u,_a] call SLPO_fnc_recover};
             };
             [_f,_r,true] call SLPO_fnc_publish;
         } else {

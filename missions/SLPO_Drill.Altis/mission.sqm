@@ -3,7 +3,7 @@ class Mission {
  addOns[]={"A3_Characters_F_BLUFOR","A3_Map_Altis"};
  addOnsAuto[]={"A3_Characters_F_BLUFOR","A3_Map_Altis"};
  randomSeed=45724;
- class Intel {briefingName="Static Line | Altis | SLPO-0.5.1-dev.15"; startWeather=0; forecastWeather=0; year=2035; month=6; day=16; hour=12; minute=0;};
+ class Intel {briefingName="Static Line | Altis | SLPO-0.5.1-dev.18"; startWeather=0; forecastWeather=0; year=2035; month=6; day=16; hour=12; minute=0;};
  class Groups {
   items=9;
   class Item0 {
