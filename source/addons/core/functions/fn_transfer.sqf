@@ -5,7 +5,7 @@ if (!local _u || {isRemoteExecuted} || {isNull _from} || {_seat >= 0 && {!alive 
 private _now = diag_tickTime;
 private _work = _u getVariable ["SLPO_transfer",[]];
 if ((_work param [0,-1]) != _ticket) then {
-    _work = [_ticket,_now,false,0,false];
+    _work = [_ticket,_now,false,0,false,0];
     _u setVariable ["SLPO_transfer",_work];
 };
 private _parent = objectParent _u;
@@ -27,13 +27,21 @@ private _age = _now-(_work # 1);
 private _offer = _u getVariable ["SLPO_vacancy",[]];
 if (_return && {isNull _parent} && {!isServer} && {!(_work # 4)}) then {
     if ((_offer param [0,-1]) == _ticket) then {
-        if !(_offer # 1) then {_work set [4,true]};
+        // Cargo occupancy can arrive after clearance. Keep the actor on
+        // the physical link through that replication interval. A server veto
+        // can cancel the offer until we request entry. After that the actual
+        // native index decides whether to accept or recall this passenger.
+        if ((_work # 3) == 0) then {
+            if !(_offer # 1) then {_work set [4,true]};
+            if ((_work # 5) == 0) then {_work set [5,_now+0.18]};
+            if (_age >= 1.32) then {_work set [4,true]};
+        };
     } else {
         if (_age >= 1.32) then {_work set [4,true]};
     };
 };
 if (_return && {isNull _parent} && {!isServer} && {!(_work # 4)} &&
-    {(_offer param [0,-1]) != _ticket}) exitWith {0};
+    {(_offer param [0,-1]) != _ticket || {_now < _work # 5}}) exitWith {0};
 if (isNull _parent && {_seat >= 0} && {_now >= _work # 3}) then {
     _work set [3,_now+0.24];
     if (_return) then {

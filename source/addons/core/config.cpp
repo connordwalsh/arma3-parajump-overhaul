@@ -2,9 +2,9 @@ class CfgPatches {
     class SLPO_Core {
         name = "Static-Line Parajumping Overhaul";
         author = "Static-Line project";
-        versionStr = "0.5.1.8";
-        versionAr[] = {0,5,1,8};
-        slpoBuild = "SLPO-0.5.1-dev.8";
+        versionStr = "0.5.1.9";
+        versionAr[] = {0,5,1,9};
+        slpoBuild = "SLPO-0.5.1-dev.9";
         requiredVersion = 2.22;
         requiredAddons[] = {"A3_Functions_F","A3_Anims_F_Config_Sdr","A3_Weapons_F_Ammoboxes","cba_settings","cba_keybinding","cba_xeh","USAF_C130J","USAF_C130J_C"};
         units[] = {};

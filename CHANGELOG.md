@@ -1,5 +1,11 @@
 # Development history
 
+## 0.5.1-dev.9 · seat confirmation
+
+- Keep the passenger linked for another 180 ms after receiving a positive vacancy response. The server watches the selected cargo index for up to 320 ms and can withdraw its offer. Other seats remain available.
+- Reproduce the late contest from the previous preview. In a controlled repeat, the original occupant kept the contested seat and the returning jumper reached a different, deliberately selected seat after resuming their station.
+- Preserve the warning. An external script can still take the seat during a native request. The owner still checks the actual seat on arrival.
+
 ## 0.5.1-dev.8 · reliability preview
 
 - Keep the actor on a temporary physical link while the engine changes native parents. Recheck occupancy on the server and verify the final index. Recover an interrupted seat change without transferring station authority to someone else.

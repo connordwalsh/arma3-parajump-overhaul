@@ -1,12 +1,12 @@
 # Static-Line Parajumping Overhaul
 
-**Arma 3 · 0.5.1-dev.8 · reliability preview**
+**Arma 3 · 0.5.1-dev.9 · reliability preview**
 
 The [permanent MVP](https://github.com/connordwalsh/arma3-parajump-overhaul/tree/v0.5.0) preserves the approved handling model. This branch tests transfer safety, synchronization, freefall and interrupted actions. Read the [measured results](docs/Testing.md#reliability-preview) before planning a crew flight.
 
 Run a two-door jump from a moving USAF C-130J. Walk the aisle, clip onto the overhead cable and wait for the crew's call. Each jumpmaster can check the ground from their own door. Every jumper chooses when to leave.
 
-> **Avoid Return to seat in flight.** The MVP can kill a player during the transfer. This preview has passed controlled returns. A competing passenger can still cause a brief unintended seat change. Stay standing and restart the exercise for another pass. Multiplayer acceptance is open.
+> **Avoid Return to seat in flight.** The MVP can kill a player during the transfer. Controlled returns succeeded. The seat confirmation interval protects one observed race. A later external seat change can still interfere with the transfer. Stay standing and restart the exercise for another pass. Multiplayer acceptance is open.
 
 ## Start a flight
 

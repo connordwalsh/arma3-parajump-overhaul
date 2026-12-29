@@ -4,7 +4,17 @@ Use a disposable test mission, clean profiles, matching providers and a separate
 
 ## Reliability preview
 
+The seat confirmation results below use 0.5.1-dev.9. Camera, two-player flight, walking and replacement measurements were taken on 0.5.1-dev.8. The later build changes the return path and version fields. Keep previous measurements attached to their original build.
+
 These are observations from local, scripted flights. They use the actual addon and aircraft with separate Arma processes on one machine. The server verified signatures. They do not establish hosted play, a particular Internet latency, human mouse feel or unit acceptance.
+
+### Testing seat confirmation
+
+1. On a moving flight, take the left station from cargo 39. Return toward the bench unhooked. Have a second passenger take index 39 after the server first reports it vacant.
+2. On both the server and owner, record each GetInMan, GetOutMan and exact cargo index. A frame that enters the wrong seat fails this test even if it later recovers. Confirm the competing actor stays in 39.
+3. Confirm the original jumper is standing again with the same station, health and physical pack. Select an available alternate seat and verify that exact index on both machines.
+
+The earlier preview temporarily put the original jumper in seat 1. With the confirmation period, the server withdrew clearance and both views recorded a return to standing followed by correct entry into seat 41. This is one race timing. Vary the competing request around the end of the hold under latency and ownership changes. **Avoid airborne reseating outside controlled tests.**
 
 ### Matched first-person exits
 
@@ -21,13 +31,15 @@ For clearance, measure the actual free actor against the simulated fuselage, tes
 
 ### Observing a second jumper
 
-Use two graphical clients and watch each body from both perspectives. The preview's simultaneous T-11 and vanilla flight recorded about 200 consecutive rendered frames on each client. Both owners saw less than 4 mm of longitudinal body movement at separation. The opposing bodies stepped back 54 cm and 73 cm. The largest subsequent single-frame changes in aircraft coordinates reached 16.65 m and 4.08 m. These latter values include motion of the rendered aircraft itself. Both jumpers retained their equipment, received one correct canopy at 2.4 s and landed. Do not infer observer continuity from an owner's camera trace.
+Use two graphical clients and watch each body from both perspectives. The preview's simultaneous T-11 and vanilla flight recorded about 200 consecutive rendered frames on each client. Both owners saw less than 4 mm of longitudinal body movement at separation. The opposing bodies stepped back 54 cm and 73 cm. The largest subsequent single-frame changes in aircraft coordinates reached 16.65 m and 4.08 m. The same observer test on the MVP produced later peaks of about 16.60 m and 7.09 m. These values include changes in the rendered aircraft transform. The two builds show different contributions from aircraft and body movement. Both jumpers retained their equipment, received one correct canopy at 2.4 s and landed. Do not infer observer continuity from an owner's camera trace.
 
 On a dedicated server, load a separate flight for each JH main alongside a vanilla control. Check actual wings, landing, reservations and equipment. Two four-person flights covered all six JH mains, with a vanilla jumper in the first flight and a T-11 control in the second. A separate all-vanilla crew flew without JH. The crew logic requires forward-facing masters and aft-facing waiting jumpers.
 
 ### Movement and stopping
 
 Compare a walking owner and a passenger on two graphical clients. Use the same aircraft axes and nearest matching state ticket within 60 ms. Log the requested position, accepted position, simulated body, rendered support and rendered actor separately. Examine the half-turn only during the role transition. Measure unwanted heading drift while the role is stable. Compare each stop with its intended point after the owner releases input. A station becoming available says little about the actual stop error.
+
+The complete preview trial recorded 3,945 graphical comparisons, with a peak of 17.90 cm and no excursions above 25 cm. The 16 settled graphical stops stayed within 0.93 cm of the requested positions. The largest measured reversal step was 4.44 mm and overshoot was 3.91 mm. The remote headless peer still exceeded 25 cm in 389 of 3,944 comparisons, with a 29.36 cm peak and a longest excursion of 286 ms. Its visual transform is an engine measurement. It has no rendered view. Check the sequence on several machines before drawing conclusions about network readiness.
 
 One intermediate server-timing change reduced graphical excursions above 25 cm to 1 of 3,527 pairs, with a 25.12 cm peak. The headless observer still exceeded the threshold continuously for 2.06 s. A faster active cadence subsequently reduced that headless interval to 0.354 s in one run, but a missing passenger recording invalidated the full comparison. Neither result grants multiplayer acceptance. Check a [render callback](https://community.bohemia.net/wiki/Arma_3%3A_Event_Handlers/addMissionEventHandler) alongside the simulation heartbeat. Never fill a missing draw with a simulated sample.
 
