@@ -8,7 +8,7 @@ if (_row isNotEqualTo []) then {
         private _pair = _row param [14,[]];
         if (count _pair == 4) then {
             private _retired = localNamespace getVariable ["SLPO_retired",[]];
-            _retired pushBack [_u,_pair,diag_tickTime+0.55];
+            _retired pushBack [_u,_pair,diag_tickTime+0.55,0,0];
             localNamespace setVariable ["SLPO_retired",_retired];
             _row set [14,[]];
         };

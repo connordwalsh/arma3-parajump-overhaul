@@ -11,7 +11,7 @@ private _pose = _u getVariable ["SLPO_pose",[]];
 if (_stage == 1 && {(_pose param [0,-1]) == _ticket}) then {_p = _pose # 1; _yaw = _pose # 2};
 private _sign = [-1,1] select (_side max 0);
 if (_stage == 2) then {_p = [_sign*SLPO_jamb,SLPO_doorY,SLPO_deck]; _yaw = _sign * 90};
-if (_stage == 3) then {_p = [_sign*2.89,SLPO_doorY,SLPO_deck-0.25]; _yaw = _sign * 90};
+if (_stage == 3) then {_p = [_sign*SLPO_exitX,SLPO_doorY,SLPO_deck-0.25]; _yaw = _sign * 90};
 if (_stage == 4) then {_p = +(SLPO_seats # _seat); _p set [2,SLPO_deck]};
 private _previous = _u getVariable ["SLPO_view",[]];
 private _now = diag_tickTime;
@@ -36,9 +36,14 @@ if (_previous # 1 != _ticket || {_p isNotEqualTo (_previous # 2)} || {_yaw != (_
     _previous set [1,_ticket]; _previous set [2,_p]; _previous set [3,_yaw];
     _previous set [4,_previous # 7]; _previous set [5,_previous # 8];
     _previous set [6,_now];
-    private _seconds = [0,0.025,0.48,0.59,0.31] # _stage;
+    private _seconds = [0,0.025,0.48,0,0.31] # _stage;
     if (_new && {_stage == 1}) then {_seconds = 0.30};
-    if (_stage == 3 && {abs ((_previous # 4) # 0)>1.39}) then {_seconds = 0.37};
+    if (_stage == 3) then {
+        _seconds = SLPO_exitTimes select (abs ((_previous # 4) # 0)>1.39);
+        // A new witness starts at the current endpoint. Never replay a
+        // departed passenger's initial step from a fresh snapshot.
+        if ((_previous # 13) == 3 && {_new}) then {_seconds = 0};
+    };
     if (_turn) then {_seconds = SLPO_turnTime};
     // A seated proxy can also miss a short exit completely. Once per new
     // departure, while still attached, mirror the owner's animation locally.
@@ -86,10 +91,13 @@ if (!isDedicated && {_now >= (_previous param [11,0])} && {alive _u} && {lifeSta
 if (_t >= 1 && {(_previous param [10,-1]) > _now}) exitWith {};
 private _from = _previous # 4;
 private _hdg = _previous # 5;
-private _pos = _from vectorAdd ((_p vectorDiff _from) vectorMultiply _t);
+private _pos = if (_stage == 3 && {_t < 1}) then {
+    [_from,_sign,_t] call SLPO_fnc_exitArc
+} else {_from vectorAdd ((_p vectorDiff _from) vectorMultiply _t)};
+private _turnProgress = if (_stage == 3) then {_t*_t*(3-2*_t)} else {_t};
 private _angle = if (_previous # 12) then {
     [_hdg,_yaw,_from # 0,_t] call SLPO_fnc_turn
-} else {_hdg + (((_yaw-_hdg+540)%360)-180)*_t};
+} else {_hdg + (((_yaw-_hdg+540)%360)-180)*_turnProgress};
 [_u,_pair,_pos,_angle] call SLPO_fnc_pivot;
 _previous set [7,_pos]; _previous set [8,_angle];
 _previous set [10,_now+([0,0.5] select (_t >= 1))];

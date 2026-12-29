@@ -37,7 +37,12 @@ if (_stage == 0 && {!isNil {_u getVariable "SLPO_life"}} &&
     [_u,"done"] call SLPO_fnc_life;
 };
 if (_stage == 0 || {!alive _u} || {!alive _a} || {lifeState _u == "INCAPACITATED"} || {_u getVariable ["ACE_isUnconscious",false]}) exitWith {
-    if (!isNil {_u getVariable "SLPO_seatLink"}) then {[_u] call SLPO_fnc_seatLink};
+    // A cold takeover never had a live controller. Its bounded recovery owns
+    // this link until entry, death, locality loss or its deadline.
+    private _link = _u getVariable ["SLPO_seatLink",[]];
+    if (_link isNotEqualTo [] && {(_link # 2) != -2 || {!alive _u} || {_stage > 0} || {_local isNotEqualTo []}}) then {
+        [_u] call SLPO_fnc_seatLink;
+    };
     if (!isNil {_u getVariable "SLPO_transfer"}) then {
         _u setVariable ["SLPO_transfer",nil];
         if (!isNull _a) then {_u enableCollisionWith _a};

@@ -14,20 +14,16 @@ if (_stage == 2) then {
     _total = 0.48; _bearing = _dir * 90;
 };
 if (_stage == 3) then {
-    _end = [_dir*2.89,SLPO_doorY,SLPO_deck - 0.25];
-    _total = [0.63,0.39] select (abs (_start # 0) > 1.39);
+    _end = [_dir*SLPO_exitX,SLPO_doorY,SLPO_deck - 0.25];
+    _total = SLPO_exitTimes select (abs (_start # 0) > 1.39);
     _bearing = _dir * 90;
 };
 if (_stage == 4) then {_end = +(SLPO_seats # _seat); _end set [2,SLPO_deck]};
 private _t = (1 min (_age/_total)) max 0;
 private _blend = _t*_t*(3-2*_t);
-private _pos = _start vectorAdd ((_end vectorDiff _start) vectorMultiply _blend);
-if (_stage == 3) then {
-    // Cross the jamb on its centreline, with a small rising step then drop away.
-    _pos set [0,(_start # 0) + ((_end # 0)-(_start # 0))*_t];
-    _pos set [1,SLPO_doorY + ((_start # 1)-SLPO_doorY)*(1-(_t*2.5 min 1))];
-    _pos set [2,SLPO_deck - 0.10 - 0.15*_t^3 + 0.06*sin (180*_t)];
-};
+private _pos = if (_stage == 3) then {
+    [_start,_dir,_t] call SLPO_fnc_exitArc
+} else {_start vectorAdd ((_end vectorDiff _start) vectorMultiply _blend)};
 private _angle = if (_turn) then {
     [_heading,_bearing,_start # 0,_t] call SLPO_fnc_turn
 } else {_heading + (((_bearing-_heading+540)%360)-180)*_blend};
@@ -67,6 +63,15 @@ private _here = _a worldToModel ASLToAGL getPosASL _place;
 private _pending = ((_u getVariable ["SLPO_transfer",[]]) param [0,-1]) == _ticket;
 if (_dir * (_here # 0) < 2.47 && {_age < _total+0.12} && {alive _a}) exitWith {_local set [7,false]};
 if (!_pending && {([_u] call SLPO_fnc_plane) != _a || {_dir * (_here # 0) < 2.47} || {!alive _a}}) exitWith {["abort",[],_u] call SLPO_fnc_send};
+// On remote aircraft the last simulated pivot can lead the rendered foot.
+// Use only the existing clearance window, never hold an unparented actor.
+private _out = SLPO_exitX;
+if (!_pending && {hasInterface} && {_u == player} && {!local _a}) then {
+    private _seen = _a worldToModelVisual (_u modelToWorldVisual [0,0,0]);
+    _out = _dir * (_seen # 0);
+};
+if (_out < SLPO_exitX - 0.02 && {_age < _total+0.12}) exitWith {_local set [7,false]};
+if (SLPO_debug && {!_pending}) then {diag_log format ["[SLPO] exit edge %1",[_ticket,_age,_total,_out]]};
 private _world = _a modelToWorldWorld _end;
 private _speed = (velocity _a) vectorAdd (_a vectorModelToWorld [_dir*4.1,0,-1.9]);
 private _status = [_u,_ticket,_place,objNull,-1] call SLPO_fnc_transfer;

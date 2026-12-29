@@ -20,13 +20,17 @@ Get-FileHash -Algorithm SHA256 -LiteralPath 'dist/preview/@staticline/addons/slp
 
 [The builder](../tools/build.py) stages the addon outside the checkout's Git metadata, runs HEMTT check and build, packs a three-file mission with BI FileBank and inspects both PBOs. Find source, tool and output SHA-256 digests in `dist/preview/manifest.json`. For another run use a new name. Compare manifests and inspect unexpected changes. The exercise uses fixed timestamps. BI model binarization can vary between runs. Compare the members individually when the core hashes differ. The approved local baseline used pinned original compiled models. The public build starts with editable MLODs and carries no private build cache.
 
+### Source preview and the packaged beta
+
+The source build uses the editable models and an unbranded mod descriptor. It omits the separate Launcher artwork and signing keys. A fresh build produced different binary data for the two lamp models and the snap hook. Their editable inputs matched. The other PBO members and training mission matched the signed preview byte for byte. Compare the editable inputs, individual PBO members and mission hash before drawing conclusions from a different archive digest. A server must use the signature matching its exact PBO.
+
 ## Install and verify
 
 1. Close Arma. Preserve the existing mod folder, matching scenario and applicable server keys together in a separate dated location. Record their hashes. Rehearse the copy and restore in a spare directory first.
 2. Copy `dist/preview/@staticline` to a local mod directory and add the folder in Launcher. The folder contains `mod.cpp` and `addons/slpo_core.pbo`. Do not load a second copy. Add the required mods before it and save a separate test preset.
 3. Copy `dist/preview/MPMissions/SLPO_Drill.Altis.pbo` into the host's `MPMissions` directory. Avoid an unpacked copy with the same name. Compare the installed hashes with the manifest.
 4. The build is unsigned. For a signature-checked server use an authorized signing identity, sign the exact tested addon PBO with BI tools, verify it and install the matching public key under server `Keys`. Keep private keys outside this tree. Maintain normal signature verification. Server and players must load matching versions.
-5. Start a private Altis flight. Check the expansion name, left slot, assigned seat and main. Inspect the RPT for missing patches, models, functions or script errors. A trusted local diagnostic can read `getText (configFile >> "CfgPatches" >> "SLPO_Core" >> "slpoBuild")`. This preview reports `SLPO-0.5.1-dev.9`. The MVP reports `SLPO-MVP-0.5.0`.
+5. Start a private Altis flight. Check the expansion name, left slot, assigned seat and main. Inspect the RPT for missing patches, models, functions or script errors. A trusted local diagnostic can read `getText (configFile >> "CfgPatches" >> "SLPO_Core" >> "slpoBuild")`. This preview reports `SLPO-0.5.1-dev.15`. The MVP reports `SLPO-MVP-0.5.0`.
 
 ## Upgrade and rollback
 

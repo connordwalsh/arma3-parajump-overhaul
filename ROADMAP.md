@@ -4,7 +4,7 @@
 
 ## Phase One · reliability and multiplayer stability
 
-All five items are active. [Preview measurements](docs/Testing.md#reliability-preview) track the improvements and remaining failures. The current seat trial survived a contested return. Earlier flights passed the rendered walking comparison but still showed headless lag, a vertical camera step and a second-jumper correction. Forced replacement remains timing-sensitive. Human multiplayer acceptance remains open. The warning against airborne reseating remains in force.
+All five items are active. [Measured results](docs/Testing.md#reliability-preview) include successful recovery, timed conflicts and a failing last-moment seat claim. The observer still sees a delayed correction after separation. Headless delay, the vertical view change and forced reconnects remain open. Keep the warning against airborne reseating until the full matrix passes.
 
 | # | Gameplay outcome | Depends on | Completion evidence |
 |---|---|---|---|

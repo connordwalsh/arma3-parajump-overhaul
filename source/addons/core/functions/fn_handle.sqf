@@ -18,10 +18,28 @@ private _idx = _rows findIf {(_x # 0) == _u};
 private _r = _rows param [_idx max 0,[]];
 if (_idx < 0) then {_r = []};
 if (_ticket != (_r param [6,0])) exitWith {};
+// Locality can move between the last maintenance pass and the fast walk
+// queue. A new owner cannot continue the previous owner's cabin ticket.
+if (_idx >= 0 && {_r # 12 != _peer}) exitWith {};
 if (_idx < 0 && {(_world findIf {((_x # 2) findIf {(_x # 0) == _u}) >= 0}) >= 0}) exitWith {};
 private _role = _roles find _u;
 private _stage = _r param [1,0];
 if (_stage > 0 && {_stage < 3} && {_op != "abort"} && {([_u] call SLPO_fnc_plane) != _a}) exitWith {};
+// Recheck the server's own reservation when the owner has finished the
+// replication hold. A delayed or repeated challenge must never renew it.
+if (_op == "confirmSeat") exitWith {
+    if (_stage != 4 || {(_r param [17,-1]) != _ticket} ||
+        {(_r param [19,-1]) == _ticket} || {!isNull objectParent _u}) exitWith {};
+    _r set [19,_ticket];
+    private _seat = _r # 7;
+    private _ok = diag_tickTime < (_r # 18) && {!isNull ((_r # 14) # 2)} &&
+        {lifeState _u != "INCAPACITATED"} && {!(_u getVariable ["ACE_isUnconscious",false])} &&
+        {_rows findIf {(_x # 0) != _u && {_x # 1 == 4} && {_x # 7 == _seat}} < 0} &&
+        {[_a,_seat] call SLPO_fnc_vacant};
+    if (!_ok) then {_r set [18,0]};
+    _u setVariable ["SLPO_vacancy",[_ticket,_ok,_ok],_peer];
+    if (SLPO_debug) then {diag_log format ["[SLPO] final seat check %1",[_ticket,_seat,_ok]]};
+};
 if (_op in ["released","abort","seated","resumeStand"]) exitWith {
     if (_idx < 0) exitWith {};
     if (_op == "abort" || {_op == "released" && {_stage == 3}}) then {

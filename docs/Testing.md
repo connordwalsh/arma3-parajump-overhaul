@@ -4,7 +4,37 @@ Use a disposable test mission, clean profiles, matching providers and a separate
 
 ## Reliability preview
 
-The seat confirmation results below use 0.5.1-dev.9. Camera, two-player flight, walking and replacement measurements were taken on 0.5.1-dev.8. The later build changes the return path and version fields. Keep previous measurements attached to their original build.
+**0.5.1-dev.15 remains a beta.** The measured behavior below covers separate builds and local scripted clients. Keep the airborne reseating warning in place.
+
+| Check | Result | Reproduction |
+|---|---|---|
+| Seat transfer | Ten healthy loaded cycles on the right with the T-11 and Redux. A separate replacement jumper returned on the left. | Stand, take a station, return to a bench unhooked, sit, check health, kit, exact index and ownership, then repeat. |
+| Last-moment seat contention | **Failed.** The server saw seat 1 for 123 ms and the owner for 213 ms instead of 39, even though recall and a separate request for 41 succeeded. | In a private AI-piloted training flight, have a second passenger take 39 near the end of the final 140 ms. In the failing run the seat was occupied about 12 ms before native entry was requested. Record every cargo transition. |
+| Earlier seat contention | No unwanted entry when 39 was taken about 155 ms after the initial offer or 30 ms after the final approval. | Keep the conflicting passenger seated. Check that the first jumper retains the station, resumes standing and deliberately requests another available seat. |
+| Ownership and kit | Recovery passed on a retained headless peer. Death and loss of locality cancelled pending T-11 timers. | Interrupt during a return and after an armed release. Keep another jumper active. Inspect the original pack object, handlers, attachments and unrelated station. |
+| Reconnection | Orderly departure and rejoin passed. Rapid forced replacement still needs investigation. | Compare orderly exit, forced close before server removal and a replacement started after confirmed removal. Repeat on vanilla and on the provider stack. Keep signature checking enabled. |
+| Remote movement | Dev.15 recorded 3,610 matched graphical walking frames within 25 cm. Peak 21.85 cm. Worst observed stop error 9.02 mm. Headless failed for 1.66 s, peaking at 32.65 cm. | Use a separate graphical passenger and measure the actual drawn feet during starts, stops and reversals. Record the headless simulation and visual transforms separately. |
+| Mixed flight | Both scripted graphical clients landed with their loaded chest packs. The two opening commands occurred once per person at 2.410 s for T-11 and 2.407 s for vanilla. | Use an AI pilot, separate doors, ACE and Backpack on Chest Redux. Start the graphical owner before the headless peer and the second graphical player. Verify the two native canopies and both inventories. Other join orders sometimes stalled before the mission. |
+| AI landings | A scripted jumper died after canopy release at ground level in two runs with original Backpack on Chest. A stock game control with AI disabled also produced one fatality in twelve drops. | Compare active and disabled AI over the same ground. Capture parent, terrain height, velocity, injury and actual ground contact. These tests cannot establish the risk for a human pilot or jumper. |
+
+### Reading the exit traces
+
+With the same vanilla equipment and AI flight, measure the last attached and first free draws in aircraft coordinates. Positive Y is forward. Positive Z is up. The values describe the opening frame of freefall. They do not measure the whole descent.
+
+| Build and view | Door | Camera Y | Camera Z | Minimum physical distance from centreline | Opening command |
+|---|---|---:|---:|---:|---:|
+| dev.13 first person | Left | −0.032 m | −1.373 m | 2.967 m | 2.404 s |
+| dev.13 first person | Right | +0.039 m | −1.378 m | 2.821 m | 2.408 s |
+| dev.15 first person | Left | −0.042 m | −1.355 m | 3.076 m | 2.409 s |
+| dev.15 first person | Right | +0.034 m | −1.396 m | 2.713 m | 2.402 s |
+| dev.15 third person | Left | −0.076 m | +0.873 m | 3.067 m | 2.402 s |
+| dev.15 third person | Right | −0.209 m | +0.929 m | 2.693 m | 2.402 s |
+
+Each pair used the same camera setting on both doors. All six runs cleared the sampled geometry and opened once. The third-person camera moved upward and the first-person camera moved downward. **The seated observer still saw a delayed correction.** In the dev.13 first-person pair, the largest forward steps were 16.83 m and 16.92 m at 195 ms and 194 ms after the observer first saw separation. In the right-door trace, the remote jumper's world Y stayed unchanged at log precision for 87 ms while the plane covered 7.4 m. The owner moved continuously. Measure this independently of cabin walking. In the separate dev.15 mixed flight, the T-11 jumper saw a 16.84 m step in the vanilla jumper at 197 ms. The other view showed a 4.29 m step at 57 ms. Both observers were leaving the aircraft in this test.
+
+### Earlier controls
+
+The historical seat checks below use dev.9. The earlier camera, two-player, walking and replacement samples use dev.8.
 
 These are observations from local, scripted flights. They use the actual addon and aircraft with separate Arma processes on one machine. The server verified signatures. They do not establish hosted play, a particular Internet latency, human mouse feel or unit acceptance.
 

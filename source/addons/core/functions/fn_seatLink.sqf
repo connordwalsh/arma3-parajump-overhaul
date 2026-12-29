@@ -21,7 +21,10 @@ private _id = _u addEventHandler ["GetOutMan",{
     if (_active isEqualTo [] || {!local _actor} || {!alive _actor} ||
         {_carrier != _active # 5} || {!alive (_active # 1)} || {!isNull attachedTo _actor}) exitWith {};
     private _trip = _actor getVariable ["SLPO_trip",[]];
-    if ((_trip param [1,0]) != 4 || {_trip # 6 != _active # 2} || {_trip # 0 != _active # 1}) exitWith {};
+    private _retiring = (_active # 2) == -2 && {_trip isEqualTo []} &&
+        {isPlayer _actor == _active # 6} && {!isPlayer _actor || {hasInterface && {_actor == player}}} &&
+        {(_carrier getVariable ["SLPO_retiring",[]]) isEqualTo [_actor,_active # 1]};
+    if (!_retiring && {(_trip param [1,0]) != 4 || {_trip # 6 != _active # 2} || {_trip # 0 != _active # 1}}) exitWith {};
     _actor attachTo [_active # 0,[0,0,0]];
     _active set [4,attachedTo _actor == _active # 0];
 }];
@@ -30,4 +33,4 @@ _events pushBack ["GetOutMan",_id];
     private _handler = _u addEventHandler [_x,{[_this # 0] call SLPO_fnc_seatLink}];
     _events pushBack [_x,_handler];
 } forEach ["GetInMan","Local","Killed"];
-_u setVariable ["SLPO_seatLink",[_from,_air,_ticket,_events,false,_origin]];
+_u setVariable ["SLPO_seatLink",[_from,_air,_ticket,_events,false,_origin,isPlayer _u]];

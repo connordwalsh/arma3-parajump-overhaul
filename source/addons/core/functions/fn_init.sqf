@@ -18,12 +18,38 @@ if (isServer) then {
 };
 // Listen hosts present remote participants in the authority loop. Dedicated
 // clients cache only active aircraft and reconstruct the current accepted pose.
-if (!isServer) then {
+if (!isServer || {hasInterface}) then {
     [{
-        localNamespace setVariable ["SLPO_watch",(entities SLPO_type) select {
-            alive _x && {!isNil {_x getVariable "SLPO_board"}}
-        }];
+        if (!isServer) then {
+            localNamespace setVariable ["SLPO_watch",(entities SLPO_type) select {
+                alive _x && {!isNil {_x getVariable "SLPO_board"}}
+            }];
+        };
+        // A joining player may inherit a retired AI carrier without ever
+        // receiving the previous trip. Only recover its exact occupant once
+        // the new owner has no active controller, transfer or deployment.
+        if (isServer && {isNull player || {isNull objectParent player}}) exitWith {};
+        private _places = if (isServer) then {[objectParent player]} else {entities "SLPO_CabinPlace"};
+        {
+            private _lost = _x getVariable ["SLPO_retiring",[]];
+            if (_lost isEqualTypeParams [objNull,objNull]) then {
+                _lost params ["_u","_a"];
+                if (local _u && {alive _u} && {!isPlayer _u || {hasInterface && {_u == player}}} &&
+                    {objectParent _u == _x} &&
+                    {(_u getVariable ["SLPO_trip",[]]) isEqualTo []} &&
+                    {isNil {_u getVariable "SLPO_local"}} &&
+                    {isNil {_u getVariable "SLPO_transfer"}} &&
+                    {isNil {_u getVariable "SLPO_seatLink"}} &&
+                    {isNil {_u getVariable "SLPO_timer"}} &&
+                    {isNull attachedTo _u} && {[_a] call SLPO_fnc_supported} &&
+                    {([_u] call SLPO_fnc_plane) == _a}) then {
+                    [_u,_a,true] call SLPO_fnc_recover;
+                };
+            };
+        } forEach _places;
     },0.45] call CBA_fnc_addPerFrameHandler;
+};
+if (!isServer) then {
     [{
         {
             private _a = _x;

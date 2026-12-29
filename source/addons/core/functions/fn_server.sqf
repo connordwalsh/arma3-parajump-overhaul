@@ -17,9 +17,20 @@ for "_i" from (count _retired - 1) to 0 step -1 do {
             if (!isNull _place && {!isNull _body} && {objectParent _body == _place} && {local _body} && {!alive _body || {isNull attachedTo (_pair # 0)}}) then {
                 moveOut _body;
             };
-            // Ordinary release and recovery own the passenger. Never destroy
-            // a carrier, or any of its parents, while anybody occupies it.
-            if (isNull _place || {crew _place isEqualTo []}) then {
+            // An empty support can still be the passenger's physical link.
+            // The server can see arrival before the new owner receives the
+            // cargo parent. Keep the marked carrier through that final gap.
+            // Start once at first vacancy and only ever shorten the deadline.
+            private _lost = if (isNull _place) then {[]} else {_place getVariable ["SLPO_retiring",[]]};
+            private _pending = !isNull _place && {alive _body} &&
+                {(_lost param [0,objNull]) == _body} &&
+                {(_body getVariable ["SLPO_trip",[]]) isEqualTo []} &&
+                {isNull objectParent _body || {objectParent _body == (_lost param [1,objNull])}};
+            if (_pending) then {
+                if ((_job # 4) == 0) then {_job set [4,_now+2.1]};
+                if (!isNull objectParent _body) then {_job set [4,(_job # 4) min (_now+0.55)]};
+            };
+            if ((!_pending || {_now >= _job # 4}) && {isNull _place || {crew _place isEqualTo []}}) then {
                 private _axis = _pair # 3;
                 // The only simple object handed to a client during play.
                 // Request it back once the carrier is empty. Do not change
@@ -92,6 +103,9 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
                 if (local _u && {!isPlayer _u}) then {
                     [_u,_a] call SLPO_fnc_recover;
                 } else {
+                    // Give the current or next AI owner a recovery target tied
+                    // to this exact, retired support. Never transfer the group.
+                    (objectParent _u) setVariable ["SLPO_retiring",[_u,_a],true];
                     _returns pushBackUnique [_u,_a];
                     localNamespace setVariable ["SLPO_returns",_returns];
                 };
@@ -118,16 +132,14 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
             // Verify vacancy on the authority AFTER the support lets go.
             // Until then the actor is held on the support, even when the
             // client still sees an empty destination. Watch this single
-            // index during the owner's hold and allow one early revocation.
+            // index through the owner's bounded request and allow one veto.
             if (_stage == 4 && {!local _u} && {isNull objectParent _u} &&
                 {(_r param [17,-1]) != (_r # 6) || {_now < (_r param [18,0])}}) then {
                 private _index = _r # 7;
-                private _empty = !(_a lockedCargo _index) && {
-                    (fullCrew [_a,"cargo",true]) findIf {(_x # 2) == _index && {isNull (_x # 0)}} >= 0
-                };
+                private _empty = [_a,_index] call SLPO_fnc_vacant;
                 if ((_r param [17,-1]) != (_r # 6) || {!_empty}) then {
                     _r set [17,_r # 6];
-                    _r set [18,[0,_now+0.32] select _empty];
+                    _r set [18,[0,_now+1.32] select _empty];
                     _u setVariable ["SLPO_vacancy",[_r # 6,_empty],_peer];
                     if (SLPO_debug) then {diag_log format ["[SLPO] vacancy at release %1",[_r # 6,_index,_empty]]};
                 };

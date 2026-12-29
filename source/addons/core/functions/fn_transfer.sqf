@@ -5,16 +5,14 @@ if (!local _u || {isRemoteExecuted} || {isNull _from} || {_seat >= 0 && {!alive 
 private _now = diag_tickTime;
 private _work = _u getVariable ["SLPO_transfer",[]];
 if ((_work param [0,-1]) != _ticket) then {
-    _work = [_ticket,_now,false,0,false,0];
+    // Released, next poll, restoring, first hold, challenge sent, entry
+    // sent, final hold. Both holds share the original 180 ms budget.
+    _work = [_ticket,_now,false,0,false,0,false,false,0];
     _u setVariable ["SLPO_transfer",_work];
 };
 private _parent = objectParent _u;
 private _return = _seat > 0 && {typeOf _from == "SLPO_CabinPlace"};
-private _available = {
-    !(_to lockedCargo _seat) && {
-        (fullCrew [_to,"cargo",true]) findIf {(_x # 2) == _seat && {isNull (_x # 0)}} >= 0
-    }
-};
+private _available = {[_to,_seat] call SLPO_fnc_vacant};
 if (_parent == _from && {!(_work # 2)}) then {
     if (_return && {!(call _available) || {!isNull attachedTo _u}}) exitWith {_work set [4,true]};
     if (_return) then {[_u,_from,_to,_ticket] call SLPO_fnc_seatLink};
@@ -25,34 +23,39 @@ if (_parent == _from && {!(_work # 2)}) then {
 };
 private _age = _now-(_work # 1);
 private _offer = _u getVariable ["SLPO_vacancy",[]];
-if (_return && {isNull _parent} && {!isServer} && {!(_work # 4)}) then {
+if (_return && {isNull _parent} && {!isServer} && {!(_work # 4)} && {_work # 3 == 0}) then {
+    if (_age >= 1.32) then {_work set [4,true]};
     if ((_offer param [0,-1]) == _ticket) then {
-        // Cargo occupancy can arrive after clearance. Keep the actor on
-        // the physical link through that replication interval. A server veto
-        // can cancel the offer until we request entry. After that the actual
-        // native index decides whether to accept or recall this passenger.
-        if ((_work # 3) == 0) then {
-            if !(_offer # 1) then {_work set [4,true]};
-            if ((_work # 5) == 0) then {_work set [5,_now+0.18]};
-            if (_age >= 1.32) then {_work set [4,true]};
+        if !(_offer # 1) exitWith {_work set [4,true]};
+        if ((_work # 5) == 0) then {_work set [5,_now+0.04]};
+        // Check this ticket on the original link. Leave time after the
+        // reply for the server's vacancy monitor to revoke a late claim.
+        if (!(_work # 4) && {!(_work # 6)} && {_now >= _work # 5}) then {
+            _work set [6,["confirmSeat",[],_u] call SLPO_fnc_send];
         };
-    } else {
-        if (_age >= 1.32) then {_work set [4,true]};
+        if ((_work # 6) && {_offer param [2,false]} && {(_work # 8)==0}) then {
+            _work set [8,_now+0.14];
+        };
     };
 };
-if (_return && {isNull _parent} && {!isServer} && {!(_work # 4)} &&
-    {(_offer param [0,-1]) != _ticket || {_now < _work # 5}}) exitWith {0};
+if (_return && {isNull _parent} && {!isServer} && {!(_work # 4)} && {_work # 3 == 0} &&
+    {!(_work # 6) || {(_offer param [0,-1]) != _ticket} || {!(_offer param [2,false])} ||
+     {(_work # 8)==0} || {_now < _work # 8}}) exitWith {0};
 if (isNull _parent && {_seat >= 0} && {_now >= _work # 3}) then {
     _work set [3,_now+0.24];
     if (_return) then {
-        // Check the actual seat before every indexed request. If an
-        // outside seat change won, keep the same actor on the same support.
-        if (_now-(_work # 1) > 1.32 || {!(call _available)}) then {_work set [4,true]};
+        // A native request can take longer than the polling interval.
+        // Do not submit a second move while the first may still arrive.
+        private _veto = !isServer && {(_offer param [0,-1]) == _ticket} && {!(_offer # 1)};
+        if (_age >= 1.32 || {_veto} || {!(call _available)}) then {_work set [4,true]};
         if (_work # 4) then {
             _u moveInCargo [_from,0];
         } else {
-            if (SLPO_debug) then {diag_log format ["[SLPO] confirmed return %1",[_ticket,_seat,local _to,typeOf attachedTo _u,_age]]};
-            _u moveInCargo [_to,_seat];
+            if !(_work # 7) then {
+                _work set [7,true];
+                if (SLPO_debug) then {diag_log format ["[SLPO] confirmed return %1",[_ticket,_seat,local _to,typeOf attachedTo _u,_age]]};
+                _u moveInCargo [_to,_seat];
+            };
         };
     } else {
         _u moveInCargo [_to,_seat];
@@ -65,7 +68,7 @@ private _arrived = if (_seat < 0) then {isNull _parent} else {_parent == _to};
 if (_return && {_arrived}) then {
     private _index = [_u,_to] call SLPO_fnc_seat;
     _arrived = _index == _seat;
-    if (!_arrived && {_index > 0} && {_work # 3 > 0} && {!(_work # 4)}) then {
+    if (!_arrived && {_index > 0} && {_work # 7} && {!(_work # 4)}) then {
         _work set [4,true];
         [_u,_from,_to,_ticket,true] call SLPO_fnc_seatLink;
         unassignVehicle _u;

@@ -1,5 +1,16 @@
 # Development history
 
+## 0.5.1-dev.15 · development preview
+
+- Split the existing seat wait around server confirmation so that a late revocation can reach the passenger before native entry. The airborne reseating warning remains.
+- Dev.14 rejected stale ownership on the fast movement path and kept the old support through the final parent change.
+- Dev.13 recovered playable AI takeovers, rejected expired seat offers and checked the visible step before leaving the aircraft.
+- Dev.12 eliminated repeated indexed entry requests and matched the observer's exit arc to the jumper.
+- Dev.11 retained abandoned supports during recovery on the new machine that controls the unit.
+- Dev.10 introduced ticket-specific cargo confirmation, including a check for occupied or locked destinations.
+
+The permanent baseline remains **v0.5.0**. [Read the evidence and limitations](docs/Testing.md#reliability-preview).
+
 ## 0.5.1-dev.9 · seat confirmation
 
 - Keep the passenger linked for another 180 ms after receiving a positive vacancy response. The server watches the selected cargo index for up to 320 ms and can withdraw its offer. Other seats remain available.
