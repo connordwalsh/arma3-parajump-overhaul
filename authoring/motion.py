@@ -1,0 +1,110 @@
+"""Original motion generator. Blender 5.3, launch from the repository root.
+Solve in metres, right/forward/up. BI bind markers are reference pivots only.
+"""
+import bpy, hashlib
+from pathlib import Path
+import os
+p = Path(os.environ['ARMA3_TOOLS'])/'FBXToRTM/bindPoseMan.fbx'
+assert hashlib.sha256(p.read_bytes()).hexdigest() == '97d253ea57affc261c3e45b1ff4d127cc14fe5a971f13ce5af3d5aebf32d21db'
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.wm.fbx_import(filepath=str(p))
+joints = {o.name[1:].lower():o.matrix_world.translation.copy() for o in bpy.context.scene.objects if o.type == 'MESH' and o.name.startswith('e')}
+
+from math import radians, sin, cos, pi, sqrt
+from mathutils import Vector as V, Matrix as M
+from struct import pack
+out = Path('source/addons/core/art')
+out.mkdir(parents=True,exist_ok=True)
+bind = {n: V((-v.x,v.z,v.y)) for n,v in joints.items() if not n.startswith(('wpn','slot'))}
+def rot(deg, axis='X'):
+    return M.Rotation(radians(deg),3,axis)
+def pose(kind,t):
+    # Hips shift back slightly as the sternum goes past the frame.
+    lean = kind == 'brace'
+    h = sin(pi*t)**2
+    reach = (1-cos(pi*t))/2
+    pitch = 54+1.0*h if lean else 16+10*h
+    drop = 0.10 if lean else 0.17-0.11*reach
+    base = V((0,0.03 if lean else 0.02,-drop))
+    hook = kind == 'hook'
+    rise = kind == 'rise'
+    if hook or rise:
+        pitch=8-17*h if hook else 8+23*(1-reach)
+        drop=.042 if hook else .042+.32*(1-reach)
+        base = V((0,.03,-drop))
+    matrices = {}
+    def place(bone,R,dst):
+        matrices[bone] = (R,dst-R@bind[bone])
+    def at(n,parent):
+        r,d = matrices[parent]
+        return r@bind[n]+d
+    def orient(bone,child,start,end):
+        R=(bind[child]-bind[bone]).rotation_difference(end-start).to_matrix()
+        place(bone,R,start)
+        return at(child,bone)
+    def solve(root,mid,tip,src,dst,hint):
+        a=(bind[mid]-bind[root]).length
+        b=(bind[tip]-bind[mid]).length
+        length=min(a+b-0.0001,max(abs(a-b)+0.001,(dst-src).length))
+        axis=(dst-src).normalized()
+        offset=(a*a-b*b+length*length)/(2*length)
+        tv=(hint-axis*axis.dot(hint)).normalized()
+        elbow=src+axis*offset+tv*sqrt(max(0,a*a-offset*offset))
+        elbow=orient(root,mid,src,elbow)
+        return orient(mid,tip,elbow,src+axis*length)
+    place('hips',M.Identity(3),base)
+    place('pelvis',M.Identity(3),base)
+    parent='hips'
+    for n,f in zip(['spine','spine1','spine2','spine3','neck','neck1','head'],[0.6,0.88,1,1,0.84,0.65,0.45]):
+        place(n,rot(-pitch*f),at(n,parent))
+        parent=n
+    matrices['camera']=matrices['spine2']
+    for s,side in ((-1,'left'),(1,'right')):
+        shoulder,arm,elbow,wrist,thigh,knee,foot=[side+n for n in ('shoulder','arm','forearm','hand','upleg','leg','foot')]
+        matrices[shoulder]=matrices['spine3']
+        armroot=at(arm,shoulder)
+        grip = V((s*.423,.31,.23)) if lean else V((s*.094,.32,.18+reach*.05))
+        if hook:
+            grip = V((s*(.133+.067*h),.30-.23*h,.19+.84*h)) if s==1 else V((s*.10,.29,.11+.38*h))
+        if rise:
+            grip = V((s*.14,.26,.09-.19*(1-reach)))
+        tip=solve(arm,elbow,wrist,armroot,grip,V((s*.86,-1,-.8)))
+        # hand travels up the jamb, or inward over the reserve
+        digit=wrist+'index1'
+        orient(wrist,digit,tip,tip+(V((.16*s,.1,1)) if lean else (V((-.1*s,.23,1)) if hook else V((-s,.10,.56)))))
+        for name in bind:
+            if name.startswith(wrist) and name!=wrist: matrices[name]=matrices[wrist]
+        ankle=V((s*(.155 if lean else .13-.05*reach), s*.075-.10 if lean else s*.19*(1-reach),-.891+(.0 if lean else .11*reach)))
+        if hook or rise:
+            ankle=V((s*.145,s*.083+(.22*(1-reach) if rise else 0),-.891))
+        ankle=solve(thigh,knee,foot,at(thigh,'pelvis'),ankle,V((s*.12,1,0)))
+        place(foot,rot(-25*reach if kind == 'exit' else 0),ankle)
+        matrices[side+'toebase']=matrices[foot]
+        for n in (arm,elbow,thigh,knee):
+            matrices[n+'roll']=matrices[n]
+    return matrices
+
+def write(name,count):
+    keys=sorted(set(pose(name,0))-{'hips'})
+    key=lambda n:pack('<32s',n.encode())
+    data=bytearray(pack('<8s3fII',b'RTM_0101',0,0,0,count,len(keys)))
+    data.extend(b''.join(map(key,keys)))
+    for frame in range(count):
+        t=frame/(count-1)
+        mats=pose(name,t)
+        data.extend(pack('<f',t))
+        for n in keys:
+            r,d=mats[n]
+            # RTM uses reversed horizontal axes and an origin at the soles.
+            flip=M.Diagonal(V((-1,-1,1)))
+            r=flip@r@flip
+            d=flip@d + V((0,0,1.017))
+            axes=(0,2,1)
+            assert abs(r.determinant()-1)<.001
+            data.extend(key(n)+pack('<12f',*[r[i][j] for j in axes for i in axes],*[d[i] for i in axes]))
+    (out/(name+'.rtm')).write_bytes(data)
+    print(name,len(keys),count,len(data))
+write('brace',8)
+write('exit',12)
+write('hook',17)
+write('rise',11)

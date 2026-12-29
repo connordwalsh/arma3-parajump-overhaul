@@ -1,0 +1,10 @@
+disabledAI=1;
+respawn=3;
+respawnOnStart=-1;
+respawnDelay=4;
+skipLobby=1;
+joinUnassigned=1;
+briefing=0;
+onLoadName="Static Line | Seated observer";
+class Header {gameType="COOP"; minPlayers=1; maxPlayers=1;};
+showMap=0;

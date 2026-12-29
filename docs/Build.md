@@ -1,0 +1,42 @@
+# Build, install and recover
+
+## Build the exact source revision
+
+Use Windows, Git, Python 3.11 or newer, [HEMTT 1.24.0](https://github.com/BrettMayson/HEMTT/releases/tag/v1.24.0) for Windows x64, Arma 3 and [Arma 3 Tools](https://store.steampowered.com/app/233800/Arma_3_Tools/). Install the [game dependencies](Compatibility.md) separately. Start from a clean working directory. Give HEMTT a working game and Binarize installation. Allow the staging links it requires.
+
+In PowerShell, enter full installation paths at the prompts without surrounding quotes. Use a new checkout for the permanent reference.
+
+```powershell
+git clone https://github.com/connordwalsh/arma3-parajump-overhaul.git
+Set-Location arma3-parajump-overhaul
+git switch --detach v0.5.0
+$env:HEMTT = Read-Host 'Full path to hemtt.exe'
+$env:ARMA3_TOOLS = Read-Host 'Arma 3 Tools installation directory'
+python tools/check.py
+python tools/build.py --name baseline
+Get-FileHash -Algorithm SHA256 -LiteralPath 'dist/baseline/@staticline/addons/slpo_core.pbo'
+```
+
+[The builder](../tools/build.py) stages the addon outside the checkout's Git metadata, runs HEMTT check and build, packs a three-file mission with BI FileBank and inspects both PBOs. Find source, tool and output SHA-256 digests in `dist/baseline/manifest.json`. For another run use a new name. Compare manifests and inspect unexpected changes. The exercise uses fixed timestamps. BI model binarization can vary between runs. Compare the members individually when the core hashes differ. The approved local baseline used pinned original compiled models. The public build starts with editable MLODs and carries no private build cache.
+
+## Install and verify
+
+1. Close Arma. Preserve the existing mod folder, matching scenario and applicable server keys together in a separate dated location. Record their hashes. Rehearse the copy and restore in a spare directory first.
+2. Copy `dist/baseline/@staticline` to a local mod directory and add the folder in Launcher. The folder contains `mod.cpp` and `addons/slpo_core.pbo`. Do not load a second copy. Add the required mods before it and save a separate test preset.
+3. Copy `dist/baseline/MPMissions/SLPO_Drill.Altis.pbo` into the host's `MPMissions` directory. Avoid an unpacked copy with the same name. Compare the installed hashes with the manifest.
+4. The build is unsigned. For a signature-checked server use an authorized signing identity, sign the exact tested addon PBO with BI tools, verify it and install the matching public key under server `Keys`. Keep private keys outside this tree. Maintain normal signature verification. Server and players must load matching versions.
+5. Start a private Altis flight. Check the expansion name, left slot, assigned seat and main. Inspect the RPT for missing patches, models, functions or script errors. A trusted local diagnostic can read `getText (configFile >> "CfgPatches" >> "SLPO_Core" >> "slpoBuild")`. The MVP reports `SLPO-MVP-0.5.0`.
+
+## Upgrade and rollback
+
+Stage the whole new pair first. Test both PBOs on a separate preset. With the game closed, replace the mod as a unit and update the mission at the same time. Never merge old and new addons or signatures. After a failed copy, keep it isolated and restore both saved originals. Recheck their hashes, load order and first boarding before resuming. Remove only obsolete keys exclusively used by the retired build. To uninstall, unload the mod and remove its dedicated folder and exercise after preserving any edits. Leave profiles, saves and other mods untouched.
+
+## Optional art work
+
+No generator is needed for a normal build. In a disposable branch, run `python authoring/hardware.py` with HEMTT set as above, then `python authoring/place.py` to regenerate original models and materials. The hardware generator pins the reference HEMTT binary. For new motion keys, use Blender 5.3.1 with the local BI bind pose and ARMA3_TOOLS set. From the repository root run the following in a fresh process.
+
+```powershell
+blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python authoring/motion.py
+```
+
+The generators overwrite corresponding editable assets. Review every diff, rebuild from source and check the passenger proxy, all motions, view limits, lights and webbing in the game. Never add a BI reference file to the repository.

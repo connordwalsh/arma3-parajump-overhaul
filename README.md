@@ -1,5 +1,37 @@
 # Static-Line Parajumping Overhaul
 
-Historical source snapshot for Arma 3, version 0.1.0.10. This development build depends on CBA_A3, USAF Main and USAF Utility. Use only the passenger C-130J.
+**Arma 3 · v0.5.0 · SLPO-MVP-0.5.0 · development baseline**
 
-**Avoid Return to seat in flight.** This action can kill the player. Multiplayer acceptance is incomplete. No software or asset license has been granted by this publication.
+Run a two-door jump from a moving USAF C-130J. Walk the aisle, clip onto the overhead cable and wait for the crew's call. Each jumpmaster can check the ground from their own door. Every jumper chooses when to leave.
+
+> **Avoid Return to seat in flight.** It can kill a player during the transfer into cargo. Stay standing and restart the exercise for another pass. Multiplayer acceptance is open.
+
+## Start a flight
+
+1. Install [CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997), [USAF Main](https://steamcommunity.com/sharedfiles/filedetails/?id=2397360831) and [USAF Utility](https://steamcommunity.com/sharedfiles/filedetails/?id=2397376046) separately. Use the **passenger** `USAF_C130J`. The freighter and other aircraft are outside this profile.
+2. Follow the [Windows build and installation guide](docs/Build.md). This repository contains editable source. Load the resulting `@staticline` after the required mods on the server, players and headless clients.
+3. Host a private Altis session with `SLPO_Drill.Altis.pbo`. Choose **Left jumpmaster**. Leave the pilot slot empty for the AI. Use daylight, 650 m and vanilla for a first pass.
+4. Look toward the ramp, select **Stand** in Arma's action menu and move with WASD. The slot places you near the door. Walk past the opening and take the station to receive authority. See the [crew guides](#crew-guides) before jumping.
+
+## What the MVP preserves
+
+- Continuous movement in aircraft coordinates. Jumpers face aft, masters turn toward the line in a mirrored 0.68-second step. Arma handles head movement and free look.
+- Two jumpmaster stations, voluntary leaning, separate paratroop doors and three ways to coordinate the lights. Red is procedural by default. Commands travel over voice.
+- Native scroll actions and four configurable CBA shortcuts. Green never ejects anyone.
+- Yellow webbing, limited travel while hooked, an outward turn on departure and a native opening request after 2.4 seconds by default.
+- Vanilla mains and six optional JH mains, including the T-11. ACE and either supported chest system are optional. No aircraft, canopy or provider files are bundled.
+
+## Crew guides
+
+| If you are… | Start here |
+|---|---|
+| Jumping | [Equipment, movement, hook, exit and landing](docs/Player.md) |
+| Running a door | [Stations, lights, observation and handover](docs/Jumpmaster.md) |
+| Flying or making a scenario | [Aircraft, seats, drill parameters and coordination](docs/Missions.md) |
+| Running a server | [All settings, bindings and network policy](docs/Administration.md) · [Compatibility](docs/Compatibility.md) |
+| Building or changing the addon | [Build, install and recovery](docs/Build.md) · [Architecture](docs/Development.md) · [Contributing](CONTRIBUTING.md) |
+| Evaluating a change | [Tests, limitations and troubleshooting](docs/Testing.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) |
+
+The permanent MVP records an approved handling model. Remote players can lag, the first freefall view can shift forward, forced reconnects can log verification errors, and interrupted actions need wider coverage. Use isolated flights until the [acceptance checks](docs/Testing.md) are complete.
+
+See [credits and rights](RIGHTS.md). No public software or asset license has been selected.

@@ -5,9 +5,9 @@ author = "Static-Line project"
 
 [version]
 major = 0
-minor = 1
+minor = 5
 patch = 0
-build = 10
+build = 0
 git_hash = 0
 
 [files]

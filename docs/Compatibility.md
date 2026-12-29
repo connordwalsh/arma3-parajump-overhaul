@@ -1,0 +1,39 @@
+# Compatibility and equipment
+
+## Load order
+
+| Component | Required | Reference installation |
+|---|---|---|
+| Arma 3 | Yes | 2.22.154089 |
+| [CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997) | Yes | 3.20.0.261124, settings, keybinding, XEH and per-frame handlers |
+| [USAF Main](https://steamcommunity.com/sharedfiles/filedetails/?id=2397360831) and [Utility](https://steamcommunity.com/sharedfiles/filedetails/?id=2397376046) | Yes | 1.0.6.2, passenger C-130J |
+| [ACE](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057) | Optional | 3.21.4.117. Required for the tested chest integrations. |
+| [BackpackOnChest](https://steamcommunity.com/sharedfiles/filedetails/?id=820924072) **or** [Redux](https://steamcommunity.com/sharedfiles/filedetails/?id=2372036642) | Optional | Original 1.2 or Redux 2.4.0.0. Load one. |
+| [JH Parachutes](https://steamcommunity.com/sharedfiles/filedetails/?id=2805087811) | Optional | Native main mappings below. No ACE requirement for the tested T-11 path. |
+| @staticline | Yes | Load last for this comparison. |
+
+Use the same selection on the server, clients and headless peers. The above versions describe the reference configuration. Recheck actual class providers after updates.
+
+## Mains
+
+| Main | Worn backpack | Expected canopy |
+|---|---|---|
+| Vanilla | `B_Parachute` | `Steerable_Parachute_F` |
+| T-11 | `J_e_J_backpack_t11` | `J_e_J_parachute_t11` |
+| T-10 Olive | `J_e_J_backpack_t10_Old` | `J_e_J_parachute_t10_old` |
+| T-10 Modern | `J_e_J_backpack_t10_35` | `J_e_J_parachute_t10_35` |
+| MC6 | `J_e_J_backpack_mc6` | `J_e_J_parachute_mc6` |
+| Intruder | `J_e_J_backpack_intruder` | `J_e_J_parachute_intruder` |
+| Intruder Blue AFF | `J_e_J_backpack_intruder_Blue_AFF` | `J_e_J_parachute_intruder_blue` |
+
+[Discovery](../source/addons/core/functions/fn_mains.sqf) checks `J_e_J_parachute_T10` and `J_e_J_Anims`, public backpack scope, inheritance, simulation, exact canopy mapping and both class providers at mission start. Vanilla stays available with JH present or absent. A changed JH mapping requires review. A supported class in the registry does not prove a particular player still has that object equipped.
+
+Leave `SLPO_packs` blank for the listed mains. For additional tested native equipment, separate exact class names with commas, spaces or semicolons. The [validator](../source/addons/core/functions/fn_usable.sqf) still checks the physical bag, backpack flag, simulation and canopy inheritance. A listed reserve or failed known JH mapping cannot be promoted through the text field. Independently scripted deployment systems need a separate race test.
+
+## Chest and medical integrations
+
+Move the kitbag to the chest using the provider's action before equipping a back main. The drill detects `bocr_main` or `zade_boc`. Its Original load omits binoculars because the older inventory path had a problem with that item. Redux includes them. The local visual correction checks the provider's chest container function and preserves the actual inventory. Check pouch visibility and contents again after landing.
+
+ACE unconsciousness affects cabin eligibility. Reserve mappings use `ace_reserveParachute`. A player may retain an `ACE_ReserveParachute` where an AI has no bag after landing. Neither result supplies a fresh main. The native Arma wheel remains the interaction surface. Test medical, voice, custom loadout and competing weapon or parachute scripts with the unit's actual preset.
+
+[Installation](Build.md) · [Regression tests](Testing.md) · [Credits and terms](../RIGHTS.md)
