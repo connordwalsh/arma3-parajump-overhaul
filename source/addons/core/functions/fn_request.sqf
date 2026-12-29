@@ -5,7 +5,7 @@ if (isNull _u || {!alive _a} || {!([_a] call SLPO_fnc_supported)}) exitWith {};
 private _peer = remoteExecutedOwner;
 if (SLPO_debug && {_op != "move"}) then {diag_log format ["[SLPO] network %1 caller %2 actor owner %3 player %4 remote %5",_op,_peer,owner _u,isPlayer _u,isRemoteExecuted]};
 if (_peer <= 2 || {_peer != owner _u} || {!isPlayer _u} || {!isRemoteExecuted}) exitWith {};
-if !(_op in ["left","right","give","stand","sit","hook","off","open","close","red","green","lean","inside","jump","move","seated","abort","released"]) exitWith {};
+if !(_op in ["left","right","give","stand","sit","hook","off","open","close","red","green","lean","inside","jump","move","seated","resumeStand","abort","released"]) exitWith {};
 if (_op == "move" && {count _extra != 3 || {!(_extra isEqualTypeAll 0)} || {_extra findIf {!finite _x || {abs _x > 720}} >= 0}}) exitWith {};
 if (_op != "move" && {count _extra > 0}) exitWith {};
 private _queue = localNamespace getVariable ["SLPO_queue",[]];

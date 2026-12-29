@@ -35,7 +35,7 @@ if (_now >= (_local # 11) && {_q distance (_local # 12) > 0.008 || {abs (((_yaw-
     ["move",[_q # 0,_q # 1,_yaw],_u] call SLPO_fnc_send;
     // Raise cadence only while taking a step. Idle checks and
     // the final stop correction retain their previous throttle.
-    _local set [11,_now+([0.075,0.050] select _walk)]; _local set [12,_q]; _local set [16,_yaw];
+    _local set [11,_now+([0.075,0.040] select _walk)]; _local set [12,_q]; _local set [16,_yaw];
     _local set [22,_now+0.30];
 };
 // A server tick may coalesce the last two steps. Check once after motion

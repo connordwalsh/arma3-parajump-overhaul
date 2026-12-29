@@ -10,7 +10,7 @@ if (_timer isNotEqualTo []) then {
     private _live = _u getVariable ["SLPO_trip",[]];
     private _valid = _life == _u && {alive _u} && {!isNull _object} &&
         {_live isEqualTo [] || {(_live # 6)==_id && {_live # 1 == 3}}} && {isNull objectParent _u} && {isNull attachedTo _u} &&
-        {unitBackpack _u == _object} && {backpack _u == _bag} && {!isTouchingGround _u};
+        {unitBackpack _u == _object} && {[_u,_bag] call SLPO_fnc_usable} && {!isTouchingGround _u};
     if (!_valid || {_now >= _when+_delay}) then {
         _u setVariable ["SLPO_timer",nil];
         if (_valid) then {
@@ -29,7 +29,15 @@ private _r = _u getVariable ["SLPO_trip",[]];
 private _local = _u getVariable ["SLPO_local",[]];
 private _a = _r param [0,objNull];
 private _stage = _r param [1,0];
+if (_stage > 0 && {alive _u} && {isNil {_u getVariable "SLPO_life"}}) then {
+    [_u,"watch"] call SLPO_fnc_life;
+};
+if (_stage == 0 && {!isNil {_u getVariable "SLPO_life"}} &&
+    {isNil {_u getVariable "SLPO_timer"}} && {isNil {_u getVariable "SLPO_collision"}}) then {
+    [_u,"done"] call SLPO_fnc_life;
+};
 if (_stage == 0 || {!alive _u} || {!alive _a} || {lifeState _u == "INCAPACITATED"} || {_u getVariable ["ACE_isUnconscious",false]}) exitWith {
+    if (!isNil {_u getVariable "SLPO_seatLink"}) then {[_u] call SLPO_fnc_seatLink};
     if (!isNil {_u getVariable "SLPO_transfer"}) then {
         _u setVariable ["SLPO_transfer",nil];
         if (!isNull _a) then {_u enableCollisionWith _a};

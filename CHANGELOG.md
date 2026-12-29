@@ -1,5 +1,15 @@
 # Development history
 
+## 0.5.1-dev.8 · reliability preview
+
+- Keep the actor on a temporary physical link while the engine changes native parents. Recheck occupancy on the server and verify the final index. Recover an interrupted seat change without transferring station authority to someone else.
+- Allow closely spaced server frames to consume one interval of walking credit. Increase the active sample ceiling from 20 to 25 messages per second per moving owner. Idle checks retain their existing interval.
+- Use the last rendered doorway when the physical clearance checks allow it. The native freefall view still lowers as the body rotates into freefall.
+- Cancel the old owner's pending action when control changes. Keep the physical backpack check through deployment.
+- Reproduce rapid replacement diagnostics with the addon absent. Preserve server integrity checks. See [test evidence and outstanding work](docs/Testing.md#reliability-preview).
+
+No new dependency, animation, control, version tag or public license accompanies this preview.
+
 ## 0.5.0 · SLPO-MVP-0.5.0
 
 Permanent reference for approved gameplay. Version and presentation metadata changed in the addon and Altis exercise. The gameplay scripts, animation definitions, mission logic and editable art match 0.1.0.10. The tag stays fixed. Corrections use subsequent versions. [Acceptance is incomplete](docs/Testing.md).

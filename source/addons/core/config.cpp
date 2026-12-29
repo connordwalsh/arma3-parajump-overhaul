@@ -2,9 +2,9 @@ class CfgPatches {
     class SLPO_Core {
         name = "Static-Line Parajumping Overhaul";
         author = "Static-Line project";
-        versionStr = "0.5.0.0";
-        versionAr[] = {0,5,0,0};
-        slpoBuild = "SLPO-MVP-0.5.0";
+        versionStr = "0.5.1.8";
+        versionAr[] = {0,5,1,8};
+        slpoBuild = "SLPO-0.5.1-dev.8";
         requiredVersion = 2.22;
         requiredAddons[] = {"A3_Functions_F","A3_Anims_F_Config_Sdr","A3_Weapons_F_Ammoboxes","cba_settings","cba_keybinding","cba_xeh","USAF_C130J","USAF_C130J_C"};
         units[] = {};
@@ -34,9 +34,11 @@ class CfgFunctions {
             class handle {};
             class server {};
             class owner {};
+            class life {};
             class transition {};
             class turn {};
             class transfer {};
+            class seatLink {};
             class motion {};
             class controls {};
             class present {};

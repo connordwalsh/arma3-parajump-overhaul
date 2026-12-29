@@ -6,7 +6,7 @@ if ((_r param [1,0]) == 1 && {count _pose > 0}) then {_r set [2,_pose # 4]};
 private _a = _r param [0,vehicle _u];
 if !([_a] call SLPO_fnc_supported) exitWith {false};
 private _board = _a getVariable ["SLPO_board",SLPO_blank];
-if (!(_op in ["move","released","abort","seated"]) && {!([_u,_a,_op,_board,_r] call SLPO_fnc_allowed)}) exitWith {
+if (!(_op in ["move","released","abort","seated","resumeStand"]) && {!([_u,_a,_op,_board,_r] call SLPO_fnc_allowed)}) exitWith {
     if (_op == "jump" && {SLPO_feedback}) then {hintSilent localize "STR_SLPO_DENIED"};
     false
 };

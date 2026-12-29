@@ -48,6 +48,10 @@ if (_turn) exitWith {
 if (_stage == 4) exitWith {
     private _status = [_u,_ticket,(_r # 11) # 2,_a,_seat] call SLPO_fnc_transfer;
     if (_status == 0) exitWith {_local set [7,false]};
+    if (_status == 2) exitWith {
+        [_u,_r # 11,_p,_yaw] call SLPO_fnc_pivot;
+        ["resumeStand",[],_u] call SLPO_fnc_send;
+    };
     if (_status == 1) then {
         _u enableCollisionWith _a;
         ["seated",[],_u] call SLPO_fnc_send;
@@ -68,6 +72,25 @@ private _speed = (velocity _a) vectorAdd (_a vectorModelToWorld [_dir*4.1,0,-1.9
 private _status = [_u,_ticket,_place,objNull,-1] call SLPO_fnc_transfer;
 if (_status == 0) exitWith {_local set [7,false]};
 if (_status == -1) exitWith {["abort",[],_u] call SLPO_fnc_send};
+// A remote aircraft can be rendered well behind its simulation transform.
+// Keep the owner beside the rendered door when the support leaves cargo.
+// Use the real simulation frame to bound the candidate. Fall back on a turn,
+// an exceptional time gap or an obstruction. Never move or accelerate the plane.
+if (hasInterface && {_u == player} && {!local _a} && {alive _a}) then {
+    private _draw = _a modelToWorldVisualWorld _end;
+    private _check = _a worldToModel ASLToAGL _draw;
+    private _diff = _check vectorDiff _end;
+    if (_dir * (_check # 0) >= 2.47 && {abs (_diff # 0) < 0.34} &&
+        {(_diff # 1) < 0} && {(_diff # 1) >= -12} && {abs (_diff # 2) < 0.65}) then {
+        private _inside = _draw vectorAdd (_a vectorModelToWorld [-0.38*_dir,0,0]);
+        private _outside = _draw vectorAdd (_a vectorModelToWorld [0.60*_dir,0,0]);
+        if ([0.18,0.95,1.55] findIf {
+            private _up = _a vectorModelToWorld [0,0,_x];
+            lineIntersects [_inside vectorAdd _up,_outside vectorAdd _up,_u,_place]
+        } < 0) then {_world = _draw};
+    };
+    if (SLPO_debug) then {diag_log format ["[SLPO] exit origin %1",[_ticket,_check,_world isEqualTo _draw]]};
+};
 _u setPosASL _world;
 _u setDir ((getDir _a) + _dir*90);
 _u setVelocity _speed;

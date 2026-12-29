@@ -37,6 +37,22 @@ if (hasInterface) then {
     [{call SLPO_fnc_controls},0.15] call CBA_fnc_addPerFrameHandler;
     [{call SLPO_fnc_present},0.45] call CBA_fnc_addPerFrameHandler;
     [{
+        // A scripted player change can leave both soldiers local. Do not
+        // leave a pending command behind when the controlled body changes.
+        private _last = localNamespace getVariable ["SLPO_subject",objNull];
+        if (_last != player) then {
+            localNamespace setVariable ["SLPO_subject",player];
+            if (!isNull _last && {!isNil {_last getVariable "SLPO_life"}}) then {
+                private _trip = _last getVariable ["SLPO_trip",[]];
+                if (local _last && {alive _last} && {_trip isNotEqualTo []}) then {
+                    ["abort",[],_last] call SLPO_fnc_send;
+                    if (([_last] call SLPO_fnc_plane) == _trip # 0) then {
+                        [_last,_trip # 0] call SLPO_fnc_recover;
+                    };
+                };
+                [_last,"lost"] call SLPO_fnc_life;
+            };
+        };
         if (!isNull player) then {[player] call SLPO_fnc_owner};
         if (diag_tickTime >= (localNamespace getVariable ["SLPO_blinkUntil",1e10])) then {
             ("SLPO_Handoff" call BIS_fnc_rscLayer) cutText ["","BLACK IN",0.11,false,false];

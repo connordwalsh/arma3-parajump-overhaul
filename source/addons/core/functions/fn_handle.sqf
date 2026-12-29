@@ -22,13 +22,19 @@ if (_idx < 0 && {(_world findIf {((_x # 2) findIf {(_x # 0) == _u}) >= 0}) >= 0}
 private _role = _roles find _u;
 private _stage = _r param [1,0];
 if (_stage > 0 && {_stage < 3} && {_op != "abort"} && {([_u] call SLPO_fnc_plane) != _a}) exitWith {};
-if (_op in ["released","abort","seated"]) exitWith {
+if (_op in ["released","abort","seated","resumeStand"]) exitWith {
     if (_idx < 0) exitWith {};
     if (_op == "abort" || {_op == "released" && {_stage == 3}}) then {
         if (_role >= 0) then {[_f,_role] call SLPO_fnc_clear};
         [_f,_r,true] call SLPO_fnc_publish;
     };
-    if (_op == "seated" && {_stage == 4} && {_cargo > 0}) then {
+    if (_op == "resumeStand" && {_stage == 4} && {([_u] call SLPO_fnc_plane) == _a} &&
+        {objectParent _u == (_r # 14) # 2}) then {
+        _r set [1,1];
+        _r set [11,diag_tickTime];
+        [_f,_r] call SLPO_fnc_publish;
+    };
+    if (_op == "seated" && {_stage == 4} && {_cargo > 0} && {_cargo == _r # 7}) then {
         _r set [1,0]; _r set [7,_cargo];
         [_f,_r,_role < 0] call SLPO_fnc_publish;
     };
@@ -36,8 +42,14 @@ if (_op in ["released","abort","seated"]) exitWith {
 if (_op == "move") exitWith {
     // Frame-end moves can precede the next invalid-row sweep.
     if (_stage != 1 || {lifeState _u == "INCAPACITATED"} || {_u getVariable ["ACE_isUnconscious",false]}) exitWith {};
-    private _elapsed = diag_tickTime - (_r # 11);
-    if (_elapsed < 0.035) exitWith {};
+    // A 40 ms sender can be sampled on consecutive 31 ms server frames.
+    // Carry at most one interval of credit, keeping the 35 ms sustained
+    // budget and refusing same-frame duplicates. Index 16 stays private.
+    private _arrival = diag_tickTime;
+    private _elapsed = _arrival - (_r # 11);
+    private _next = (_r param [16,_arrival-0.035]) max (_arrival-0.035);
+    if (_elapsed < 0.015 || {_arrival < _next}) exitWith {};
+    _r set [16,_next+0.035];
     private _from = _r # 2;
     private _want = [_extra # 0,_extra # 1,SLPO_deck];
     private _p = [_from,_want,_r # 4,_a,_u,_rows] call SLPO_fnc_constrain;

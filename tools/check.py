@@ -49,6 +49,13 @@ for pack, wing in pairs:
 for page in [*root.glob('*.md'), *(root/'docs').glob('*.md')]:
     for link in re.findall(r'\]\(([^)]+)\)', read(page)):
         target = link.split('#', 1)[0]
+        if '#' in link and not target.startswith('https://'):
+            dest = (page.parent / target).resolve() if target else page.resolve()
+            require(dest.is_relative_to(root) and dest.is_file(), f'{page.name}: {link}')
+            anchor = link.partition('#')[2]
+            heads = re.findall(r'^#+\s+(.+)$', read(dest), re.M)
+            slugs = {re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in heads}
+            require(anchor in slugs, f'{page.name}: {link}')
         if target and not target.startswith('https://'):
             path = (page.parent/target).resolve()
             require(path.is_relative_to(root) and path.exists(), f'{page.name}: {target}')

@@ -31,7 +31,7 @@ separation → valid physical main → one local timed action
 
 The aircraft moves many metres during a few network frames. Normal on-foot simulation lost contact with the deck in a moving control flight. `fn_profile` defines local metres with X right, Y forward and Z up. Deck height is 1.293. Doors run through Y −2.19. The waiting points are at X ±0.70, Y −1.76 and master stations at X ±1.07, Y −2.99.
 
-The attachment chain is aircraft → root → tip → swivel → `SLPO_CabinPlace`. The snapshot array stores root, tip, place, swivel in that order. The passenger rides the original [cargo proxy](../source/addons/core/place.hpp). `fn_pivot` moves the support. `fn_motion` projects the view or body axes. `fn_advance` normalizes input, reduces pace for load, applies `fn_constrain`, chooses the step and sends movement at a nominal 50 ms cadence in the MVP. Check final placement independently of station eligibility.
+The attachment chain is aircraft → root → tip → swivel → `SLPO_CabinPlace`. The snapshot array stores root, tip, place, swivel in that order. The passenger rides the original [cargo proxy](../source/addons/core/place.hpp). `fn_pivot` moves the support. `fn_motion` projects the view or body axes. `fn_advance` normalizes input, reduces pace for load, applies `fn_constrain`, chooses the step and sends movement at nominal intervals of 40 ms while walking, compared with 50 ms in the MVP. A stopped owner checks the final published position once after 300 ms. The server allows one interval of timing jitter within a sustained 35 ms budget. No predicted distance is added to a stop. Check final placement independently of station eligibility.
 
 Ordinary standing yaw is 180°. A master faces 0°. `fn_turn` chooses the mirrored arc and smooths it over 0.68 seconds. Ticket changes that preserve the role must preserve a turn in progress. The observer supplies a missed step once and initializes settled joins in place. [Move definitions](../source/addons/core/moves.hpp) combine native steps and the project's rise, hookup, brace and exit RTMs.
 
@@ -40,6 +40,19 @@ Ordinary standing yaw is 180°. A master faces 0°. `fn_turn` chooses the mirror
 `fn_transition` moves toward the selected door. The ordinary exit turns through 0.63 s, a braced departure takes 0.39 s. At clearance the owner leaves the support, positions the actor outside and adds approximately 4.1 m/s outward and 1.9 m/s downward to aircraft velocity. Measure world simulation and visual transforms separately.
 
 `fn_mains` discovers native mappings. `fn_usable` checks worn equipment. The owner captures life, ticket, pack object, class and delay. A valid hooked separation arms a single timer. The owner consumes it before invoking Arma's OpenParachute action. The provider supplies the canopy. Observe actual wing entry independently. `fn_publish` retires obsolete supports and `fn_server` waits for vacancy and locality. `fn_recover` handles stranded occupants. Check the [open issues](Testing.md) before relying on an interruption path.
+
+## How to follow a return to cargo
+
+1. Follow the native action through `fn_send`, `fn_request`, `fn_handle` and `fn_seat`. The server checks the role, current ticket, reach, hook and vacant cargo indices. Its stage 4 row reserves only one seat on this aircraft.
+2. `fn_transition` brings the user back to the bench. The unit owner installs a short-lived [seat handoff](../source/addons/core/functions/fn_seatLink.sqf). GetOutMan immediately attaches the passenger to the same support during the gap before native GetInMan. No damage handler or immunity is used.
+3. With no native parent, the server sends the owner a one-time vacancy result for that ticket. [Transfer](../source/addons/core/functions/fn_transfer.sqf) checks the local seat again. An expired or rejected request returns to support. The server accepts `resumeStand` only on the original support. A last-instant external occupation can make the engine choose another seat briefly. The owner recalls that transfer and verifies the requested index before completion.
+4. [Life tracking](../source/addons/core/functions/fn_life.sqf) watches the active unit until its trip, collision grace and pending opening are over. Losing locality or the controlled body cancels local work. The authority recovers an abandoned passenger when locality allows. Disposable local data must never become a join-in-progress instruction.
+
+## Why the first freefall frame differs from the physical exit
+
+The remote aircraft can appear several metres behind its simulation position. At release the owner computes the door point in both frames. [Transition code](../source/addons/core/functions/fn_transition.sqf) permits the drawn point only behind the simulated point by at most 12 m, within 34 cm laterally and 65 cm vertically, with at least 2.47 m lateral distance from the centreline. It checks obstruction at three heights. A failed guard retains the simulated release. The chosen physical point can therefore be aft of the simulated doorway. This is a positional adjustment. The inherited velocity and opening delay are unchanged.
+
+Compare the last attached camera to the first free camera, the body to the plane in both coordinate frames and the passenger view independently. A small forward step does not imply a smooth change in head height.
 
 ## Extending the project
 

@@ -1,10 +1,12 @@
 # Static-Line Parajumping Overhaul
 
-**Arma 3 · v0.5.0 · SLPO-MVP-0.5.0 · development baseline**
+**Arma 3 · 0.5.1-dev.8 · reliability preview**
+
+The [permanent MVP](https://github.com/connordwalsh/arma3-parajump-overhaul/tree/v0.5.0) preserves the approved handling model. This branch tests transfer safety, synchronization, freefall and interrupted actions. Read the [measured results](docs/Testing.md#reliability-preview) before planning a crew flight.
 
 Run a two-door jump from a moving USAF C-130J. Walk the aisle, clip onto the overhead cable and wait for the crew's call. Each jumpmaster can check the ground from their own door. Every jumper chooses when to leave.
 
-> **Avoid Return to seat in flight.** It can kill a player during the transfer into cargo. Stay standing and restart the exercise for another pass. Multiplayer acceptance is open.
+> **Avoid Return to seat in flight.** The MVP can kill a player during the transfer. This preview has passed controlled returns. A competing passenger can still cause a brief unintended seat change. Stay standing and restart the exercise for another pass. Multiplayer acceptance is open.
 
 ## Start a flight
 
@@ -32,6 +34,6 @@ Run a two-door jump from a moving USAF C-130J. Walk the aisle, clip onto the ove
 | Building or changing the addon | [Build, install and recovery](docs/Build.md) · [Architecture](docs/Development.md) · [Contributing](CONTRIBUTING.md) |
 | Evaluating a change | [Tests, limitations and troubleshooting](docs/Testing.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) |
 
-The permanent MVP records an approved handling model. Remote players can lag, the first freefall view can shift forward, forced reconnects can log verification errors, and interrupted actions need wider coverage. Use isolated flights until the [acceptance checks](docs/Testing.md) are complete.
+Remote players can lag. The freefall camera still changes height. Forced reconnects can log verification errors, and interrupted actions need wider coverage. Use isolated flights until the [acceptance checks](docs/Testing.md) are complete.
 
 See [credits and rights](RIGHTS.md). No public software or asset license has been selected.

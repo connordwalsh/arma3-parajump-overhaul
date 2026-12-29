@@ -2,6 +2,43 @@
 
 Use a disposable test mission, clean profiles, matching providers and a separate server. Log the Git revision, hashes of both PBOs, difficulty, FPS, network conditions, roles and provider versions. Keep original logs and recordings private. Report a brief, redacted reproduction.
 
+## Reliability preview
+
+These are observations from local, scripted flights. They use the actual addon and aircraft with separate Arma processes on one machine. The server verified signatures. They do not establish hosted play, a particular Internet latency, human mouse feel or unit acceptance.
+
+### Matched first-person exits
+
+Use a vanilla `B_Parachute`, the same gear, an AI-piloted passenger C-130J, zero wind, both doors on separate runs and the same internal view. Approach the door on foot, hook on, then jump as an ordinary jumper. Subtract the last attached camera position from the first free camera position in aircraft coordinates. Positive Y is forward. Negative Z is down. Verify the render callback is active before the jump. A recording with no rendered handoff cannot answer a camera question.
+
+| Door | MVP Y | Preview Y | MVP Z | Preview Z | Preview opening |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Left | +7.519 m | −0.035 m | −1.442 m | −1.396 m | 2.401 s |
+| Right | +7.439 m | +0.043 m | −1.460 m | −1.452 m | 2.403 s |
+
+Speeds were 289.7–289.8 km/h on all four flights. The preview changed the longitudinal handoff. About 1.36–1.40 m of the vertical step came from changing camera height relative to the body. The preview's rendered body moved down just 4–6 cm at that boundary. The native switch to freefall remains visible.
+
+For clearance, measure the actual free actor against the simulated fuselage, test cross-sections at ankle, torso and head heights for approximately half a second, check for a vehicle parent or re-entry and compare velocities. The two preview traces stayed at least 2.70 m to the side of the centreline. No aircraft intersection was detected across 432 sample segments, the plane and jumper stayed healthy and the correct canopy opened once on each flight. The first free-frame velocity relative to the aircraft was 4.1 m/s outward and 1.9 m/s downward, with less than 0.001 m/s added forward. These finite probes do not guarantee clearance throughout the flight envelope. See [the physical compromise](Development.md#why-the-first-freefall-frame-differs-from-the-physical-exit).
+
+### Observing a second jumper
+
+Use two graphical clients and watch each body from both perspectives. The preview's simultaneous T-11 and vanilla flight recorded about 200 consecutive rendered frames on each client. Both owners saw less than 4 mm of longitudinal body movement at separation. The opposing bodies stepped back 54 cm and 73 cm. The largest subsequent single-frame changes in aircraft coordinates reached 16.65 m and 4.08 m. These latter values include motion of the rendered aircraft itself. Both jumpers retained their equipment, received one correct canopy at 2.4 s and landed. Do not infer observer continuity from an owner's camera trace.
+
+On a dedicated server, load a separate flight for each JH main alongside a vanilla control. Check actual wings, landing, reservations and equipment. Two four-person flights covered all six JH mains, with a vanilla jumper in the first flight and a T-11 control in the second. A separate all-vanilla crew flew without JH. The crew logic requires forward-facing masters and aft-facing waiting jumpers.
+
+### Movement and stopping
+
+Compare a walking owner and a passenger on two graphical clients. Use the same aircraft axes and nearest matching state ticket within 60 ms. Log the requested position, accepted position, simulated body, rendered support and rendered actor separately. Examine the half-turn only during the role transition. Measure unwanted heading drift while the role is stable. Compare each stop with its intended point after the owner releases input. A station becoming available says little about the actual stop error.
+
+One intermediate server-timing change reduced graphical excursions above 25 cm to 1 of 3,527 pairs, with a 25.12 cm peak. The headless observer still exceeded the threshold continuously for 2.06 s. A faster active cadence subsequently reduced that headless interval to 0.354 s in one run, but a missing passenger recording invalidated the full comparison. Neither result grants multiplayer acceptance. Check a [render callback](https://community.bohemia.net/wiki/Arma_3%3A_Event_Handlers/addMissionEventHandler) alongside the simulation heartbeat. Never fill a missing draw with a simulated sample.
+
+### Return, interruption and reconnection
+
+Use an expendable private session for these tests. Start with the [left return scenario](../tests/LineReturnFirst.Altis/init.sqf). Check the actual native index, health, gear, support, authority and passenger at both ends. The preview completed eleven left-side returns at index 39. Have a second passenger take 39 during the return. Verify the actor can resume standing with the same station, then reach vacant seat 41. Repeat just after the server confirms vacancy. One such late race briefly entered another seat before automatic recall. Keep the in-flight warning.
+
+Change ownership while a hooked opening is pending. Return control after the delay. Earlier code issued a stale command when the old owner resumed. In preview testing, the old command expired on ownership loss, an unaffected jumper opened normally and manual recovery remained available. Also repeat with death, incapacitation before release and a different physical pack of the same class.
+
+For disconnect tests, distinguish ordinary mission exit from terminating an isolated test client. Log the server's disconnect event independently of the client process closing. Compare immediate replacement against waiting for confirmed removal. Repeat with the same aircraft providers and no SLPO. A rapid replacement has produced a client-data verification diagnostic without the addon. Treat any such diagnostic as a failed verification check even if the mission itself reports success. The preview also failed a four-second forced replacement. An orderly exit and two successive replacements gated on actual server removal completed cleanly. Waiting for disconnection is a test control. It does not resolve the rapid replacement failure. Keep normal signing and verification enabled.
+
 ## What the baseline proves
 
 The approved implementation was restored to the historical movement model before v0.5.0. Its 145-case review recorded 82 passes, 52 partial or blocked checks, four failures and seven untested cases. Those numbers describe the historical build. The MVP rebuild preserved all gameplay scripts and original model bytes in the reference kit. A fresh packed solo drill boarded a passenger in seat 41 and a signed dedicated instance started its AI flight. These boot checks cover neither a crew flight nor multiplayer acceptance.

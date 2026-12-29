@@ -4,28 +4,29 @@
 
 Use Windows, Git, Python 3.11 or newer, [HEMTT 1.24.0](https://github.com/BrettMayson/HEMTT/releases/tag/v1.24.0) for Windows x64, Arma 3 and [Arma 3 Tools](https://store.steampowered.com/app/233800/Arma_3_Tools/). Install the [game dependencies](Compatibility.md) separately. Start from a clean working directory. Give HEMTT a working game and Binarize installation. Allow the staging links it requires.
 
-In PowerShell, enter full installation paths at the prompts without surrounding quotes. Use a new checkout for the permanent reference.
+In PowerShell, enter the two full installation paths at the prompts. Omit surrounding quotes. The example builds this development branch. To reproduce the permanent baseline instead, use a new checkout and substitute `git switch --detach v0.5.0` in the third line.
 
 ```powershell
 git clone https://github.com/connordwalsh/arma3-parajump-overhaul.git
 Set-Location arma3-parajump-overhaul
-git switch --detach v0.5.0
+git switch development
+git rev-parse HEAD
 $env:HEMTT = Read-Host 'Full path to hemtt.exe'
 $env:ARMA3_TOOLS = Read-Host 'Arma 3 Tools installation directory'
 python tools/check.py
-python tools/build.py --name baseline
-Get-FileHash -Algorithm SHA256 -LiteralPath 'dist/baseline/@staticline/addons/slpo_core.pbo'
+python tools/build.py --name preview
+Get-FileHash -Algorithm SHA256 -LiteralPath 'dist/preview/@staticline/addons/slpo_core.pbo'
 ```
 
-[The builder](../tools/build.py) stages the addon outside the checkout's Git metadata, runs HEMTT check and build, packs a three-file mission with BI FileBank and inspects both PBOs. Find source, tool and output SHA-256 digests in `dist/baseline/manifest.json`. For another run use a new name. Compare manifests and inspect unexpected changes. The exercise uses fixed timestamps. BI model binarization can vary between runs. Compare the members individually when the core hashes differ. The approved local baseline used pinned original compiled models. The public build starts with editable MLODs and carries no private build cache.
+[The builder](../tools/build.py) stages the addon outside the checkout's Git metadata, runs HEMTT check and build, packs a three-file mission with BI FileBank and inspects both PBOs. Find source, tool and output SHA-256 digests in `dist/preview/manifest.json`. For another run use a new name. Compare manifests and inspect unexpected changes. The exercise uses fixed timestamps. BI model binarization can vary between runs. Compare the members individually when the core hashes differ. The approved local baseline used pinned original compiled models. The public build starts with editable MLODs and carries no private build cache.
 
 ## Install and verify
 
 1. Close Arma. Preserve the existing mod folder, matching scenario and applicable server keys together in a separate dated location. Record their hashes. Rehearse the copy and restore in a spare directory first.
-2. Copy `dist/baseline/@staticline` to a local mod directory and add the folder in Launcher. The folder contains `mod.cpp` and `addons/slpo_core.pbo`. Do not load a second copy. Add the required mods before it and save a separate test preset.
-3. Copy `dist/baseline/MPMissions/SLPO_Drill.Altis.pbo` into the host's `MPMissions` directory. Avoid an unpacked copy with the same name. Compare the installed hashes with the manifest.
+2. Copy `dist/preview/@staticline` to a local mod directory and add the folder in Launcher. The folder contains `mod.cpp` and `addons/slpo_core.pbo`. Do not load a second copy. Add the required mods before it and save a separate test preset.
+3. Copy `dist/preview/MPMissions/SLPO_Drill.Altis.pbo` into the host's `MPMissions` directory. Avoid an unpacked copy with the same name. Compare the installed hashes with the manifest.
 4. The build is unsigned. For a signature-checked server use an authorized signing identity, sign the exact tested addon PBO with BI tools, verify it and install the matching public key under server `Keys`. Keep private keys outside this tree. Maintain normal signature verification. Server and players must load matching versions.
-5. Start a private Altis flight. Check the expansion name, left slot, assigned seat and main. Inspect the RPT for missing patches, models, functions or script errors. A trusted local diagnostic can read `getText (configFile >> "CfgPatches" >> "SLPO_Core" >> "slpoBuild")`. The MVP reports `SLPO-MVP-0.5.0`.
+5. Start a private Altis flight. Check the expansion name, left slot, assigned seat and main. Inspect the RPT for missing patches, models, functions or script errors. A trusted local diagnostic can read `getText (configFile >> "CfgPatches" >> "SLPO_Core" >> "slpoBuild")`. This preview reports `SLPO-0.5.1-dev.8`. The MVP reports `SLPO-MVP-0.5.0`.
 
 ## Upgrade and rollback
 

@@ -115,6 +115,19 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
                     };
                 };
             };
+            // Verify vacancy on the authority AFTER the support lets go.
+            // Until then the actor is held on the support, even when the
+            // client still sees an empty destination. One response per ticket.
+            if (_stage == 4 && {!local _u} && {isNull objectParent _u} &&
+                {(_r param [17,-1]) != (_r # 6)}) then {
+                private _index = _r # 7;
+                private _empty = !(_a lockedCargo _index) && {
+                    (fullCrew [_a,"cargo",true]) findIf {(_x # 2) == _index && {isNull (_x # 0)}} >= 0
+                };
+                _r set [17,_r # 6];
+                _u setVariable ["SLPO_vacancy",[_r # 6,_empty],_peer];
+                if (SLPO_debug) then {diag_log format ["[SLPO] vacancy at release %1",[_r # 6,_index,_empty]]};
+            };
             private _update = false;
             if (_stage in [1,2] && {_hook >= 0} && {unitBackpack _u != _object || {!([_u,_bag] call SLPO_fnc_usable)}}) then {
                 _r set [4,-1]; _r set [5,""]; _r set [13,objNull]; _update = true;
