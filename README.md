@@ -1,6 +1,6 @@
 # Static-Line Parajumping Overhaul
 
-**Arma 3 · 0.5.1-dev.19 · cabin animation preview**
+**Arma 3 · 0.5.1-dev.20 · stride and door stance**
 
 The [permanent MVP](https://github.com/connordwalsh/arma3-parajump-overhaul/tree/v0.5.0) preserves the approved handling model. This branch tests eight-direction walking on remote clients, transfer safety, synchronization, freefall and interrupted actions. Read the [measured results](docs/Testing.md#reliability-preview) before planning a crew flight.
 

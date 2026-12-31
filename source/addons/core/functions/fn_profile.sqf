@@ -16,6 +16,10 @@ SLPO_aftStop = -2.68;
 SLPO_foreStop = 8.68;
 SLPO_turnTime = 0.68;
 SLPO_gaits = ["SLPO_Forward","SLPO_ForwardRight","SLPO_Right","SLPO_BackRight","SLPO_Back","SLPO_BackLeft","SLPO_Left","SLPO_ForwardLeft"];
+SLPO_steps = [44,54,65,77,90,107,126,150,178] apply {
+    private _suffix = "_" + str _x;
+    SLPO_gaits apply {_x + _suffix}
+};
 SLPO_exitTimes = [0.63,0.39];
 SLPO_exitX = 2.89;
 SLPO_doorY = -2.19;

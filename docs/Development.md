@@ -69,3 +69,9 @@ Compare the last attached camera to the first free camera, the body to the plane
 ## Extending the project
 
 For a new pack verify both providers, backpack simulation, actual wing and reserve exclusions. Test with the dependency absent. For a new aircraft define measured seats, entry points, constraints, door sources, cable height and clearance in a separate profile. Test against the existing aircraft and a negative control. Expanding the class predicate alone is unsafe. For a network change trace the request, server row, snapshots, owner, observer, cleanup and mission consumers together. Preserve all unrelated player preferences and test on an unmodified packed build.
+
+## Stride and door stance
+
+The configured pace is reduced by 24% of the engine load value, capped at a 27% reduction. Owner and observer select the nearest of nine nominal rates. Each rate divides the desired speed by the travel of the installed clip. The same direction can keep playing across updates. A reversal carries the current cycle phase. Turn and medical animation rates stay independent. Motion along a constraint, partial axes and modified native animations still need visual checks.
+
+The brace recipe in [motion.py](../authoring/motion.py) solves hips, knees and arms against the original doorway pivot. The ankle offset puts weight inboard of the raised sill. The rendered boot includes a toe beyond that ankle. Inspect the full mesh at floor level and repeat the check when changing uniforms or packs.

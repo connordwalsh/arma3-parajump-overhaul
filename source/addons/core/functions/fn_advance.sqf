@@ -18,11 +18,11 @@ if (_q distance (_last # 0) > 0.0001 || {abs (((_yaw-(_last # 1)+540)%360)-180) 
     [_u,_r # 11,_q,_yaw] call SLPO_fnc_pivot;
     _local set [15,[_q,_yaw]];
 };
-private _anim = if (_walk) then {[_p,_q,_yaw] call SLPO_fnc_gait} else {"SLPO_Idle"};
+private _anim = if (_walk) then {[_p,_q,_yaw,_pace] call SLPO_fnc_gait} else {"SLPO_Idle"};
 if (_walk) then {_local set [17,0]};
 if (_local # 17 == 0 && {_anim != _local # 13}) then {
     // Carry the native cycle across a direction change. A fresh walk starts at rest.
-    private _phase = if (_walk && {(_local # 13) in SLPO_gaits}) then {(getUnitMovesInfo _u) # 0} else {0};
+    private _phase = if (_walk && {SLPO_steps findIf {(_local # 13) in _x} >= 0}) then {(getUnitMovesInfo _u) # 0} else {0};
     _u switchMove [_anim,_phase,0.16,false];
     _local set [13,_anim];
 };

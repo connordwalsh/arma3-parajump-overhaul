@@ -23,9 +23,9 @@ def pose(kind,t):
     lean = kind == 'brace'
     h = sin(pi*t)**2
     reach = (1-cos(pi*t))/2
-    pitch = 54+1.0*h if lean else 16+10*h
-    drop = 0.10 if lean else 0.17-0.11*reach
-    base = V((0,0.03 if lean else 0.02,-drop))
+    pitch = 59+1.0*h if lean else 16+10*h
+    drop = 0.162 if lean else 0.17-0.11*reach
+    base = V((0,-0.2 if lean else 0.02,-drop))
     hook = kind == 'hook'
     rise = kind == 'rise'
     if hook or rise:
@@ -63,7 +63,7 @@ def pose(kind,t):
         shoulder,arm,elbow,wrist,thigh,knee,foot=[side+n for n in ('shoulder','arm','forearm','hand','upleg','leg','foot')]
         matrices[shoulder]=matrices['spine3']
         armroot=at(arm,shoulder)
-        grip = V((s*.423,.31,.23)) if lean else V((s*.094,.32,.18+reach*.05))
+        grip = V((s*0.421,0.095,0.202)) if lean else V((s*.094,.32,.18+reach*.05))
         if hook:
             grip = V((s*(.133+.067*h),.30-.23*h,.19+.84*h)) if s==1 else V((s*.10,.29,.11+.38*h))
         if rise:
@@ -74,7 +74,9 @@ def pose(kind,t):
         orient(wrist,digit,tip,tip+(V((.16*s,.1,1)) if lean else (V((-.1*s,.23,1)) if hook else V((-s,.10,.56)))))
         for name in bind:
             if name.startswith(wrist) and name!=wrist: matrices[name]=matrices[wrist]
-        ankle=V((s*(.155 if lean else .13-.05*reach), s*.075-.10 if lean else s*.19*(1-reach),-.891+(.0 if lean else .11*reach)))
+        # The cabin sill is well inboard of the pivot. Stagger both
+        # soles on the flat floor with the knees aligned to the toes.
+        ankle=V((s*0.186,-0.535-s*0.033,-0.895)) if lean else V((s*(.13-.05*reach),s*.19*(1-reach),-.891+.11*reach))
         if hook or rise:
             ankle=V((s*.145,s*.083+(.22*(1-reach) if rise else 0),-.891))
         ankle=solve(thigh,knee,foot,at(thigh,'pelvis'),ankle,V((s*.12,1,0)))

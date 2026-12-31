@@ -4,6 +4,10 @@
 
 Airborne reseating, remote movement, freefall presentation, forced replacement and interrupted actions remain under test. Keep the server and all clients on one build.
 
+## 0.5.1-dev.20 · stride and door stance
+
+Adjusted eight unarmed walking cycles for the configured speed and carried load. Rebuilt the braced pose with both feet set back from the sill, a lower centre of mass and closer hand targets. Jump timing, station anchors, the first jumper’s waiting point and personal controls are unchanged. Visual and multiplayer acceptance remain open.
+
 ## 0.5.1-dev.19 · cabin animation preview
 
 - Drive the observer's walking animation from accepted cabin displacement. A moving passenger previously remained in the idle pose on a second graphical client.

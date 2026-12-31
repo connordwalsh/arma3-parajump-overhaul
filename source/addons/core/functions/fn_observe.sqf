@@ -39,7 +39,8 @@ if (_previous # 1 != _ticket || {_p isNotEqualTo (_previous # 2)} || {_yaw != (_
     // gap between publications without extrapolating the passenger.
     if (hasInterface) then {
         if (_step && {_p distance2D (_previous # 2) > 0.001}) then {
-            _previous set [15,toLower ([_previous # 2,_p,_yaw] call SLPO_fnc_gait)];
+            private _pace = SLPO_pace * (1 - (0.27 min ((load _u) * 0.24)));
+            _previous set [15,toLower ([_previous # 2,_p,_yaw,_pace] call SLPO_fnc_gait)];
             _previous set [16,_now+0.11];
         } else {
             _previous set [16,0];

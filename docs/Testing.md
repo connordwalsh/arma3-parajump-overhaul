@@ -4,7 +4,7 @@ Use a disposable test mission, clean profiles, matching providers and a separate
 
 ## Reliability preview
 
-**0.5.1-dev.19 remains a beta.** The measured behavior below covers separate builds and local scripted clients. Keep the airborne reseating warning in place.
+**0.5.1-dev.20 remains a beta.** The measured behavior below covers separate builds and local scripted clients. Keep the airborne reseating warning in place.
 
 ### Cabin visibility and stride
 
@@ -142,3 +142,9 @@ Interrupt stand, walk, hook, claim, turn, lean, door travel, seat transfer, comm
 ## Diagnose a failure
 
 Start with the earliest new RPT error on each machine. Compare a provider-only run before attributing model warnings. For a missing class inspect load order. For a failed action compare the [crew checks](Player.md), assigned side, physical position, ticket and server authorization. For a wrong canopy compare the [actual class pair](Compatibility.md) and physical bag at hookup and separation. Report pass, fail, blocked, untested or an explained inapplicable case per observation. Preserve adverse runs.
+
+## 0.5.1-dev.20 · stride and door stance
+
+Use a stock soldier in the drill. Record the configured deck pace and load. Check walking in all eight directions with a second graphical client, including a short reverse and input against a wall. In a controlled run, the 1.07 m/s forward cycle covered 5.643 m in 5.273 s. Check the feet against a floor seam for several steps even when the state name is correct.
+
+At each door, have a second hooked participant remain at the first waiting point. Inspect both heels and toes at floor height and palms from above the frame. Repeat with no pack, vanilla, T-11 and a loaded chest bag. Check entry, sustained lean and return as well as a direct outward jump. Do not use a seated passenger’s obstructed first-person view as the only camera.
