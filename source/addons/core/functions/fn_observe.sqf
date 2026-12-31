@@ -16,7 +16,7 @@ if (_stage == 4) then {_p = +(SLPO_seats # _seat); _p set [2,SLPO_deck]};
 private _previous = _u getVariable ["SLPO_view",[]];
 private _now = diag_tickTime;
 if (count _previous == 0 || {(_previous # 0) isNotEqualTo _pair}) then {
-    _previous = [_pair,-1,_p,_yaw,_p,_yaw,_now,_p,_yaw,0,0,0,false,_stage];
+    _previous = [_pair,-1,_p,_yaw,_p,_yaw,_now,_p,_yaw,0,0,0,false,_stage,"","",0];
     _u setVariable ["SLPO_view",_previous];
 };
 if (_previous # 1 != _ticket || {_p isNotEqualTo (_previous # 2)} || {_yaw != (_previous # 3)}) then {
@@ -33,6 +33,18 @@ if (_previous # 1 != _ticket || {_p isNotEqualTo (_previous # 2)} || {_yaw != (_
     // Keep explicit blends for turns, discrete tickets and corrections.
     private _step = _stage == 1 && {!_new} && {_yaw == (_previous # 3)} &&
         {_p isNotEqualTo (_previous # 2)} && {_p distance2D (_previous # 2) <= 0.20};
+    // Cargo animation replication can leave a moving passenger in idle.
+    // Animate only accepted, consecutive walking samples. A snapshot, role
+    // change, correction or blocked input cannot start a step. Bridge the
+    // gap between publications without extrapolating the passenger.
+    if (hasInterface) then {
+        if (_step && {_p distance2D (_previous # 2) > 0.001}) then {
+            _previous set [15,toLower ([_previous # 2,_p,_yaw] call SLPO_fnc_gait)];
+            _previous set [16,_now+0.11];
+        } else {
+            _previous set [16,0];
+        };
+    };
     _previous set [1,_ticket]; _previous set [2,_p]; _previous set [3,_yaw];
     _previous set [4,_previous # 7]; _previous set [5,_previous # 8];
     _previous set [6,_now];
@@ -58,22 +70,30 @@ if (_previous # 1 != _ticket || {_p isNotEqualTo (_previous # 2)} || {_yaw != (_
     _previous set [9,_seconds];
 };
 private _t = if (_previous # 9 == 0) then {1} else {(1 min ((_now - (_previous # 6))/(_previous # 9))) max 0};
-// Cabin cargo proxies can keep the idle state throughout an otherwise correct
-// replicated turn. Mirror just the owner's active step on this observer.
-// Track this observed step so a later walk, hook or role is left alone.
+// Mirror only the currently visible step. A half-turn takes priority.
+// Remote switchMove is temporary. Repair a lost state and carry phase on reversal.
 if (!isDedicated && {alive _u} && {lifeState _u != "INCAPACITATED"} && {!(_u getVariable ["ACE_isUnconscious",false])}) then {
     private _priorStep = _previous param [14,""];
+    private _stepAnim = "";
     if (_stage == 1 && {_previous # 12} && {_t < 1}) then {
         private _begin = _previous # 5;
         private _mid = [_begin,_yaw,(_previous # 4) # 0,0.5] call SLPO_fnc_turn;
-        private _stepAnim = ["slpo_left","slpo_right"] select (_mid > _begin);
-        if (_priorStep != _stepAnim) then {
-            if (animationState _u != _stepAnim) then {_u switchMove [_stepAnim,0,0.18,false]};
-            _previous set [14,_stepAnim];
+        _stepAnim = ["slpo_left","slpo_right"] select (_mid > _begin);
+    } else {
+        if (_stage == 1 && {_now < _previous # 16}) then {_stepAnim = _previous # 15};
+    };
+    if (_stepAnim != "") then {
+        private _state = animationState _u;
+        if (_state != _stepAnim) then {
+            private _phase = if (_priorStep != "" && {_state == _priorStep}) then {(getUnitMovesInfo _u) # 0} else {0};
+            _u switchMove [_stepAnim,_phase,0.17,false];
         };
+        _previous set [14,_stepAnim];
     } else {
         if (_priorStep != "") then {
-            if (_stage == 1 && {animationState _u == _priorStep}) then {_u switchMove ["SLPO_Idle",0,0.19,false]};
+            if (animationState _u == _priorStep && {_stage in [1,2,4]}) then {
+                _u switchMove [["SLPO_Idle","SLPO_Brace"] select (_stage == 2),0,0.19,false];
+            };
             _previous set [14,""];
         };
     };

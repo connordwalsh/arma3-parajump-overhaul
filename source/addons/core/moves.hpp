@@ -21,6 +21,22 @@ class CfgMovesBasic {
             stop = "SLPO_Forward";
             default = "SLPO_Forward";
         };
+        class SLPO_ForwardLeftActions: NoActions {
+            stop = "SLPO_ForwardLeft";
+            default = "SLPO_ForwardLeft";
+        };
+        class SLPO_ForwardRightActions: NoActions {
+            stop = "SLPO_ForwardRight";
+            default = "SLPO_ForwardRight";
+        };
+        class SLPO_BackLeftActions: NoActions {
+            stop = "SLPO_BackLeft";
+            default = "SLPO_BackLeft";
+        };
+        class SLPO_BackRightActions: NoActions {
+            stop = "SLPO_BackRight";
+            default = "SLPO_BackRight";
+        };
         class SLPO_BraceActions: NoActions {
             stop = "SLPO_Brace";
             default = "SLPO_Brace";
@@ -35,6 +51,10 @@ class CfgMovesMaleSdr: CfgMovesBasic {
         class AmovPercMwlkSnonWnonDr;
         class AmovPercMwlkSnonWnonDb;
         class AmovPercMwlkSnonWnonDf;
+        class AmovPercMwlkSnonWnonDfl;
+        class AmovPercMwlkSnonWnonDfr;
+        class AmovPercMwlkSnonWnonDbl;
+        class AmovPercMwlkSnonWnonDbr;
         class SLPO_Idle: AmovPercMstpSnonWnonDnon {
             actions = "SLPO_IdleActions";
             looped = 1;
@@ -109,6 +129,78 @@ class CfgMovesMaleSdr: CfgMovesBasic {
         };
         class SLPO_Forward: AmovPercMwlkSnonWnonDf {
             actions = "SLPO_ForwardActions";
+            looped = 1;
+            useIdles = 0;
+            canPullTrigger = 0;
+            enableBinocular = 0;
+            enableMissile = 0;
+            disableWeapons = 1;
+            disableWeaponsLong = 1;
+            showWeapon = 0;
+            showHandGun = 0;
+            enableDirectControl = 1;
+            canBlendStep = 0;
+            interpolateTo[] = {};
+            connectTo[] = {};
+            interpolateFrom[] = {};
+            connectFrom[] = {};
+        };
+        class SLPO_ForwardLeft: AmovPercMwlkSnonWnonDfl {
+            actions = "SLPO_ForwardLeftActions";
+            looped = 1;
+            useIdles = 0;
+            canPullTrigger = 0;
+            enableBinocular = 0;
+            enableMissile = 0;
+            disableWeapons = 1;
+            disableWeaponsLong = 1;
+            showWeapon = 0;
+            showHandGun = 0;
+            enableDirectControl = 1;
+            canBlendStep = 0;
+            interpolateTo[] = {};
+            connectTo[] = {};
+            interpolateFrom[] = {};
+            connectFrom[] = {};
+        };
+        class SLPO_ForwardRight: AmovPercMwlkSnonWnonDfr {
+            actions = "SLPO_ForwardRightActions";
+            looped = 1;
+            useIdles = 0;
+            canPullTrigger = 0;
+            enableBinocular = 0;
+            enableMissile = 0;
+            disableWeapons = 1;
+            disableWeaponsLong = 1;
+            showWeapon = 0;
+            showHandGun = 0;
+            enableDirectControl = 1;
+            canBlendStep = 0;
+            interpolateTo[] = {};
+            connectTo[] = {};
+            interpolateFrom[] = {};
+            connectFrom[] = {};
+        };
+        class SLPO_BackLeft: AmovPercMwlkSnonWnonDbl {
+            actions = "SLPO_BackLeftActions";
+            looped = 1;
+            useIdles = 0;
+            canPullTrigger = 0;
+            enableBinocular = 0;
+            enableMissile = 0;
+            disableWeapons = 1;
+            disableWeaponsLong = 1;
+            showWeapon = 0;
+            showHandGun = 0;
+            enableDirectControl = 1;
+            canBlendStep = 0;
+            interpolateTo[] = {};
+            connectTo[] = {};
+            interpolateFrom[] = {};
+            connectFrom[] = {};
+        };
+        class SLPO_BackRight: AmovPercMwlkSnonWnonDbr {
+            actions = "SLPO_BackRightActions";
             looped = 1;
             useIdles = 0;
             canPullTrigger = 0;

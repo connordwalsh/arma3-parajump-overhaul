@@ -2,6 +2,12 @@
 
 **Completed foundation** · v0.5.0 preserves the approved movement, roles, native controls, signals and equipment path. **Open** · multiplayer and human acceptance. [Current evidence](docs/Testing.md) · [History](CHANGELOG.md)
 
+## Crew revision
+
+Work starts with seated visibility, visible steps, jumpmaster contact and optional ACRE2 and TFAR intercom. The walking preview uses eight native cycles. Verify actual foot travel and seated visibility independently. The next operational work covers server-checked green exits, spacing, inspection, hand signals and training evaluation. Light settings, sound and equipment presentation remain configurable goals.
+
+The historical list below preserves the original milestones. The long-term control goal has changed. After the immediate repairs, compare ordinary patrol movement with full mouse turning and body-relative travel in a banking cabin. Native hold and toggle free look should preserve the direction of travel. Station assignments should keep the heading selected by the player. The standing positions and mirrored turns in the current build remain useful controls for that comparison.
+
 ## Phase One · reliability and multiplayer stability
 
 All five items are active. [Measured results](docs/Testing.md#reliability-preview) include full-cabin recovery after a temporary shortage, timed conflicts and a failing last-moment seat claim. The observer still sees a delayed correction after separation. Headless delay, the vertical view change and forced reconnects remain open. Keep the warning against airborne reseating until the full matrix passes.

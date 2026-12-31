@@ -4,7 +4,18 @@ Use a disposable test mission, clean profiles, matching providers and a separate
 
 ## Reliability preview
 
-**0.5.1-dev.18 remains a beta.** The measured behavior below covers separate builds and local scripted clients. Keep the airborne reseating warning in place.
+**0.5.1-dev.19 remains a beta.** The measured behavior below covers separate builds and local scripted clients. Keep the airborne reseating warning in place.
+
+### Cabin visibility and stride
+
+1. Use a passenger C-130J with one observer in cargo 37. Have a second person in bright clothing enter the cabin on foot, sit in 38, choose **Stand** and **Hook up**. Repeat on a provider-only aircraft without SLPO through the seating step. Compare the same fixed first-person view and a separate interior viewpoint.
+2. Repeat in flight from 41, with 42 occupied, using the right door. With the doorway open, compare a person on the deck against a person beyond the opening. The wall and bench can cover people who should appear in front. A near person seen only through a window may look enormous. This also occurred on foot with the providers alone. See the [engine report](https://feedback.bistudio.com/T73659).
+3. For a separate gait check, position a standing witness where they can actually see the jumper's boots. Walk in eight directions, reverse, stop, then press into a blocked edge. Repeat with a main, a loaded chest pack and an attached line. Compare both feet with the floor, including the first step after hooking and the last step at a stop. Join after a completed turn and verify the turn stays complete.
+4. If recording diagnostics, separate owner input, accepted position, rendered feet and actual visibility. Record the aircraft-relative position and orientation of each subject every frame. Group by life and trip, then match on a common clock. A named animation or projected point alone cannot establish visibility or a convincing stride.
+
+In the dev.19 dedicated loopback exercise, a graphical observer recorded a walking pose in 1,304 of 1,356 consecutive samples with more than 4 mm of rendered travel in the same trip. An earlier comparison recorded idle in all 1,335 such samples. Some movement still coincides with idle. The native forward cycle also covers ground faster than the loaded test subject. Verify cadence and visible foot placement independently.
+
+The same flight matched 3,576 owner and graphical observer samples across both doors. The largest rendered separation was 16.21 cm. The largest settled stop error on that observer was 8.83 mm. A headless peer exceeded 25 cm in 47 of 3,579 matches, for up to 86 ms continuously. Separate simulation callbacks also showed large outliers. These results cover two scripted local clients, a headless client and a dedicated server. The seated depth defect and human network acceptance stay open.
 
 ### Recovery checks added in dev.18
 

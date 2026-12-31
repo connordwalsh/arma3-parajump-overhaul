@@ -35,6 +35,12 @@ The attachment chain is aircraft → root → tip → swivel → `SLPO_CabinPlac
 
 Ordinary standing yaw is 180°. A master faces 0°. `fn_turn` chooses the mirrored arc and smooths it over 0.68 seconds. Ticket changes that preserve the role must preserve a turn in progress. The observer supplies a missed step once and initializes settled joins in place. [Move definitions](../source/addons/core/moves.hpp) combine native steps and the project's rise, hookup, brace and exit RTMs.
 
+### Walking on another machine
+
+The [gait selector](../source/addons/core/functions/fn_gait.sqf) takes a starting point, an accepted destination and a body heading. It resolves the deck displacement into eight 45° sectors. The owner uses the position after cabin and cable limits. Each graphical witness uses two consecutive accepted poses with the same trip and heading. The first snapshot, a blocked input, a position correction and a role transfer cannot start a fresh walk.
+
+The remote client maintains a step for up to 110 ms after the last accepted sample. This bridges publication gaps while the support follows its existing, unpredicted position. A turn takes precedence. Carrying cycle progress across direction changes reduces repeated starts. The [native move command](https://community.bistudio.com/wiki/switchMove) can be temporary on a remote man, so check the actual state during movement. Never start another turn for a settled join.
+
 ## Release and recovery
 
 `fn_transition` moves toward the selected door. The ordinary exit turns through 0.63 s, a braced departure takes 0.39 s. The owner and passenger use the same [outward path](../source/addons/core/functions/fn_exitArc.sqf). A remote aircraft may finish its visible step after its simulated one. Within the existing 120 ms clearance window, the owner waits for the rendered foot to be within 2 cm of its outward target. The check ends before removal from cargo. At clearance the owner leaves the support, positions the actor outside and adds approximately 4.1 m/s outward and 1.9 m/s downward to aircraft velocity. Measure world simulation and visual transforms separately.

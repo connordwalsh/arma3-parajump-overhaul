@@ -4,6 +4,12 @@
 
 Airborne reseating, remote movement, freefall presentation, forced replacement and interrupted actions remain under test. Keep the server and all clients on one build.
 
+## 0.5.1-dev.19 · cabin animation preview
+
+- Drive the observer's walking animation from accepted cabin displacement. A moving passenger previously remained in the idle pose on a second graphical client.
+- Use Arma's four diagonal walking cycles alongside forward, backward and side steps. Preserve the native movement bindings, cable limits, deck speed and turn timing.
+- Document a separate first-person issue affecting the view from native cargo seats. No replacement camera, new dependency, key or server setting. Restart all peers on matching builds. Keep the airborne return warning.
+
 ## 0.5.1-dev.18 · reliability preview
 
 - Protect another passenger’s pending cargo place during recovery. Prefer the original bench if it is available. Ordinary returns still require walking within range.
