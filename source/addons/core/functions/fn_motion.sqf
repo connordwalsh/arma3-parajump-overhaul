@@ -20,4 +20,4 @@ if (!_blocked) then {
         };
     };
 };
-[_u,_r,_local,_now,_dt,_forward,_strafe] call SLPO_fnc_advance;
+[_u,_r,_local,_now,_dt,_forward,_strafe,_blocked] call SLPO_fnc_advance;

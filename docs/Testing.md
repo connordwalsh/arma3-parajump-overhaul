@@ -4,7 +4,7 @@ Use a disposable test mission, clean profiles, matching providers and a separate
 
 ## Reliability preview
 
-**0.5.1-dev.20 remains a beta.** The measured behavior below covers separate builds and local scripted clients. Keep the airborne reseating warning in place.
+**0.5.1-dev.21 remains a beta.** The measured behavior below covers separate builds and local scripted clients. Keep the airborne reseating warning in place.
 
 ### Cabin visibility and stride
 
@@ -135,7 +135,7 @@ Use an AI or human pilot, two masters and four jumpers. Test day and night, firs
 - Neither body displaces the other during lean or return.
 - The same waiting jumper exits through that opening and deploys successfully.
 
-Use voice, send individual jump requests and compare a T-11 and a vanilla main in the same flight. Verify one command at the configured delay within 0.15 seconds plus one frame, actual matching wing entry, control and dry landing. Compare weapons, chest contents, attachments and reserve. Manual opening must pre-empt the timer. Unhooked exits must receive no addon opening. Repeat with every listed main, then reload without JH. Verify the aircraft remains operational.
+Use voice, test manual and automatic departures separately and compare a T-11 and a vanilla main in the same flight. Verify one command at the configured delay within 0.15 seconds plus one frame, actual matching wing entry, control and dry landing. Compare weapons, chest contents, attachments and reserve. Manual opening must pre-empt the timer. Unhooked exits must receive no addon opening. Repeat with every listed main, then reload without JH. Verify the aircraft remains operational.
 
 Interrupt stand, walk, hook, claim, turn, lean, door travel, seat transfer, committed exit and deployment separately. Follow both the old and new body. Check the camera, controls, gear, local straps, supports, locks, votes, handler counts and unaffected passengers. Repeat under realistic load, latency and loss. Human mouse travel, comfort, real voice and Internet testing remain separate acceptance work.
 
@@ -148,3 +148,11 @@ Start with the earliest new RPT error on each machine. Compare a provider-only r
 Use a stock soldier in the drill. Record the configured deck pace and load. Check walking in all eight directions with a second graphical client, including a short reverse and input against a wall. In a controlled run, the 1.07 m/s forward cycle covered 5.643 m in 5.273 s. Check the feet against a floor seam for several steps even when the state name is correct.
 
 At each door, have a second hooked participant remain at the first waiting point. Inspect both heels and toes at floor height and palms from above the frame. Repeat with no pack, vanilla, T-11 and a loaded chest bag. Check entry, sustained lean and return as well as a direct outward jump. Do not use a seated passenger’s obstructed first-person view as the only camera.
+
+## 0.5.1-dev.21 · green-light departures
+
+Use an AI pilot, two masters and a seated observer. In deliberate mode, let the first jumper wait on red. Signal green and watch without moving. Take a short step aft. Repeat with movement held from red, then release and tap again. Repeat in immediate mode with no input. In manual mode verify that crossing the mark waits for Jump.
+
+Repeat at each door with the master leaning, the previous person still committed, the wrong cable, a removed or replaced main and red immediately before a request. Issue manual and automatic requests together. Require at most one commitment. A red after commitment leaves the jumper on the original path. Time the same door separately from the opposite door. Compare zero and four seconds of extra spacing. Close each door through all three light policies and check votes as well as visible lamps.
+
+A local scripted two-door run confirmed a fresh step on port, an immediate departure on starboard, both actual canopy classes and one opening command per person at 2.404 and 2.409 seconds. This is a controller and equipment check. Human timing, visibility and network races require separate acceptance.

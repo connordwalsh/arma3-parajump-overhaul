@@ -30,7 +30,7 @@ The source build uses the editable models and an unbranded mod descriptor. It om
 2. Copy `dist/preview/@staticline` to a local mod directory and add the folder in Launcher. The folder contains `mod.cpp` and `addons/slpo_core.pbo`. Do not load a second copy. Add the required mods before it and save a separate test preset.
 3. Copy `dist/preview/MPMissions/SLPO_Drill.Altis.pbo` into the host's `MPMissions` directory. Avoid an unpacked copy with the same name. Compare the installed hashes with the manifest.
 4. The build is unsigned. For a signature-checked server use an authorized signing identity, sign the exact tested addon PBO with BI tools, verify it and install the matching public key under server `Keys`. Keep private keys outside this tree. Maintain normal signature verification. Server and players must load matching versions.
-5. Start a private Altis flight. Check the expansion name, left slot, assigned seat and main. Inspect the RPT for missing patches, models, functions or script errors. A trusted local diagnostic can read `getText (configFile >> "CfgPatches" >> "SLPO_Core" >> "slpoBuild")`. This preview reports `SLPO-0.5.1-dev.20`. The MVP reports `SLPO-MVP-0.5.0`.
+5. Start a private Altis flight. Check the expansion name, left slot, assigned seat and main. Inspect the RPT for missing patches, models, functions or script errors. A trusted local diagnostic can read `getText (configFile >> "CfgPatches" >> "SLPO_Core" >> "slpoBuild")`. This preview reports `SLPO-0.5.1-dev.21`. The MVP reports `SLPO-MVP-0.5.0`.
 
 ## Upgrade and rollback
 

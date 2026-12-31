@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="SLPO">
     <Package name="Core">
+        <Key ID="STR_SLPO_OPT_AUTOJUMP">
+            <Original>Jump on green</Original>
+            <English>Jump on green</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_AUTOJUMP">
+            <Original>Hooked jumpers at the first mark step toward the door, depart immediately or use Jump. Jumpmasters always use Jump.</Original>
+            <English>Hooked jumpers at the first mark step toward the door, depart immediately or use Jump. Jumpmasters always use Jump.</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_INTERVAL">
+            <Original>Additional jumper spacing (s)</Original>
+            <English>Additional jumper spacing (s)</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_INTERVAL">
+            <Original>Time after a confirmed departure before the same door accepts another ordinary jumper. Zero keeps physical clearance alone.</Original>
+            <English>Time after a confirmed departure before the same door accepts another ordinary jumper. Zero keeps physical clearance alone.</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_CLOSERED">
+            <Original>Reset to red when a door closes</Original>
+            <English>Reset to red when a door closes</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_CLOSERED">
+            <Original>A closing door resets its signal when fully shut. Synchronized or coordinated lights reset together.</Original>
+            <English>A closing door resets its signal when fully shut. Synchronized or coordinated lights reset together.</English>
+        </Key>
         <Key ID="STR_SLPO_CAT_CABIN">
             <Original>Cabin</Original>
             <English>Cabin</English>

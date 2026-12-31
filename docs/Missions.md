@@ -34,7 +34,7 @@ Mixed assigns T-11 to slots 0, 2 and 6 and vanilla to the other passengers. Chec
 
 - Agree on the landmark, direction, door order, stop word and light policy. Call approach and the release point by voice. The exercise heads toward the airport reference near map grid 145167. Use the first pass for timing.
 - Hold a steady run while both masters take their stations. Have the first jumpers wait hooked at the forward frames. Masters should observe, signal and return without pushing the first pair aside.
-- Alternate release and hold on independent lights, then use coordinated consent. Confirm that no automatic ejection occurs. Compare calls with actual exits and canopy types.
+- Alternate release and hold on independent lights, then use coordinated consent. Brief the green-light setting. Verify a deliberate step, an immediate waiting departure and a manual-only run. Check that neither master exits automatically. Compare calls with actual exits and canopy types.
 - Restart for another pass. Avoid airborne reseating. Validate your own respawn system, medical mods, AI routes, JIP and server policies separately.
 
 For a restricted remote execution policy use the [server entry](Administration.md). Preserve native flight controls and test a clean aircraft before introducing mission automation.

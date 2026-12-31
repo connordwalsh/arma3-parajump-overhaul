@@ -80,4 +80,5 @@ SLPO_aisles = SLPO_seats apply {
         [_sign*([0.48,0.83] select ((_x # 1)>4.6)),_x # 1,SLPO_deck]
     }
 };
-SLPO_blank = [[objNull,objNull],[false,false],[false,false],0,-1,[false,false],[]];
+// Roles, lamps, consent, revision, policy, occupied, people, spacing and green epochs.
+SLPO_blank = [[objNull,objNull],[false,false],[false,false],0,-1,[false,false],[],[false,false],[0,0]];

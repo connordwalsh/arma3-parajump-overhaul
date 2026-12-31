@@ -1,10 +1,10 @@
 # Static-Line Parajumping Overhaul
 
-**Arma 3 · 0.5.1-dev.20 · stride and door stance**
+**Arma 3 · 0.5.1-dev.21 · green-light departures**
 
 The [permanent MVP](https://github.com/connordwalsh/arma3-parajump-overhaul/tree/v0.5.0) preserves the approved handling model. This branch tests eight-direction walking on remote clients, transfer safety, synchronization, freefall and interrupted actions. Read the [measured results](docs/Testing.md#reliability-preview) before planning a crew flight.
 
-Run a two-door jump from a moving USAF C-130J. Walk the aisle, clip onto the overhead cable and wait for the crew's call. Each jumpmaster can check the ground from their own door. Every jumper chooses when to leave.
+Run a two-door jump from a moving USAF C-130J. Walk the aisle, clip onto the overhead cable and wait for the crew's call. Each jumpmaster can check the ground from their own door. On green, an ordinary hooked jumper can walk directly into the exit. If you were waiting, take a fresh step toward the opening. Jumpmasters use Jump themselves.
 
 > **Avoid Return to seat in flight.** The MVP can kill a player during the transfer. This beta protects another jumper’s reserved seat during recovery. Two earlier timed conflicts were rejected before native entry. A later external seat change can still interfere with the transfer. Stay standing and restart the exercise for another pass. Other players may see a delayed jump in position at freefall. Scripted AI landings also remain under investigation. Multiplayer acceptance is open.
 
@@ -25,7 +25,7 @@ The addon starts through CBA. The included Altis drill is optional. Place a USAF
 
 - Continuous movement in aircraft coordinates. Jumpers face aft, masters turn toward the line in a mirrored 0.68-second step. Arma handles head movement and free look.
 - Two jumpmaster stations, voluntary leaning, separate paratroop doors and three ways to coordinate the lights. Red is procedural by default. Commands travel over voice.
-- Native scroll actions and four configurable CBA shortcuts. Green never ejects anyone.
+- Native scroll actions and four configurable CBA shortcuts. Choose deliberate, immediate or manual departures. The server checks each door separately.
 - Yellow webbing, limited travel while hooked, an outward turn on departure and a native opening request after 2.4 seconds by default.
 - Vanilla mains and six optional JH mains, including the T-11. ACE and either supported chest system are optional. No aircraft, canopy or provider files are bundled.
 

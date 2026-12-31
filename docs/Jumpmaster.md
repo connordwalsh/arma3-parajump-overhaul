@@ -21,7 +21,7 @@ The first jumper stays on the forward side of the opening. The master owns the a
 2. Select **Assume left jumpmaster** or **Assume right jumpmaster**. One mirrored step turns you toward the nose in about 0.68 seconds. If the action is missing, finish the preceding movement and check side, distance, hook and vacancy. Two people cannot own the same station.
 3. Use **Open jump door**. Wait for full travel. Hook yourself before leaning if you intend to use automatic deployment. Check the waiting jumper's main, line, side and position.
 4. Choose **Lean outside** when eligible. Use Ctrl + Shift + ↑ to toggle, or enable hold mode and release to return. The menu lean remains voluntary. Scan forward, aft and down. Compare a visible ground reference to the pilot's call. Use **Return inside** to face the line again.
-5. Signal green or consent with Ctrl + Shift + →. Confirm the lamps and give the voice command. A braced master occupies the opening. Ordinary jumpers must wait for the return. Each jumper makes their own exit.
+5. Signal green or consent with Ctrl + Shift + →. Confirm the lamps and give the voice command. A braced master occupies the opening. Ordinary jumpers must wait for the return. On a clear green, the first hooked jumper can move directly into the exit. Brief the selected policy before opening. Immediate mode can start someone already at the mark. Your own departure always needs a manual Jump.
 6. For a stop, call it over voice and signal red with Ctrl + Shift + ←. Check the opposite lamp. An already committed exit continues. Keep the door clear. Come inside and wait for the opening to clear before closing.
 
 ## Who controls the lights?
@@ -37,3 +37,7 @@ Procedural red leaves discipline to the crew. Strict red blocks fresh ordinary e
 **Relinquish station** reverses the standing turn. Move away so the next master can step up. Reconfirm both lamps and any required consent after a change of authority. No in-flight reseating on this baseline. A transfer can kill the player.
 
 [Recommended practice flight](Missions.md) · [Door acceptance checks](Testing.md)
+
+## Stopping a stick
+
+Red stops new automatic departures. Use voice as well. Already committed jumpers continue outward. A fresh green lets a waiting jumper take another deliberate step. By default a fully closed door resets its signal. Independent mode leaves the other line untouched, while linked modes stop both and clear consent. The extra spacing time applies only to ordinary jumpers at that door.

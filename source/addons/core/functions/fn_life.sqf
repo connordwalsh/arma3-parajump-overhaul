@@ -26,4 +26,4 @@ if (!isNil {_u getVariable "SLPO_seatLink"}) then {[_u] call SLPO_fnc_seatLink};
 if (SLPO_debug && {_timer isNotEqualTo []}) then {
     diag_log format ["[SLPO] cancelled at owner boundary %1",[_timer # 3,alive _u,local _u]];
 };
-{_u setVariable [_x,nil]} forEach ["SLPO_timer","SLPO_collision","SLPO_local","SLPO_warm","SLPO_transfer","SLPO_aborted","SLPO_view"];
+{_u setVariable [_x,nil]} forEach ["SLPO_timer","SLPO_collision","SLPO_local","SLPO_warm","SLPO_transfer","SLPO_aborted","SLPO_view","SLPO_intent"];

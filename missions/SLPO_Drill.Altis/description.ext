@@ -1,4 +1,4 @@
-onLoadName = "Static Line | Altis corridor | SLPO-0.5.1-dev.20";
+onLoadName = "Static Line | Altis corridor | SLPO-0.5.1-dev.21";
 onLoadMission = "Load up. Use the airport as your visual reference. All calls and exits are manual.";
 author = "Static-Line project";
 class Header {gameType = COOP; minPlayers = 1; maxPlayers = 9;};

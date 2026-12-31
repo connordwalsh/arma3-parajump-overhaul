@@ -4,7 +4,7 @@
 
 ## Crew revision
 
-Work starts with seated visibility, visible steps, jumpmaster contact and optional ACRE2 and TFAR intercom. The current beta adjusts the cadence of eight native cycles and moves the jumpmaster’s boots inside the sill. Verify actual foot travel, grip, first-jumper clearance and seated visibility independently. The next operational work covers server-checked green exits, spacing, inspection, hand signals and training evaluation. Light settings, sound and equipment presentation remain configurable goals.
+Work starts with seated visibility, visible steps, jumpmaster contact and optional ACRE2 and TFAR intercom. The current beta adjusts the cadence of eight native cycles and moves the jumpmaster’s boots inside the sill. Verify actual foot travel, grip, first-jumper clearance and seated visibility independently. The green-light beta adds server checks, spacing and red on closure. Verify concurrent exits, red interruptions and real input. Inspection, hand signals and training evaluation follow. Light settings, sound and equipment presentation remain configurable goals.
 
 The historical list below preserves the original milestones. The long-term control goal has changed. After the immediate repairs, compare ordinary patrol movement with full mouse turning and body-relative travel in a banking cabin. Native hold and toggle free look should preserve the direction of travel. Station assignments should keep the heading selected by the player. The standing positions and mirrored turns in the current build remain useful controls for that comparison.
 

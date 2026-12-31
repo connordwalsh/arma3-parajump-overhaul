@@ -80,6 +80,16 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
     {
         _x params ["_until","_goal"];
         private _actual = [_a,_forEachIndex] call SLPO_fnc_phase;
+        private _side = _forEachIndex;
+        if ((_b # 7) # _side && {_now >= (_f # 4) # _side}) then {
+            (_b # 7) set [_side,false]; _dirty = true;
+        };
+        private _prior = (_f # 5) # _side;
+        if (SLPO_closeRed && {_actual == 0} && {_prior != 0} && {_prior != -1}) then {
+            private _red = [_b # 4,_side,false,_roles,_b # 1,_b # 2] call SLPO_fnc_signal;
+            _b set [1,_red # 0]; _b set [2,_red # 1]; _dirty = true;
+        };
+        (_f # 5) set [_side,_actual];
         if (_until > 0 && {_now > _until || {_goal >= 0 && {_actual == _goal}}}) then {
             _locks set [_forEachIndex,[0,-1]]; _dirty = true;
         };
@@ -151,7 +161,7 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
         };
     };
     if (_dirty) then {[_f] call SLPO_fnc_publish};
-    if (count _rows == 0 && {_locks findIf {(_x # 0)>0} < 0}) then {
+    if (count _rows == 0 && {_locks findIf {(_x # 0)>0} < 0} && {!(true in (_b # 7)) || {!alive _a}}) then {
         if (!isNull _a) then {_a setVariable ["SLPO_board",nil,true]};
         _world deleteAt _fi;
     };

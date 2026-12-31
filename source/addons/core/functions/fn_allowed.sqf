@@ -69,11 +69,17 @@ switch _op do {
         (_p vectorAdd [0,0,1.37]) distance _cable <= (SLPO_hookRange min SLPO_reach)
     }};
     case "off": {_walk && {_hook >= 0}};
+    case "auto";
     case "jump": {
         if (!_walk && !_lean) exitWith {false};
         if (_lean) then {_side = _role};
         if (_side < 0 || {isTouchingGround _a} || {!(_hook in [-1,_side])} || {_busy # _side}) exitWith {false};
         private _jm = _role == _side;
+        if (!_jm && {(_board param [7,[false,false]]) # _side}) exitWith {false};
+        if (_op == "auto" && {
+            !_walk || {_role >= 0} || {SLPO_autoJump == 2} || {_hook != _side} ||
+            {!(_lamps # _side)} || {_p distance2D (SLPO_first # _side) > (SLPO_jumpRange min 0.38)}
+        }) exitWith {false};
         // A braced jumpmaster occupies this opening until they return or commit.
         private _master = _roles # _side;
         if (!_jm && {!isNull _master} && {((_master getVariable ["SLPO_trip",[]]) param [1,0]) == 2}) exitWith {false};

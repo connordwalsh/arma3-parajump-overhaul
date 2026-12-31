@@ -4,6 +4,10 @@
 
 Airborne reseating, remote movement, freefall presentation, forced replacement and interrupted actions remain under test. Keep the server and all clients on one build.
 
+## 0.5.1-dev.21 · green-light departures
+
+Ordinary hooked jumpers can walk into an open green door. The default requires a fresh step from a waiting jumper. Immediate and manual modes, a per-door spacing option and red on closure are shared settings. Jumpmasters retain manual control. Stable v0.5.0 is unchanged.
+
 ## 0.5.1-dev.20 · stride and door stance
 
 Adjusted eight unarmed walking cycles for the configured speed and carried load. Rebuilt the braced pose with both feet set back from the sill, a lower centre of mass and closer hand targets. Jump timing, station anchors, the first jumper’s waiting point and personal controls are unchanged. Visual and multiplayer acceptance remain open.

@@ -15,7 +15,7 @@ separation → valid physical main → one local timed action
 ## Roles and authority
 
 - **Server.** `fn_request` is the only remote entry. It validates the sender against ownership, the supported plane and operation, finite movement values and queue bounds. `fn_handle` checks the ticket and the current physical conditions. A movement-only queue can drain each frame. The main server pass runs nominally every 50 ms. Listen hosts also have a local interface.
-- **Aircraft.** `SLPO_board` contains roles, lamps, votes, revision, mode, busy flags and tracked occupants. Side 0 is port, 1 starboard. `fn_signal` is the pure light transition. Reservations and transition deadlines belong to the server. A green lamp does not send jump commands.
+- **Aircraft.** `SLPO_board` contains roles, lamps, votes, revision, mode, busy flags, tracked occupants, ordinary spacing flags and per-door green revisions. Side 0 is port, 1 starboard. `fn_signal` is the pure light transition. Reservations and transition deadlines belong to the server. A green lamp does not send jump commands.
 - **Passenger.** `SLPO_trip` is a snapshot, distinct from the private server row. Its fields are aircraft, stage, position, heading, hook, main class, ticket, seat, side, delay, physical backpack, support references and role index. A discrete change issues a new ticket. `SLPO_pose` carries movement for that ticket. Read the current snapshots after a late join. Never replay a log of past actions.
 - **Owner.** `fn_owner` advances the local state, including equipment checks, transition timers and animation. `fn_controls` refreshes the wheel. `fn_present`, `fn_render` and `fn_chest` manage local presentation. `fn_observe` handles other occupants. A headless client can sample transforms but has no player camera.
 
@@ -75,3 +75,9 @@ For a new pack verify both providers, backpack simulation, actual wing and reser
 The configured pace is reduced by 24% of the engine load value, capped at a 27% reduction. Owner and observer select the nearest of nine nominal rates. Each rate divides the desired speed by the travel of the installed clip. The same direction can keep playing across updates. A reversal carries the current cycle phase. Turn and medical animation rates stay independent. Motion along a constraint, partial axes and modified native animations still need visual checks.
 
 The brace recipe in [motion.py](../authoring/motion.py) solves hips, knees and arms against the original doorway pivot. The ankle offset puts weight inboard of the raised sill. The rendered boot includes a toe beyond that ankle. Inspect the full mesh at floor level and repeat the check when changing uniforms or packs.
+
+## Green-light departures
+
+The owner tracks a movement edge on each hook ticket and signal revision. Entering the smaller automatic trigger while moving toward the opening is distinct from waiting inside. A waiting player can press toward the door even at a constraint. A new green does not reuse held input. The local intent expires quickly.
+
+The ordered server queue validates the owner, active ticket, automatic mode, current green revision, role, hooked side, original main object, published position, attached support, open door, nearby occupants and spacing. The shared commit changes the ticket before another request can enter. The per-door spacing period starts at the ordinary jumper’s separation acknowledgement. Master departures still require physical clearance. Closing a door can apply the same red transition used for manual stops.

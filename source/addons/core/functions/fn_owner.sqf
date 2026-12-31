@@ -103,6 +103,7 @@ if (_stage == 1 && {count _local == 0}) then {
 if (count _local == 0 && {_stage == 1} && {objectParent _u != _pair # 2}) exitWith {};
 if (_ticket != (_local param [0,-1])) then {
     private _before = _local param [9,0];
+    _u setVariable ["SLPO_intent",nil];
     private _start = _local param [4,_p];
     private _angle = _local param [5,_yaw];
     if (_before == 0 && {_stage == 1}) then {

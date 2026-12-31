@@ -1,5 +1,5 @@
 // Continuous deck-relative motion shared by live axes and the instrumented mission.
-params ["_u","_r","_local","_now","_dt","_forward","_strafe"];
+params ["_u","_r","_local","_now","_dt","_forward","_strafe",["_blocked",false]];
 if (isRemoteExecuted || {!local _u} || {_r # 1 != 1} || {!(_local # 7)} || {([_u] call SLPO_fnc_plane) != _r # 0}) exitWith {};
 private _a = _r # 0;
 // Direction comes from the standing role. Legacy extra yaw arguments have no effect.
@@ -43,4 +43,7 @@ if ((_local param [22,0]) > 0 && {_now >= (_local # 22)}) then {
         ["move",[_q # 0,_q # 1,_yaw],_u] call SLPO_fnc_send;
         _local set [11,_now+0.075];
     };
+};
+if (_r # 4 >= 0 || {!isNil {_u getVariable "SLPO_intent"}}) then {
+    [_u,_r,_local,_now,_p,_delta,_blocked] call SLPO_fnc_depart;
 };

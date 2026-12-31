@@ -18,6 +18,9 @@ Under **Options → Controls → Configure Addons → Static Line**, check confl
 | Setting | Options and default | Scope | Effect |
 |---|---|---|---|
 | Signals • Coordination (`SLPO_mode`) | Independent / Synchronized / Coordinated. Independent | Shared | Independent sides, either master controls both, or two fresh votes. Changing mode resets both to red. |
+| Signals • Red on closure (`SLPO_closeRed`) | On | Shared | A newly closed door cancels green on that side. Linked policies reset both sides and consent. |
+| Exit • Jump on green (`SLPO_autoJump`) | 0 deliberate, 1 immediate, 2 manual | Shared | Default 0. A jumper waiting at the mark makes a fresh step toward the door after green. Mode 1 accepts waiting jumpers. Jumpmasters always initiate their own exits. |
+| Exit • Additional spacing (`SLPO_jumpInterval`) | 0–5 s, 0.35 | Shared | Additional time from confirmed ordinary separation until the same door can accept another ordinary request. Zero keeps physical clearance alone. |
 | Signals • Strict red light (`SLPO_strict`) | Off | Shared | Block ordinary exits on red. Off gives procedural enforcement. Jumpmasters at their own exit are exempt. |
 | Stations • Station reach (m) (`SLPO_controlRange`) | 0.45–1.50 m, 0.86 | Shared | Maximum horizontal distance to the assigned aft station for controls and lean. |
 | Stations • Take station radius (m) (`SLPO_stationRange`) | 0.70 m | Shared | 0.30–0.76 m from the aft station, capped by station reach. Only available while standing. |
@@ -56,3 +59,15 @@ class SLPO_fnc_request { allowedTargets = 2; jip = 0; };
 Apply your normal server signature and integrity policy. Verify the same signed build and providers on every peer. Keep diagnostic mode off unless collecting an isolated report. The mission's separate sampling parameter can generate substantial logs.
 
 Sources in this checkout include [settings and key handlers](../source/addons/core/functions/fn_settings.sqf) and [eligibility rules](../source/addons/core/functions/fn_allowed.sqf).
+
+## Choosing an exit policy
+
+Use deliberate movement for unit training. A jumper arriving on green continues into the exit. A jumper already waiting needs a new step. Immediate mode starts a waiting jumper when the opening clears. Manual keeps the wheel and keybind as the only controls. The automatic trigger covers at most 0.38 m around the first mark. Red always blocks automatic requests. Choose strict red if you also need the server to reject ordinary manual requests on red.
+
+```sqf
+force SLPO_autoJump = 0;
+force SLPO_jumpInterval = 0.35;
+force SLPO_closeRed = true;
+```
+
+The spacing period begins when the previous ordinary jumper confirms separation. It adds to the exit animation. Zero removes only this extra wait. The master can still call red or leave manually once clear.

@@ -12,7 +12,9 @@ Confirm the aircraft is the passenger USAF C-130J. Agree on your door, order, ca
 2. Walk with WASD, including sideways and diagonally. Look around with the mouse. By default looking off-axis changes where W takes you. Hold Alt or toggle free look to continue on the body axis while scanning. Turn **Walk in view direction** off for body-relative steps throughout.
 3. Walk under your side's overhead cable. Select **Hook On**. Check that a yellow strap runs from the pack to the snap and that **Unhook** becomes available. The line limits your reach. If assigned to the opposite door, unhook before crossing, then hook to the correct cable.
 4. Stop just forward of the opening, still facing aft. The jumpmaster stands beyond the opening. Give them room to lean. Wait for the door to open fully and the master to return inside. Red means wait even when your unit uses procedural enforcement.
-5. On the crew's call, initiate **Jump** yourself. You can use the wheel or Ctrl + Shift + ↓. You turn outward during departure. Green by itself moves nobody.
+5. Listen for the call and check the lamp on your side. In **deliberate mode** (default), approach a green door normally. If already waiting there, release movement and take a fresh step aft or toward the opening. You can stay facing aft. You turn outward during departure.
+
+In **immediate mode**, a hooked jumper waiting at the first mark can leave as soon as the signal and path allow. Stay back until ready. In **manual mode**, select **Jump** on the wheel or press Ctrl + Shift + ↓. The manual action is also available in automatic modes. A crew may enforce red or use procedural discipline. Automatic departures always require green, an open door, a clear path and your original hooked main.
 
 ## Freefall and landing
 

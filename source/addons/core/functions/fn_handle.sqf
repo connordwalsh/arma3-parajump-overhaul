@@ -7,7 +7,9 @@ private _fi = _world findIf {(_x # 0) == _a};
 private _cargo = [_u,_a] call SLPO_fnc_seat;
 if (_fi < 0) then {
     if (_cargo > 0 && {_ticket == 0} && {_op == "stand"}) then {
-        _fi = _world pushBack [_a,[[objNull,objNull],[false,false],[false,false],0,SLPO_mode,[false,false],[]],[],[[0,-1],[0,-1]]];
+        private _board = +SLPO_blank;
+        _board set [4,SLPO_mode];
+        _fi = _world pushBack [_a,_board,[],[[0,-1],[0,-1]],[0,0],[0,1] apply {[_a,_x] call SLPO_fnc_phase}];
     };
 };
 if (_fi < 0) exitWith {};
@@ -43,6 +45,12 @@ if (_op == "confirmSeat") exitWith {
 if (_op in ["released","abort","seated","resumeStand"]) exitWith {
     if (_idx < 0) exitWith {};
     if (_op == "abort" || {_op == "released" && {_stage == 3}}) then {
+        if (_op == "released" && {_r param [20,false]} && {SLPO_jumpInterval > 0}) then {
+            // Start only on confirmed physical separation. Jumpmasters and
+            // the opposite door remain usable during the ordinary-jumper gap.
+            (_f # 4) set [_r # 8,diag_tickTime+SLPO_jumpInterval];
+            (_b # 7) set [_r # 8,true];
+        };
         if (_role >= 0) then {[_f,_role] call SLPO_fnc_clear};
         [_f,_r,true] call SLPO_fnc_publish;
     };
@@ -80,10 +88,25 @@ if (_op == "move") exitWith {
 };
 // A plausible path alone does not grant access at a door. Confirm the replicated
 // body as well. Allow for a few network frames, never a walk from another row.
-if (_stage == 1 && {_op in ["lean","open","close","green","hook","jump","sit","left","right"]} && {
+if (_stage == 1 && {_op in ["lean","open","close","green","hook","jump","auto","sit","left","right"]} && {
     (_a worldToModel ASLToAGL getPosASL vehicle _u) distance (_r # 2) > 0.43
 }) exitWith {[_f,_r] call SLPO_fnc_publish};
 if !([_u,_a,_op,_b,_r] call SLPO_fnc_allowed) exitWith {};
+if (_op == "auto" && {
+    private _door = _r # 4;
+    private _target = SLPO_first # _door;
+    private _out = [([-1,1] select _door)*SLPO_jamb,SLPO_doorY,SLPO_deck];
+    // A stale green cannot authorize a later pass. The row and physical support
+    // must both be here, even when more than one request arrives in a frame.
+    _extra isNotEqualTo [SLPO_autoJump,(_b # 8) # _door] ||
+    {objectParent _u != (_r # 14) # 2} ||
+    {(_a worldToModel ASLToAGL getPosASL vehicle _u) distance2D _target > (SLPO_jumpRange min 0.38)+0.075} ||
+    {_rows findIf {
+        _x # 0 != _u && {_x # 1 in [1,2,3]} && {
+            (_x # 2) distance2D _out < ((_r # 2) distance2D _out) && {(_x # 2) distance2D _target < 0.60}
+        }
+    } >= 0}
+}) exitWith {};
 if (_idx < 0) then {
     _r = [_u,0,[0,0,0],180,-1,"",0,_cargo,-1,0,diag_tickTime,diag_tickTime,_peer,objNull];
     _rows pushBack _r;
@@ -160,16 +183,21 @@ switch _op do {
     case "green": {
         _publishRow = false;
         private _result = [_mode,_role,_op == "green",_roles,_lamps,_votes] call SLPO_fnc_signal;
+        {
+            if (_x && {!(_lamps # _forEachIndex)}) then {(_b # 8) set [_forEachIndex,(_b # 3)+1]};
+        } forEach (_result # 0);
         _b set [1,_result # 0]; _b set [2,_result # 1];
     };
     case "hook": {
         _r set [4,_side]; _r set [5,backpack _u]; _r set [13,unitBackpack _u];
     };
     case "off": {_r set [4,-1]; _r set [5,""]; _r set [13,objNull]};
+    case "auto";
     case "jump": {
         if (_stage == 2) then {_side = _role};
         // Atomic commit. Retain hookup, equipment identity and life through physical release.
         if ((_r # 4) >= 0 && {unitBackpack _u != (_r # 13)}) exitWith {};
+        _r set [20,_role < 0];
         _r set [1,3]; _r set [8,_side]; _r set [9,SLPO_delay];
         // Hold this opening only until confirmed clear. Four seconds is the
         // stale transition timeout, never a scripted interval between jumpers.
