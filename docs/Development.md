@@ -81,3 +81,9 @@ The brace recipe in [motion.py](../authoring/motion.py) solves hips, knees and a
 The owner tracks a movement edge on each hook ticket and signal revision. Entering the smaller automatic trigger while moving toward the opening is distinct from waiting inside. A waiting player can press toward the door even at a constraint. A new green does not reuse held input. The local intent expires quickly.
 
 The ordered server queue validates the owner, active ticket, automatic mode, current green revision, role, hooked side, original main object, published position, attached support, open door, nearby occupants and spacing. The shared commit changes the ticket before another request can enter. The per-door spacing period starts at the ordinary jumper’s separation acknowledgement. Master departures still require physical clearance. Closing a door can apply the same red transition used for manual stops.
+
+## Optional intercom adapter
+
+The warm-up before a passenger leaves cargo is the last reliable place to read native permissions. `fn_intercom.sqf` uses the actual cargo index and vehicle identity. TFAR’s identity lives on the temporary support, keyed to the passenger. ACRE2’s copied seat has its own role and no master access. `fn_listen.sqf` maintains a local list of extra speaker positions for that listener’s aircraft. It removes only entries created for this purpose. A seat owner, live trip, physical attachment chain and current aircraft must agree.
+
+No provider function is replaced. The version checks are deliberate because the ACRE2 station layout is internal. Recheck access, per-channel transmit and receive, termination, volume and push-to-talk against an updated provider before extending the allowlist. Confirm audible results with independent listeners.

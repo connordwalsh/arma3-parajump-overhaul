@@ -1,6 +1,7 @@
 call SLPO_fnc_profile;
 call SLPO_fnc_mains;
 private _title = localize "STR_SLPO_TITLE";
+["SLPO_intercom","CHECKBOX",[localize "STR_SLPO_OPT_INTERCOM",localize "STR_SLPO_HELP_INTERCOM"],[_title,localize "STR_SLPO_CAT_CABIN"],false,1] call CBA_fnc_addSetting;
 ["SLPO_mode","LIST",[localize "STR_SLPO_OPT_MODE",localize "STR_SLPO_HELP_MODE"],[_title,localize "STR_SLPO_CAT_SIGNALS"],[[0,1,2],["Independent","Synchronized","Coordinated"],0],1] call CBA_fnc_addSetting;
 ["SLPO_strict","CHECKBOX",[localize "STR_SLPO_OPT_STRICT",localize "STR_SLPO_HELP_STRICT"],[_title,localize "STR_SLPO_CAT_SIGNALS"],false,1] call CBA_fnc_addSetting;
 ["SLPO_autoJump","LIST",[localize "STR_SLPO_OPT_AUTOJUMP",localize "STR_SLPO_HELP_AUTOJUMP"],[_title,localize "STR_SLPO_CAT_EXIT"],[[0,1,2],["Automatic, deliberate movement","Automatic, immediate","Manual"],0],1] call CBA_fnc_addSetting;

@@ -19,6 +19,7 @@ Under **Options → Controls → Configure Addons → Static Line**, check confl
 |---|---|---|---|
 | Signals • Coordination (`SLPO_mode`) | Independent / Synchronized / Coordinated. Independent | Shared | Independent sides, either master controls both, or two fresh votes. Changing mode resets both to red. |
 | Signals • Red on closure (`SLPO_closeRed`) | On | Shared | A newly closed door cancels green on that side. Linked policies reset both sides and consent. |
+| Cabin • Carry passenger intercom (`SLPO_intercom`) | Off | Shared | Takes effect on the next Stand. Test one compatible voice provider at a time. An off setting leaves the provider’s native behavior in place. |
 | Exit • Jump on green (`SLPO_autoJump`) | 0 deliberate, 1 immediate, 2 manual | Shared | Default 0. A jumper waiting at the mark makes a fresh step toward the door after green. Mode 1 accepts waiting jumpers. Jumpmasters always initiate their own exits. |
 | Exit • Additional spacing (`SLPO_jumpInterval`) | 0–5 s, 0.35 | Shared | Additional time from confirmed ordinary separation until the same door can accept another ordinary request. Zero keeps physical clearance alone. |
 | Signals • Strict red light (`SLPO_strict`) | Off | Shared | Block ordinary exits on red. Off gives procedural enforcement. Jumpmasters at their own exit are exempt. |

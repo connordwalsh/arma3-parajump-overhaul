@@ -7,6 +7,10 @@ class CfgVehicles {
         displayName = "Static Line";
         model = "\x\slpo\addons\core\art\slpo_place.p3d";
         simulation = "car";
+        // TFAR reads its capability from the actual vehicle. A separate
+        // support receives the aircraft identity only after an eligible stand.
+        TFAR_hasIntercom = 1;
+        TFAR_defaultIntercomSlot = -1;
         hasDriver = 0;
         hasGunner = 0;
         hasCommander = 0;

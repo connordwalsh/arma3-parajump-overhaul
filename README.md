@@ -1,14 +1,16 @@
 # Static-Line Parajumping Overhaul
 
-**Arma 3 · 0.5.1-dev.21 · green-light departures**
+**Arma 3 · 0.6.0-work · development snapshot**
 
 The [permanent MVP](https://github.com/connordwalsh/arma3-parajump-overhaul/tree/v0.5.0) preserves the approved handling model. This branch tests eight-direction walking on remote clients, transfer safety, synchronization, freefall and interrupted actions. Read the [measured results](docs/Testing.md#reliability-preview) before planning a crew flight.
 
 Run a two-door jump from a moving USAF C-130J. Walk the aisle, clip onto the overhead cable and wait for the crew's call. Each jumpmaster can check the ground from their own door. On green, an ordinary hooked jumper can walk directly into the exit. If you were waiting, take a fresh step toward the opening. Jumpmasters use Jump themselves.
 
-> **Avoid Return to seat in flight.** The MVP can kill a player during the transfer. This beta protects another jumper’s reserved seat during recovery. Two earlier timed conflicts were rejected before native entry. A later external seat change can still interfere with the transfer. Stay standing and restart the exercise for another pass. Other players may see a delayed jump in position at freefall. Scripted AI landings also remain under investigation. Multiplayer acceptance is open.
+> **Avoid Return to seat in flight.** The MVP can kill a player during the transfer. The development branch protects another jumper’s reserved seat during recovery. Two earlier timed conflicts were rejected before native entry. A later external seat change can still interfere with the transfer. Stay standing and restart the exercise for another pass. Other players may see a delayed jump in position at freefall. Scripted AI landings also remain under investigation. Multiplayer acceptance is open.
 
 **Seated visibility is limited.** A native seated passenger can lose sight of a standing jumper in first person. The passenger may appear only through an opening. Keep commands on voice and confirm readiness with the people in each line. [Reproduce the issue](docs/Testing.md#cabin-visibility-and-stride).
+
+**Testing voice mods?** [Passenger intercom](docs/Compatibility.md#passenger-intercom) is an opt-in experiment. Use a separate flight for each provider. The versioned stable source remains [v0.5.0](https://github.com/connordwalsh/arma3-parajump-overhaul/tree/v0.5.0).
 
 ## Using an existing mission
 

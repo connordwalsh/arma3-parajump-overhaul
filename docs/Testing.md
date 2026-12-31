@@ -4,7 +4,7 @@ Use a disposable test mission, clean profiles, matching providers and a separate
 
 ## Reliability preview
 
-**0.5.1-dev.21 remains a beta.** The measured behavior below covers separate builds and local scripted clients. Keep the airborne reseating warning in place.
+**0.6.0-work is an unreleased development snapshot.** The measured behavior below covers separate builds and local scripted clients. Keep the airborne reseating warning in place.
 
 ### Cabin visibility and stride
 
@@ -156,3 +156,15 @@ Use an AI pilot, two masters and a seated observer. In deliberate mode, let the 
 Repeat at each door with the master leaning, the previous person still committed, the wrong cable, a removed or replaced main and red immediately before a request. Issue manual and automatic requests together. Require at most one commitment. A red after commitment leaves the jumper on the original path. Time the same door separately from the opposite door. Compare zero and four seconds of extra spacing. Close each door through all three light policies and check votes as well as visible lamps.
 
 A local scripted two-door run confirmed a fresh step on port, an immediate departure on starboard, both actual canopy classes and one opening command per person at 2.404 and 2.409 seconds. This is a controller and equipment check. Human timing, visibility and network races require separate acceptance.
+
+## Passenger communications exercise
+
+1. Use separate flights for the two supported providers and a third with neither. Start with the shared option off. Establish normal radio and intercom operation, including a deliberately disconnected passenger and a crew-only network.
+2. Enable the experiment before standing. Use the same aircrew and equipment. Check each listener’s outgoing and incoming test phrases separately while seated, after Stand, walking, hooked, at the frame and leaning. Try voice activation and push-to-talk separately. Confirm that a disconnected passenger stays disconnected.
+3. Put two passengers on their feet. Check that neither gains a restricted crew channel. Change one allowed channel. Compare speech, direct voice and normal radio behavior before and after the change.
+4. Repeat with a second airframe nearby. A transmission on the first aircraft’s intercom must stay there. Leave by the door and check for silence on that network, continued radio access and clean membership on a new life. Test seat return on the ground.
+5. Record versions, configuration, the direction of each test and pass or fail. Do not record voice. Scripted clients can check provider data only.
+
+### Measured departure checks
+
+Two local graphical clients on a dedicated server each made a fresh step from a waiting position after their own light went green. Both began facing aft and rotated outward. Each entered one correct canopy. The T-11 and vanilla commands came 2.403 and 2.402 seconds after separation. A separate controlled flight held forward from red through green, released it, and paired a fresh step with manual Jump. Each jumper received one opening. These exercises used scripted input.

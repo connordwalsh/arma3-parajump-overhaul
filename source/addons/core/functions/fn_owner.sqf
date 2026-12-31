@@ -73,6 +73,9 @@ if (count _local == 0 && {_stage == 1} && {vehicle _u == _a} && {_now < (_u getV
     // Let the freshly created parent links acquire both simulation and render
     // transforms while the player still has the ordinary seated view.
     if (isNil {_u getVariable "SLPO_warm"}) then {
+        if (hasInterface && {_u == player} && {SLPO_intercom}) then {
+            [_u,_a,_pair # 2] call SLPO_fnc_intercom;
+        };
         private _bench = SLPO_seats # (_r # 7);
         [objNull,_pair,[_bench # 0,_bench # 1,SLPO_deck],_yaw] call SLPO_fnc_pivot;
         _u setVariable ["SLPO_warm",_now+0.15];

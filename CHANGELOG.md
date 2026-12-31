@@ -1,6 +1,10 @@
 # Development history
 
-## Unreleased
+## Unreleased · 0.6.0-work
+
+- Added an optional passenger intercom experiment for ACRE2 and TFAR beta. It starts disabled. See the [provider limits and test](docs/Compatibility.md#passenger-intercom).
+- Updated the Altis briefing to explain each green-light policy. Corrected the settings list order in the language table.
+- The current branch tracks work by commit. Use a numbered beta when a distinct playable candidate needs prerelease feedback. A qualified compatible fix can ship as a patch. A validated feature set such as automatic exits warrants one minor release. Stable increments carry a tag, a GitHub Release, eligibility notes, upgrade instructions and integrity information. The original v0.5.0 tag stays fixed.
 
 Airborne reseating, remote movement, freefall presentation, forced replacement and interrupted actions remain under test. Keep the server and all clients on one build.
 

@@ -36,4 +36,17 @@ Move the kitbag to the chest using the provider's action before equipping a back
 
 ACE unconsciousness affects cabin eligibility. Reserve mappings use `ace_reserveParachute`. A player may retain an `ACE_ReserveParachute` where an AI has no bag after landing. Neither result supplies a fresh main. The native Arma wheel remains the interaction surface. Test medical, voice, custom loadout and competing weapon or parachute scripts with the unit's actual preset.
 
+## Passenger intercom
+
+The server can enable **Carry passenger intercom** in CBA Addon Options before anyone stands. Leave this experiment off during ordinary operations until both directions of speech have been checked. Use one radio system across the group.
+
+| Environment | What to expect |
+|---|---|
+| No radio mod | No voice adapter runs. Coordinate with the unit’s usual voice method. |
+| [ACRE2](https://acre2.idi-systems.com/wiki/frameworks/vehicle-intercom) 2.15.0.1066 | A live cargo position supplies its own connected, unrestricted station settings. Limited slots and disconnected networks are excluded. The temporary station has no master privileges. It follows the aircraft’s passenger list locally. |
+| [TFAR beta](https://github.com/michail-nikolaev/task-force-arma-3-radio) 1.-1.0.341 | A standard aircraft ID and the individual passenger’s current intercom channel carry over. External intercom overrides and custom shared aircraft identities are excluded. |
+| Both providers, legacy TFAR or another version | No combined adapter. Check the native provider independently before field use. |
+
+Install each provider and its required voice components separately through the provider’s own instructions. SLPO does not distribute these components. Radio presets, personal audio levels and TeamSpeak settings stay under user control. Internal provider data can change with updates. In particular, ACRE2 can report a missing previous station while the engine changes vehicles. Report the transition and versions without including anyone’s voice or private call details.
+
 [Installation](Build.md) · [Regression tests](Testing.md) · [Credits and terms](../RIGHTS.md)

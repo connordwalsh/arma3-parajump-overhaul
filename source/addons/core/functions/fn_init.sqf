@@ -60,6 +60,19 @@ if (!isServer) then {
     },0.016] call CBA_fnc_addPerFrameHandler;
 };
 if (hasInterface) then {
+    // Only the tested station and identity layouts. Neither voice provider
+    // is required. Never combine the two or load a speaker without a listener.
+    private _patches = configFile >> "CfgPatches";
+    private _acre = isClass (_patches >> "acre_sys_intercom");
+    private _tfar = isClass (_patches >> "tfar_core");
+    if (_acre isNotEqualTo _tfar) then {
+        private _a = _acre && {getText (_patches >> "acre_main" >> "versionStr") == "2.15.0.1066"};
+        private _t = _tfar && {getText (_patches >> "tfar_core" >> "versionStr") == "1.-1.0.341"} &&
+            {!isNil "TFAR_fnc_getIntercomChannel"} && {!isNil "TFAR_fnc_getVehicleConfigProperty"};
+        localNamespace setVariable ["SLPO_acre",_a];
+        localNamespace setVariable ["SLPO_tfar",_t];
+        if (_a || _t) then {[{call SLPO_fnc_listen},0.18] call CBA_fnc_addPerFrameHandler};
+    };
     [{call SLPO_fnc_controls},0.15] call CBA_fnc_addPerFrameHandler;
     [{call SLPO_fnc_present},0.45] call CBA_fnc_addPerFrameHandler;
     [{

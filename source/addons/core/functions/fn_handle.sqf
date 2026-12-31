@@ -143,6 +143,9 @@ switch _op do {
             _swivel attachTo [_tip,[0,SLPO_arm,0]];
             _place attachTo [_swivel,[0,0,0]];
             _place lock 2;
+            if (isClass (configFile >> "CfgPatches" >> "tfar_core")) then {
+                _place setVariable ["TFAR_defaultIntercomSlot",-1,true];
+            };
             _r set [14,[_root,_tip,_place,_swivel]];
             private _facing = [180,0] select (_role >= 0);
             [objNull,_r # 14,[_seat # 0,_seat # 1,SLPO_deck],_facing] call SLPO_fnc_pivot;

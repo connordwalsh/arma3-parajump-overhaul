@@ -45,7 +45,7 @@ SLT_inventory = {
     [_kit,_chest]
 };
 
-// Fixture only. All gameplay commands remain voluntary. No NPC jumpers.
+// Fixture only. The addon decides release according to the server option. No NPC jumpers.
 SLT_seats = [41,-1,39,37,42,40,38];
 SLT_slots = ["SLT_0","SLT_1","SLT_2","SLT_3","SLT_4","SLT_5","SLT_6"];
 SLT_index = {
@@ -194,7 +194,7 @@ SLT_board = {
             private _first = switch _index do {
                 case 0: {"Scroll to Stand. The left station is just past the door on your right as you face the ramp."};
                 case 4: {"Scroll to Stand. The right station is just past the door on your left as you face the ramp."};
-                default {"Scroll to Stand when called."};
+                default {["Scroll to Stand, then hook on. On green, approach the opening or take a fresh step toward it if waiting.","Scroll to Stand, then hook on. A ready jumper at an open door leaves as soon as green and clear.","Scroll to Stand, then hook on. Use Jump when cleared."] select SLPO_autoJump};
             };
             systemChat (_first+" Click the wheel to select. Avoid Eject.");
         };
@@ -232,7 +232,7 @@ SLT_board = {
     waitUntil {sleep 0.2; !isNull player};
     private _id = [player] call SLT_index;
     player setVariable ["SLT_id",_id];
-    player createDiaryRecord ["Diary",["Exercise","The lobby parameter Training parachute chooses the main for this drill only. Vanilla is the default. Pilot slot takes over on joining. Otherwise AI flies north toward the airport. The two rearmost bench slots start as ordinary passengers. Stand and walk just past your door. Use the action menu at its aft frame to assume the vacant station. You face aft until you take a station. You turn toward the line on taking it and back toward the ramp when you relinquish it. Hooking on leaves your heading alone. Walk toward your view or use free look to move relative to your body. Approach the door facing aft and jump when ready. Use voice for all calls. Nobody advances automatically. See PLAYER and TEST PLAN for binding defaults and the two-door drill. Respawns rejoin their assigned seat when vacant."]];
+    player createDiaryRecord ["Diary",["Exercise","The lobby parameter Training parachute chooses the main for this drill only. Vanilla is the default. Pilot slot takes over on joining. Otherwise AI flies north toward the airport. The two rearmost bench slots start as ordinary passengers. Stand and walk just past your door. Use the action menu at its aft frame to assume the vacant station. You face aft until you take a station. You turn toward the line on taking it and back toward the ramp when you relinquish it. Hooking on leaves your heading alone. Walk toward your view or use free look to move relative to your body. Check Jump on green in Addon Options. A hooked jumper on deliberate needs a new step if waiting when green appears. Immediate releases a waiting jumper as soon as the green door is clear. Manual uses Jump. Jumpmasters always choose Jump. Use voice for all calls. See PLAYER and TEST PLAN for binding defaults and the two-door drill. Respawns rejoin their assigned seat when vacant."]];
     [player,_id] spawn SLT_board;
     addMissionEventHandler ["EntityRespawned",{
         params ["_new","_old"];
