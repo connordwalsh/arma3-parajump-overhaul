@@ -36,7 +36,7 @@ See [bindings and options](Administration.md) and [known limits](Testing.md).
 
 ## Assistance on red
 
-Stand, stop near the appropriate line and choose **Check my main and line**. The report shows your main and connected side. Recheck after changing equipment. Choose **Cancel inspection** to stop a check.
+Stand, stop near the appropriate line and choose **Check my main and line**. The report shows your main and connected side. Hooking on, unhooking or replacing the main during a check cancels that check. Repeat it when you’re ready. Choose **Cancel inspection** to stop it yourself.
 
 A server can enable one optional safety assistant per aircraft. To volunteer, stand as an unhooked ordinary passenger, choose **Assist as safety**, and stay on the jumper’s side within 1.65 m. Use **Check nearest jumper** before offering help. With a red light, choose **Offer help with static line**. This asks to connect an unhooked jumper or disconnect a hooked one. Confirm the person and side over voice. No one can use the offer to change your line on their own.
 

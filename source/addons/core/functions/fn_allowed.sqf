@@ -1,5 +1,6 @@
 // Evaluate server data for mutations and the replicated snapshot for action visibility.
-params ["_u","_a","_op","_board","_r"];
+// The optional person is supplied only by an in-progress local inspection.
+params ["_u","_a","_op","_board","_r",["_subject",objNull]];
 if (!alive _u || {!alive _a} || {lifeState _u in ["INCAPACITATED","DEAD"]} || {_u getVariable ["ACE_isUnconscious",false]}) exitWith {false};
 _board params ["_roles","_lamps","_ready","_rev","_mode","_busy"];
 private _role = _roles find _u;
@@ -29,11 +30,14 @@ switch _op do {
     case "handSignal": {SLPO_gestures && {_role >= 0} && {_walk}};
     case "signals": {SLPO_gestures && {_role >= 0} && {_walk} && {animationState _u == "slpo_idle"} && {isNil {_u getVariable "SLPO_gesture"}} && {isNil {_u getVariable "SLPO_check"}}};
     case "cancelCheck": {!isNil {_u getVariable "SLPO_check"}};
-    case "selfCheck": {SLPO_checks && {_walk} && {isNil {_u getVariable "SLPO_check"}}};
-    case "inspectDoor": {(SLPO_checks || SLPO_readiness) && {_near} && {isNil {_u getVariable "SLPO_check"}}};
+    case "selfCheck": {SLPO_checks && {_walk} && {_subject == _u || isNil {_u getVariable "SLPO_check"}}};
+    case "inspectDoor": {(SLPO_checks || SLPO_readiness) && {_near} && {_subject == _u || isNil {_u getVariable "SLPO_check"}}};
     case "inspectKit": {
         SLPO_checks && {_walk} && {_role >= 0 || {_board # 10 == _u}} &&
-        {isNil {_u getVariable "SLPO_check"}} && {!isNull ([_u,_a,_board] call SLPO_fnc_peer)}
+        {!isNull _subject || isNil {_u getVariable "SLPO_check"}} && {
+            private _peer = [_u,_a,_board] call SLPO_fnc_peer;
+            !isNull _peer && {isNull _subject || {_peer == _subject}}
+        }
     };
     case "ready": {SLPO_readiness && {_role >= 0} && {_walk || _lean} && {!((_board # 9) # _role)}};
     case "waitStick": {_role >= 0 && {_walk || _lean} && {(_board # 9) # _role}};

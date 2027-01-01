@@ -2,6 +2,8 @@
 
 ## Unreleased · 0.6.0-work
 
+- An inspection now stops when its subject leaves reach, a different jumper becomes nearest, the relevant role or trip changes, or the equipment being checked is replaced. A cancelled attempt cannot complete a newer check.
+
 - The Altis drill now keeps detailed RPT diagnostics off by default. Choosing Off also skips loadout snapshots and HUD logging. The instructor sheet remains an independent server option.
 - Training reviews show three attempts per page, short main names, mismatched canopies and separate timings for spacing and canopy observation.
 

@@ -8,16 +8,35 @@ private _r = _u getVariable ["SLPO_trip",[]];
 if !([_u,_a,_op,_b,_r] call SLPO_fnc_allowed) exitWith {};
 private _other = if (_op == "inspectKit") then {[_u,_a,_b] call SLPO_fnc_peer} else {_u};
 if (isNull _other) exitWith {};
-private _check = [_u,_a,_r # 6,_op,_other,diag_tickTime];
+// Identify this attempt separately from the aircraft trip. Even two actions
+// within one frame must never retire or complete one another.
+private _serial = 1 + (localNamespace getVariable ["SLPO_checkSerial",0]);
+localNamespace setVariable ["SLPO_checkSerial",_serial];
+private _pack = unitBackpack _other;
+private _peerKey = (_other getVariable ["SLPO_trip",[]]) param [6,-1];
+private _check = [_u,_a,_r # 6,_op,_other,_serial,CBA_missionTime+0.85,_peerKey,_pack,!isNull _pack,isPlayer _other,(_b # 0) find _u];
 _u setVariable ["SLPO_check",_check];
+// One local, temporary check. Validate the same person, authority and physical
+// main during the action. Never reassign a check to the next nearby jumper.
 [{
-    params ["_u","_a","_ticket","_op","_other"];
-    if (isNull _u || {(_u getVariable ["SLPO_check",[]]) isNotEqualTo _this}) exitWith {};
-    _u setVariable ["SLPO_check",nil];
-    if (_u != player || {!local _u} || {!alive _a} || {[_u] call SLPO_fnc_plane != _a}) exitWith {};
+    params ["_check","_handle"];
+    _check params ["_u","_a","_ticket","_op","_other","_serial","_due","_peerKey","_main","_hadPack","_human","_role"];
+    if (isNull _u || {((_u getVariable ["SLPO_check",[]]) param [5,-1]) != _serial}) exitWith {
+        [_handle] call CBA_fnc_removePerFrameHandler;
+    };
     private _b = _a getVariable ["SLPO_board",SLPO_blank];
     private _r = _u getVariable ["SLPO_trip",[]];
-    if ((_r param [6,-1]) != _ticket || {!([_u,_a,_op,_b,_r] call SLPO_fnc_allowed)}) exitWith {};
+    private _ok = _u == player && {local _u} && {alive _a} && {alive _other} &&
+        {isPlayer _other == _human} && {(_r param [6,-1]) == _ticket} &&
+        {((_b # 0) find _u) == _role} && {[_u] call SLPO_fnc_plane == _a} &&
+        {((_other getVariable ["SLPO_trip",[]]) param [6,-1]) == _peerKey} &&
+        {_op == "inspectDoor" || {unitBackpack _other == _main && {_hadPack == (!isNull _main)}}} &&
+        {[_u,_a,_op,_b,_r,_other] call SLPO_fnc_allowed};
+    if (_ok && {CBA_missionTime < _due}) exitWith {};
+    [_handle] call CBA_fnc_removePerFrameHandler;
+    _u setVariable ["SLPO_check",nil];
+    if (SLPO_debug) then {diag_log format ["[SLPO] inspection %1",[_serial,_op,_ok]]};
+    if (!_ok) exitWith {};
     if (_op == "inspectDoor") exitWith {
         private _side = (_b # 0) find _u;
         private _phase = [_a,_side] call SLPO_fnc_phase;
@@ -29,7 +48,6 @@ _u setVariable ["SLPO_check",_check];
         } else {"-"};
         hintSilent format [localize "STR_SLPO_DOOR_REPORT",[localize "STR_SLPO_PORT",localize "STR_SLPO_STARBOARD"] select _side,_door,_lamp,_gap,_sticks,endl];
     };
-    if (_op == "inspectKit" && {isNull _other || {[_u,_a,_b] call SLPO_fnc_peer != _other}}) exitWith {};
     private _trip = _other getVariable ["SLPO_trip",[]];
     if (count _trip < 11) exitWith {};
     private _line = _trip # 4;
@@ -42,4 +60,4 @@ _u setVariable ["SLPO_check",_check];
     };
     private _state = [localize "STR_SLPO_FREE",localize "STR_SLPO_PORT",localize "STR_SLPO_STARBOARD"] # (_line+1);
     hintSilent format [localize "STR_SLPO_KIT_REPORT",name _other,_pack,_state,endl];
-},_check,0.85] call CBA_fnc_waitAndExecute;
+},0.05,_check] call CBA_fnc_addPerFrameHandler;

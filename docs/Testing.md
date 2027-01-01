@@ -230,3 +230,10 @@ A controlled 960 × 540 camera comparison placed the upper and lower lens centre
 2. Replace the main with another instance of the same type using a controlled equipment change. Watch the line disappear. Check that the old hookup cannot authorize deployment. Keep clear of the door during changes.
 3. Switch to deliberate mode on a fresh run. Without hooking again, move to a clear green door under supervision. Expect no automatic exit. Step away, hook again under red, then repeat the deliberate green approach. Expect one exit and one matching canopy.
 4. Repeat with a supported T-11 and a chest pack. Verify chest contents and check the other door stayed independent. For refusals try Jump twice under a strict red, repeat with brief feedback, then with feedback disabled. Automatic approaches must stay silent.
+
+### Interrupting inspections
+
+1. Start a personal check, cancel it and start a new one immediately. Expect one result for the second attempt. Hook on while another check is in progress and repeat after it finishes. The old result must stay silent.
+2. Swap the main for a different instance of the same class during a personal check. Repeat with checks temporarily disabled on a test server. The first attempt in each case should end without a report. Confirm that a fresh check works.
+3. Put a jumpmaster beside a hooked jumper. Begin **Check nearest jumper**, have the jumper unhook during the check and then hook on again. Verify that the next check reports the new connection. Repeat with a different jumper walking between them. A report must never silently switch people.
+4. Try leaving the station during door inspection, an incapacitation and a fresh playable character. Confirm the old body has no pending action or display. Test light changes separately. A valid door report should use the current signal.
