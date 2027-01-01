@@ -45,13 +45,17 @@ switch _op do {
     case "leaveSafety": {_walk && {_board # 10 == _u}};
     case "aid": {
         SLPO_safety && {_walk} && {_board # 10 == _u} && {_board # 11 isEqualTo []} &&
-        {!(_lamps # _side)} && {!isNull ([_u,_a,_board] call SLPO_fnc_peer)}
+        {!(_lamps # _side)} && {
+            private _jumper = [_u,_a,_board] call SLPO_fnc_peer;
+            !isNull _jumper && {[_jumper] call SLPO_fnc_usable}
+        }
     };
     case "declineAid";
     case "acceptAid": {
         private _ask = _board # 11;
-        if (!SLPO_safety || {!_walk} || {count _ask != 6} || {_ask # 1 != _u} || {_role >= 0} ||
-            {_r # 6 != _ask # 2} || {serverTime >= _ask # 4}) exitWith {false};
+        if (!SLPO_safety || {!_walk} || {count _ask != 8} || {_ask # 1 != _u} || {_role >= 0} ||
+            {_r # 6 != _ask # 2} || {serverTime >= _ask # 4} || {_side != _ask # 7} ||
+            {isNull (_ask # 6)} || {unitBackpack _u != _ask # 6}) exitWith {false};
         if (_op == "declineAid") exitWith {true};
         private _helper = _ask # 0;
         _helper == _board # 10 && {alive _helper} && {!(_lamps # _side)} &&

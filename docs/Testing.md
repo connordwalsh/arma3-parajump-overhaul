@@ -243,3 +243,9 @@ A controlled 960 × 540 camera comparison placed the upper and lower lens centre
 1. Use matching builds on a server and two graphical clients. Keep one player standing where they can see the other’s boots. Start with a full forward and backward walk. Repeat with a partial movement axis if available.
 2. Walk diagonally into a straight section of bench while the aisle ahead is clear. Once sideways travel stops, the remaining movement along the bench should use shorter, slower steps. Push directly against the bench and check that the feet settle. Walk clear and reverse.
 3. Repeat with a main and loaded chest pack, then with the line attached. Compare deck travel, visible boot motion, stop position and late animation restarts on both machines. Check the player at rest after a late join. A clip name alone cannot confirm natural foot placement.
+
+### Check an offer after a change of main
+
+1. Enable safety assistance on a private server with two players. Stand near one another on the same side under red. Give the recipient a main before standing. Have the other player volunteer and offer help. Only the recipient should see the reply actions.
+2. Decline once. Take a second offer, remove the main and equip another of the same type before answering. Check both players’ menus and the visible line. The old offer should disappear. No line should attach. Repeat with a different supported main. Use a controlled equipment change in the test mission if necessary.
+3. With the replacement in place, ask for help again. Accept and check the connection on both screens. Repeat to disconnect. End safety duty and verify the normal jumper actions return. Recheck the same sequence with no parachute addon loaded.

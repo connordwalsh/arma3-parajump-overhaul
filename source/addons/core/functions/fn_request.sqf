@@ -12,7 +12,10 @@ if (_op == "move" && {
     {count _extra == 4 && {(_extra # 3) <= 0 || {(_extra # 3) > 1.85}}}
 }) exitWith {};
 if (_op == "auto" && {count _extra != 2 || {!(_extra isEqualTypeAll 0)} || {!(_extra # 0 in [0,1])} || {!finite (_extra # 1)}}) exitWith {};
-if (_op == "aid" && {count _extra != 1 || {!(_extra isEqualTypeParams [objNull])}}) exitWith {};
+if (_op == "aid" && {
+    count _extra != 3 || {!(_extra isEqualTypeParams [objNull,0,objNull])} ||
+    {isNull (_extra # 0)} || {!finite (_extra # 1)} || {isNull (_extra # 2)}
+}) exitWith {};
 if (_op in ["acceptAid","declineAid"] && {count _extra != 1 || {!(_extra isEqualTypeParams [0])} || {!finite (_extra # 0)}}) exitWith {};
 if (_op == "handSignal" && {count _extra != 1 || {!(_extra isEqualTypeParams [0])} || {!(_extra # 0 in [0,1,2,3,4,5,6])}}) exitWith {};
 if (!(_op in ["move","auto","handSignal","aid","acceptAid","declineAid"]) && {count _extra > 0}) exitWith {};

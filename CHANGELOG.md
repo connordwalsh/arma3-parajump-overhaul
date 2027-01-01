@@ -2,6 +2,8 @@
 
 ## Unreleased · 0.6.0-work
 
+- An optional safety assistant’s offer now applies only to the jumper, main and side selected when help was requested. Changing packs, even for another of the same type, requires a new offer. Use matching builds on the server and all clients.
+
 - The stride now follows partial movement and sliding along a bench. This changes the walking animation on the player and observers. It leaves speed limits, turning and stopping positions alone. Use matching server and client builds.
 
 - An inspection now stops when its subject leaves reach, a different jumper becomes nearest, the relevant role or trip changes, or the equipment being checked is replaced. A cancelled attempt cannot complete a newer check.

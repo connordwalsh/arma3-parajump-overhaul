@@ -83,10 +83,14 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
     };
     private _ask = _b # 11;
     if (_ask isNotEqualTo []) then {
-        _ask params ["_offeredBy","_for","_key","","_expires"];
+        _ask params ["_offeredBy","_for","_key","","_expires","","_pack","_line"];
         private _trip = _for getVariable ["SLPO_trip",[]];
+        // Walking can change cable sides without issuing a new trip ticket.
+        private _pose = _for getVariable ["SLPO_pose",[]];
+        private _at = if ((_pose param [0,-1]) == _key) then {_pose # 1} else {_trip param [2,[0,0,0]]};
         if (serverTime >= _expires || {isNull _offeredBy} || {_offeredBy != _b # 10} || {!alive _for} ||
-            {(_trip param [6,-1]) != _key} || {_trip # 1 != 1} || {(_b # 1) # parseNumber ((_trip # 2) # 0 > 0)} ||
+            {(_trip param [6,-1]) != _key} || {_trip # 1 != 1} || {(_b # 1) # _line} ||
+            {parseNumber ((_at # 0) > 0) != _line} || {isNull _pack} || {unitBackpack _for != _pack} ||
             {[_offeredBy,_a,_b] call SLPO_fnc_peer != _for}) then {
             _b set [11,[]]; _dirty = true;
         };

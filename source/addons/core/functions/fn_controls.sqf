@@ -31,6 +31,14 @@ if (_target != _old # 0 || {isNull _target && {count (_old # 1)>0}}) then {
                     if (_op in ["inspectDoor","inspectKit","selfCheck","cancelCheck"]) exitWith {
                         [_op,_caller,[_caller] call SLPO_fnc_plane] call SLPO_fnc_inspect;
                     };
+                    // A replacement offer may arrive before the next menu refresh.
+                    // Apply a reply only to the action that was actually displayed.
+                    if (_op in ["acceptAid","declineAid"]) exitWith {
+                        private _notice = localNamespace getVariable ["SLPO_notices",[]];
+                        if (count _notice != 6 || {_notice # 1 != _caller} || {_notice # 2 != _target}) exitWith {};
+                        private _live = ((_notice # 0) getVariable ["SLPO_board",SLPO_blank]) # 11;
+                        if (_live isNotEqualTo [] && {_live isEqualTo (_notice # 5)}) then {[_op] call SLPO_fnc_send};
+                    };
                     // A wheel lean has no key-up event. Clear any earlier key release
                     // so it stays braced until Return inside even with Hold enabled.
                     if ([_op] call SLPO_fnc_send && {_op == "lean"}) then {_caller setVariable ["SLPO_key",nil]};

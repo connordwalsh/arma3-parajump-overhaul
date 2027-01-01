@@ -10,7 +10,10 @@ if (!(_op in ["move","released","abort","confirmSeat","seated","resumeStand"]) &
     [_u,_a,_op,_board,_r] call SLPO_fnc_reason;
     false
 };
-if (_op == "aid") then {_extra = [[_u,_a,_board] call SLPO_fnc_peer]};
+if (_op == "aid") then {
+    private _jumper = [_u,_a,_board] call SLPO_fnc_peer;
+    _extra = [_jumper,(_jumper getVariable ["SLPO_trip",[]]) param [6,-1],unitBackpack _jumper];
+};
 if (_op in ["acceptAid","declineAid"]) then {_extra = [(_board # 11) # 5]};
 private _msg = [_u,_a,_op,_r param [6,0],_extra];
 if (isRemoteExecuted || {!local _u}) exitWith {false};

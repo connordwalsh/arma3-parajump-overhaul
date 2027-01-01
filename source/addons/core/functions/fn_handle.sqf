@@ -111,13 +111,20 @@ if (_op == "handSignal") exitWith {
 if (_op == "aid") exitWith {
     private _jumper = [_u,_a,_b] call SLPO_fnc_peer;
     private _other = _rows findIf {_x # 0 == _jumper};
-    if (_other < 0 || {isNull _jumper} || {_extra isNotEqualTo [_jumper]}) exitWith {};
+    if (_other < 0 || {isNull _jumper}) exitWith {};
     private _subject = _rows # _other;
+    private _pack = unitBackpack _jumper;
+    private _line = parseNumber ((_subject # 2) # 0 > 0);
+    // The subject can change equipment or hook status between the wheel
+    // action and the server tick. Never reinterpret a request for that kit.
+    if (isNull _pack || {_extra isNotEqualTo [_jumper,_subject # 6,_pack]} ||
+        {_line != parseNumber ((_r # 2) # 0 > 0)} || {(_b # 1) # _line} ||
+        {_subject # 4 >= 0 && {_subject # 13 != _pack}}) exitWith {};
     private _command = ["hook","off"] select (_subject # 4 >= 0);
     if (_subject # 1 != 1 || {_subject # 12 != owner _jumper} ||
         {(_a worldToModel ASLToAGL getPosASL vehicle _jumper) distance (_subject # 2) > 0.43} ||
         {!([_jumper,_a,_command,_b,_subject] call SLPO_fnc_allowed)}) exitWith {};
-    _b set [11,[_u,_jumper,_subject # 6,_command,serverTime+10,(_b # 3)+1]];
+    _b set [11,[_u,_jumper,_subject # 6,_command,serverTime+10,(_b # 3)+1,_pack,_line]];
     [_f] call SLPO_fnc_publish;
 };
 // A delayed response to an earlier offer can never accept a later one.
