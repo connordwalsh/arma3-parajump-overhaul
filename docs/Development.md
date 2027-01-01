@@ -138,3 +138,9 @@ For gait checks, line up the original input time with observed cabin displacemen
 The server holds two signal states. A client creates one local two-lens fixture per door and one point light per fixture. The rendered state changes only when the corresponding board entry changes. The old mesh is hidden before deferred engine deletion. The new light source moves to the upper or lower opening. Neither illumination settings nor a missing display can grant permission to jump.
 
 The model recipe uses 175 mm between lens centres. Keep the two states on the same origin. If you change the centres, update `SLPO_lensHeight` in `fn_profile.sqf` and recheck the spill from inside and outside. The support and the light have separate lifetimes. Check that both lights and housings disappear when the scene leaves range.
+
+### Eligibility and equipment identity
+
+The shared eligibility check reads the physical main captured on hookup. A public trip starts with the aircraft and stores the object at index 10. An authoritative row starts with the unit and keeps that object at 13. Index 10 in that row is a timestamp. Test both representations with a second object of the same class. The final server check at commitment, the separation check and the deployment timer remain independent safeguards. A disconnected manual jump is a different path.
+
+The client explains a rejected explicit request using its latest snapshot. It does not wait for a message from the server, so a later change on the server can still cause a silent refusal. An owner restored to the standing support after a cancelled seat transfer receives a separate one-time hint. That hint cannot guarantee that a different seat was never entered.

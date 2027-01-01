@@ -221,3 +221,10 @@ In a scripted Redux exercise each client tracked one local display per wearer af
 4. Repeat synchronized and coordinated release checks. Confirm permission at the server, including red interruption and renewed consent. A correct display alone cannot establish functional release control.
 
 A controlled 960 × 540 camera comparison placed the upper and lower lens centres about 7.8 pixels apart at the forward row, up from 6.0. All ten observed fixture changes retired the previous lens without visible overlap. This measures one scripted setup. Human recognition in crowded aircraft, different fields of view and actual goggles still require confirmation.
+
+### Replacement of the same pack
+
+1. On a private flight with automatic jumping set to manual, hook on with a vanilla main at red. Have a second participant confirm the visible connection.
+2. Replace the main with another instance of the same type using a controlled equipment change. Watch the line disappear. Check that the old hookup cannot authorize deployment. Keep clear of the door during changes.
+3. Switch to deliberate mode on a fresh run. Without hooking again, move to a clear green door under supervision. Expect no automatic exit. Step away, hook again under red, then repeat the deliberate green approach. Expect one exit and one matching canopy.
+4. Repeat with a supported T-11 and a chest pack. Verify chest contents and check the other door stayed independent. For refusals try Jump twice under a strict red, repeat with brief feedback, then with feedback disabled. Automatic approaches must stay silent.

@@ -47,3 +47,11 @@ As the recipient, read the specific action, then accept or decline from your own
 Use the wheel to confirm that **Unhook** is available after connecting. A team member who can see you should see the worn main and the yellow line. If a seated observer cannot see the jumper, confirm status by voice. Do not take silence or a missing visual as permission to jump.
 
 Under **Options → Addon Options → Static Line → Presentation**, turn **Reach for the static line** off to omit the extra movement. Lower **Equipment and deck volume** for quieter snaps and boot contact. Lower **Open-door airflow** if it interferes with a command. Set either volume to zero to mute that layer. These local adjustments leave your actions, aircraft sounds and radio preferences alone.
+
+## When your kit or position changes
+
+Changing to another main breaks the original hookup, even if the two packs look identical. Stay clear of the exit. Confirm your main, move under the correct cable and use **Hook On** again. In immediate mode, reconnecting at a clear green exit can start a departure. Remember that a manual jump without a hookup has no automatic deployment from this mod.
+
+A warning about the gap between jumpers means the previous departure is still within the interval set for your door. Wait for that interval and follow your jumpmaster. If another person blocks the lean, leave the space beside the frame clear. The first jumper can remain at the normal waiting mark.
+
+**Show feedback** controls short action messages. For less detail, leave it enabled and turn off **Explain blocked actions**. Repeating the same unsuccessful action within two seconds does not repeat the same hint. The menu still hides unavailable actions. Keep avoiding **Return to seat** in flight.

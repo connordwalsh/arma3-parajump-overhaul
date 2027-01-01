@@ -47,6 +47,7 @@ if (_stage == 4) exitWith {
     if (_status == 2) exitWith {
         [_u,_r # 11,_p,_yaw] call SLPO_fnc_pivot;
         ["resumeStand",[],_u] call SLPO_fnc_send;
+        [_u,_a,"seatCancelled",_a getVariable ["SLPO_board",SLPO_blank],_r] call SLPO_fnc_reason;
     };
     if (_status == 1) then {
         _u enableCollisionWith _a;

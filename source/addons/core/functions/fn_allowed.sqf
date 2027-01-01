@@ -115,7 +115,12 @@ switch _op do {
         (_lean || {_p distance2D _entry <= SLPO_jumpRange}) &&
         {[_a,_side] call SLPO_fnc_phase == 1} &&
         {_jm || {!SLPO_strict} || {_lamps # _side}} &&
-        {_hook < 0 || {[_u,_r # 5] call SLPO_fnc_usable}}
+        {_hook < 0 || {
+            // Public trips carry the pack at 10. Server rows have a timestamp
+            // there and keep the physical pack at 13. Both must match the hook.
+            private _pack = _r param [[10,13] select ((_r # 0) == _u),objNull];
+            !isNull _pack && {unitBackpack _u == _pack} && {[_u,_r # 5] call SLPO_fnc_usable}
+        }}
     };
     default {false};
 }

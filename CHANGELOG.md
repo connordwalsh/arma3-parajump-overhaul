@@ -2,6 +2,9 @@
 
 ## Unreleased · 0.6.0-work
 
+- A hooked exit now checks the original pack before showing **Jump** and before requesting an automatic departure. Swapping to another pack of the same type also cancels the connection. The server retains its final check.
+- Added brief explanations for an occupied station, the wrong cable, a second hookup, a blocked lean, closing while leaning, a pending jump interval and a return to the aisle after a cancelled seat transfer.
+
 - Enlarged the two door lights and separated the lenses. The upper lens means stop and the lower lens means go. The old lens is hidden when a signal changes. Each light now illuminates the area around its active lens. No change to release rules.
 
 - Fixed missing chest kit when a provider stores its container in cargo. With Redux, another client could see an empty harness even when the wearer saw the bag. SLPO now checks both the drawn and simulated position before supplying a local display. The provider keeps the real loadout throughout the jump.

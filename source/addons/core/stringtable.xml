@@ -25,6 +25,14 @@
             <Original>Wait for the aisle to clear.</Original>
             <English>Wait for the aisle to clear.</English>
         </Key>
+        <Key ID="STR_SLPO_ALREADY_HOOKED">
+            <Original>You are already hooked on.</Original>
+            <English>You are already hooked on.</English>
+        </Key>
+        <Key ID="STR_SLPO_ALREADY_MASTER">
+            <Original>Give up your current station first.</Original>
+            <English>Give up your current station first.</English>
+        </Key>
         <Key ID="STR_SLPO_BACK">
             <Original>Back to jump actions</Original>
             <English>Back to jump actions</English>
@@ -64,6 +72,10 @@
         <Key ID="STR_SLPO_CLOSE">
             <Original>Close jump door</Original>
             <English>Close jump door</English>
+        </Key>
+        <Key ID="STR_SLPO_COME_INSIDE">
+            <Original>Return inside before closing the door.</Original>
+            <English>Return inside before closing the door.</English>
         </Key>
         <Key ID="STR_SLPO_CONFIRMED">
             <Original>ready</Original>
@@ -257,6 +269,10 @@
             <Original>Check nearest jumper</Original>
             <English>Check nearest jumper</English>
         </Key>
+        <Key ID="STR_SLPO_INTERVAL">
+            <Original>Wait for the gap between jumpers.</Original>
+            <English>Wait for the gap between jumpers.</English>
+        </Key>
         <Key ID="STR_SLPO_JUMP">
             <Original>Jump</Original>
             <English>Jump</English>
@@ -284,6 +300,10 @@
         <Key ID="STR_SLPO_LEAN_OUTSIDE">
             <Original>Lean outside</Original>
             <English>Lean outside</English>
+        </Key>
+        <Key ID="STR_SLPO_LEAN_SPACE">
+            <Original>Someone is standing where you need to lean.</Original>
+            <English>Someone is standing where you need to lean.</English>
         </Key>
         <Key ID="STR_SLPO_LEFT">
             <Original>Assume left jumpmaster</Original>
@@ -497,6 +517,10 @@
             <Original>Assume right jumpmaster</Original>
             <English>Assume right jumpmaster</English>
         </Key>
+        <Key ID="STR_SLPO_SEAT_CANCELLED">
+            <Original>Seat transfer cancelled. You are back in the aisle.</Original>
+            <English>Seat transfer cancelled. You are back in the aisle.</English>
+        </Key>
         <Key ID="STR_SLPO_SEAT_FULL">
             <Original>No available seat within reach.</Original>
             <English>No available seat within reach.</English>
@@ -548,6 +572,10 @@
         <Key ID="STR_SLPO_STARBOARD">
             <Original>Starboard</Original>
             <English>Starboard</English>
+        </Key>
+        <Key ID="STR_SLPO_STATION_TAKEN">
+            <Original>Another jumpmaster holds that station.</Original>
+            <English>Another jumpmaster holds that station.</English>
         </Key>
         <Key ID="STR_SLPO_TAKE_SAFETY">
             <Original>Assist as safety</Original>
