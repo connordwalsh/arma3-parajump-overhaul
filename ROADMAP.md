@@ -55,7 +55,7 @@ All five items are active. [Measured results](docs/Testing.md#reliability-previe
 | # | Gameplay outcome | Depends on | Completion evidence |
 |---|---|---|---|
 | 21 | Step, turn and push into freefall | Clearance and camera continuity | Aft initiation, outward step, rotation and native fall blend at both doors with correct velocity. |
-| 22 | Distinguish both door signals at a glance | Housing, material and light placement | Each line correctly reads opposing signals by day, night and with NVGs. |
+| 22 | Distinguish both door signals at a glance | Revised fixtures in development. Check loaded sight lines with people in both aisles. | Each line correctly reads opposing signals by day, night and with NVGs. |
 | 23 | Clear the opening in unit kit | Pack offsets, brace and exit motion | Chest bags, weapons, helmets, reserves and varied mains clear both frames and remain accounted for after landing. |
 | 24 | Keep a full aircraft responsive | Movement, animation, webbing and network profiles | Compare baseline and loaded frame-time distributions, bandwidth and handler counts on real clients. No accumulating cost or lost motion accuracy. |
 | 25 | Complete a human multiplayer acceptance flight | All prior gates and realistic network conditions | Two human masters run repeated loaded passes with mixed mains, changing lights and successive exits. Record every participant's clearance, canopy, inventory, timing and recovery. |

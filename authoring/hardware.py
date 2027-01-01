@@ -26,7 +26,8 @@ def weave():
     raw.write_bytes(data)
     subprocess.run([hemtt,'utils','paa','convert',raw,out/'weave_co.paa'],check=True)
 import sys
-if '--pivot-only' not in sys.argv: weave()
+lights_only='--lamps-only' in sys.argv
+if '--pivot-only' not in sys.argv and not lights_only: weave()
 def color(rgb):
     return '#(argb,8,8,3)color('+rgb+',1,CO)'
 alloy=color('0.28,0.29,0.27')
@@ -42,6 +43,9 @@ def norm(a):
     assert length>1e-10
     return [x/length for x in a]
 def model(name):
+    if lights_only and name not in ("lamp_red","lamp_green"):
+        faces.clear()
+        return
     # MLOD visual LOD only. SimpleObjects must not supply roadway or PhysX.
     vs=[]; ns=[]; fs=[]
     for face,texture,material in faces:
@@ -99,22 +103,58 @@ for z in (-.047,-.073):
     tube([-.016,0,z],[.016,0,z],.004,steel)
 box([0,0,-.074],[.019,.009,.025],base+'weave_co.paa')
 model('snap')
-for active,rgb in [('red','1,0.017,0.005'),('green','0.006,1,0.035')]:
-    (out/(active+'.rvmat')).write_text(f"""ambient[]={{0.45,0.45,0.45,1}};
-diffuse[]={{0.6,0.6,0.6,1}};
+# Jump light. Both states share one envelope and optical centres.
+# Keep the pressed back plate, seals and lamp rims free of collision geometry.
+def pressed_plate(width,height,depth,cut,texture,edge):
+    w,h=width/2,height/2
+    outline=[(-w+cut,h),(w-cut,h),(w,h-cut),(w,-h+cut),
+             (w-cut,-h),(-w+cut,-h),(-w,-h+cut),(-w,h-cut)]
+    back=[[x,-depth/2,z] for x,z in outline]
+    front=[[x,depth/2,z] for x,z in outline]
+    for i in range(8):
+        j=(i+1)%8
+        faces.append(([back[i],back[j],front[j],front[i]],edge,''))
+        faces.append(([[0,depth/2,0],front[i],front[j]],texture,''))
+        faces.append(([[0,-depth/2,0],back[j],back[i]],edge,''))
+
+def lens(z,texture,material):
+    # The centre is proud of the gasket. A small step catches grazing light.
+    steps=24
+    def point(radius,forward,i):
+        angle=2*pi*i/steps
+        return [radius*cos(angle),forward,z-radius*sin(angle)]
+    profile=[(.022,.092),(.049,.088),(.060,.082),(.063,.075),(.063,.068)]
+    for i in range(steps):
+        a,b=point(*profile[0],i),point(*profile[0],i+1)
+        faces.append(([[0,.093,z],a,b],texture,material))
+        for j in range(len(profile)-1):
+            c,d=point(*profile[j+1],i),point(*profile[j+1],i+1)
+            faces.append(([a,c,d,b],texture,material))
+            a,b=c,d
+
+for active,rgb,power in [('red','1,0.014,0.005',4.6),('green','0.008,1,0.044',3.5)]:
+    emission=','.join(format(power*float(x),'.6g') for x in rgb.split(','))
+    (out/(active+'.rvmat')).write_text(f"""ambient[]={{0.36,0.36,0.36,1}};
+diffuse[]={{0.54,0.54,0.54,1}};
 forcedDiffuse[]={{0,0,0,0}};
-emmisive[]={{{','.join(str(3.5*float(x)) for x in rgb.split(','))},1}};
-specular[]={{0.2,0.2,0.2,1}};
-specularPower=48;
+emmisive[]={{{emission},1}};
+specular[]={{0.32,0.32,0.32,1}};
+specularPower=62;
 PixelShaderID="Normal";
 VertexShaderID="Basic";
-""")
-    box([0,0,0],[.165,.073,.302],dark)
-    for x in [-.068,.068]:
-        for z in [-.131,.131]: tube([x,.036,z],[x,.04,z],.005,alloy)
-    for i,label in enumerate(('red','green')):
-        z=.068-i*.136
-        tube([0,.035,z],[0,.06,z],.064,black,20)
-        tube([0,.060,z],[0,.067,z],.057,alloy,20)
-        tube([0,.067,z],[0,.081,z],.050,color(rgb) if active==label else black,20,base+active+'.rvmat' if active==label else '')
+""",encoding='ascii',newline='\n')
+    pressed_plate(.202,.374,.082,.014,dark,color('0.14,0.145,0.13'))
+    # Folded edges and fasteners. No cue depends on painted lettering.
+    for x in (-.091,.091):
+        box([x,.043,0],[.005,.005,.296],alloy)
+        for z in (-.165,.165):
+            tube([x*.88,.041,z],[x*.88,.048,z],.006,steel,6)
+    box([0,.043,0],[.172,.006,.006],alloy)
+    for label,z in [('red',.0875),('green',-.0875)]:
+        tube([0,.041,z],[0,.055,z],.082,black,24)
+        tube([0,.055,z],[0,.066,z],.077,alloy,24)
+        tube([0,.066,z],[0,.071,z],.068,black,24)
+        on=label==active
+        off=color('0.061,0.010,0.007' if label=='red' else '0.006,0.046,0.018')
+        lens(z,color(rgb) if on else off,base+active+'.rvmat' if on else '')
     model('lamp_'+active)

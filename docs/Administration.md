@@ -42,7 +42,7 @@ Under **Options → Controls → Configure Addons → Static Line**, check confl
 | Exit • Jump radius (m) (`SLPO_jumpRange`) | 0.31–0.92 m, 0.62 | Shared | Horizontal tolerance at the first position or the assigned aft station. |
 | Exit • Opening delay (s) (`SLPO_delay`) | 0.40–6 s, 2.40 | Shared | Time from confirmed physical separation to the native open action. Captured at commitment. |
 | Exit • Other native parachute classes (`SLPO_packs`) | Blank | Shared | Exact additional native main class names. The six verified JH mains work with this field empty. |
-| Presentation • Lamp spill (`SLPO_light`) | 0–2, 0.65 | Local | Local illumination. Fixture colour always follows server permission. |
+| Presentation • Lamp spill (`SLPO_light`) | 0–2, 0.65 | Local | Sets the spill around the lit lens. Zero leaves the signal visible. The server still controls each signal. |
 | Presentation • Cabin detail range (m) (`SLPO_range`) | 25–200 m, 75 | Local | Build local props within this distance of the aircraft. |
 | Presentation • Webbing detail (`SLPO_detail`) | Low 4 / Standard 5 / High 6, Standard | Local | Segment count for the moving strap. |
 | Presentation • Show feedback (`SLPO_feedback`) | On | Local | Show feedback for explicit attempts and crew events. |

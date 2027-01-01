@@ -1,8 +1,8 @@
-ambient[]={0.45,0.45,0.45,1};
-diffuse[]={0.6,0.6,0.6,1};
+ambient[]={0.36,0.36,0.36,1};
+diffuse[]={0.54,0.54,0.54,1};
 forcedDiffuse[]={0,0,0,0};
-emmisive[]={0.021,3.5,0.12250000000000001,1};
-specular[]={0.2,0.2,0.2,1};
-specularPower=48;
+emmisive[]={0.028,3.5,0.154,1};
+specular[]={0.32,0.32,0.32,1};
+specularPower=62;
 PixelShaderID="Normal";
 VertexShaderID="Basic";

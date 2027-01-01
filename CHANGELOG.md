@@ -2,6 +2,8 @@
 
 ## Unreleased · 0.6.0-work
 
+- Enlarged the two door lights and separated the lenses. The upper lens means stop and the lower lens means go. The old lens is hidden when a signal changes. Each light now illuminates the area around its active lens. No change to release rules.
+
 - Fixed missing chest kit when a provider stores its container in cargo. With Redux, another client could see an empty harness even when the wearer saw the bag. SLPO now checks both the drawn and simulated position before supplying a local display. The provider keeps the real loadout throughout the jump.
 - Restored the appearance of supported worn mains in the standing system. The display uses the installed model. Gear identity and deployment still come from the actual backpack.
 - Added local controls for the connection and release animation, snap and footstep sounds, and door-dependent wind. These effects do not transmit on voice channels.

@@ -212,3 +212,12 @@ For a chest-pack check, equip a kitbag with a green smoke grenade and an optic. 
 3. Observe both exits. Check the first free frame and the following frame, then verify the deployed wings and the actual contents. Repeat with the other chest-pack provider on a clean start.
 
 In a scripted Redux exercise each client tracked one local display per wearer after startup. A front view showed the green bags on both jumpers. The T-11 and vanilla main each opened once at the default delay. This exercise used two local clients on one computer. A passenger in a native seat can still lose sight of the entire jumper.
+
+### Check both jump lights
+
+1. Place one observer in each aisle. Start with a view from the forward row, then move to the middle and the first-jumper positions. With both doors open, select independent signals. Set port green and starboard red. Each observer should identify their own door and the other signal. Swap sides and repeat.
+2. Repeat in daylight, at night and with night vision. Look for the upper red and lower green lens positions. From the forward row, seats, straps or people may block part of a view. Record obscured views separately. Never treat a bright doorway as a release signal.
+3. Change local lamp spill from zero to the maximum and back to its default. Neither the lit lens nor another player's view should change with that setting. Call stop during a green sequence. Look for any frame showing both lenses lit on the same housing. Check a late join and a return after leaving visual range.
+4. Repeat synchronized and coordinated release checks. Confirm permission at the server, including red interruption and renewed consent. A correct display alone cannot establish functional release control.
+
+A controlled 960 × 540 camera comparison placed the upper and lower lens centres about 7.8 pixels apart at the forward row, up from 6.0. All ten observed fixture changes retired the previous lens without visible overlap. This measures one scripted setup. Human recognition in crowded aircraft, different fields of view and actual goggles still require confirmation.

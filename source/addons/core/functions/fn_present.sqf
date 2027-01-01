@@ -24,11 +24,11 @@ for "_i" from (count _all - 1) to 0 step -1 do {
             private _l = "#lightpoint" createVehicleLocal [0,0,0];
             _l setLightUseFlare false;
             _l setLightDayLight true;
-            _l setLightAttenuation [0.05,0.05,1,4,0.42,1.28];
-            _l lightAttachObject [_a,(SLPO_signs # _forEachIndex) vectorAdd [0,0.18,0]];
+            _l setLightIntensity 0;
+            _l setLightAttenuation [0.04,0.11,1,5.8,0.36,1.18];
             _lights pushBack _l;
         } forEach [-1,1];
-        _all pushBack [_a,_wires,_lights,[objNull,objNull],[],[-1,-1],0,[],0,[],[]];
+        _all pushBack [_a,_wires,_lights,[objNull,objNull],[],[-1,-1],0,[],0,[],[],-1];
     };
 } forEach _near;
 localNamespace setVariable ["SLPO_scenes",_all];

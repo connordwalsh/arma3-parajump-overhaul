@@ -132,3 +132,9 @@ When checking whether a chest container has a parent, use `isNull attachedTo _it
 Resolve each chest container through the active provider. Verify its class and identity. A hidden, detached object can represent stored equipment. On Redux, a remote observer can see the same detached object with its hidden flag clear and a stale position far from the player. Never assume all clients see a single storage coordinate. For that case require both simulation and rendering to place the object more than three metres from its wearer. Drop the local display if the visible original comes close or acquires a parent. Preserve the real container on every machine.
 
 For gait checks, line up the original input time with observed cabin displacement and the last walking frame. An animation name can change before the observer sees the final step. Count fresh starts after the stop separately and keep the station target error independent of the station claim radius.
+
+### Signal rendering
+
+The server holds two signal states. A client creates one local two-lens fixture per door and one point light per fixture. The rendered state changes only when the corresponding board entry changes. The old mesh is hidden before deferred engine deletion. The new light source moves to the upper or lower opening. Neither illumination settings nor a missing display can grant permission to jump.
+
+The model recipe uses 175 mm between lens centres. Keep the two states on the same origin. If you change the centres, update `SLPO_lensHeight` in `fn_profile.sqf` and recheck the spill from inside and outside. The support and the light have separate lifetimes. Check that both lights and housings disappear when the scene leaves range.

@@ -27,7 +27,10 @@ SLPO_doorY = -2.19;
 SLPO_jamb = 1.57;
 SLPO_stations = [[-1.07,-2.99,SLPO_deck],[1.07,-2.99,SLPO_deck]];
 SLPO_first = [[-0.70,-1.76,SLPO_deck],[0.70,-1.76,SLPO_deck]];
-SLPO_signs = [[-1.46,-2.88,3.04],[1.46,-2.88,3.04]];
+// Independent fixtures above the rear jambs. The modelling source uses
+// 175 mm between the top (stop) and bottom (go) lens centres.
+SLPO_signs = [[-1.46,-2.88,3.065],[1.46,-2.88,3.065]];
+SLPO_lensHeight = 0.0875;
 SLPO_seats = [
     [], // index 0 is not a passenger seat
     [-1.5059,8.5813,1.8388],

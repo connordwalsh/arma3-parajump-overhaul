@@ -6,21 +6,31 @@ private _board = _a getVariable ["SLPO_board",SLPO_blank];
 {
     private _i = _forEachIndex;
     if ((_last # _i) isNotEqualTo _x) then {
-        deleteVehicle (_boxes # _i);
+        // Arma may defer deletion to the next frame. Never show a stale
+        // green lens through the red replacement on a stop command.
+        private _old = _boxes # _i;
+        if (!isNull _old) then {_old hideObject true; deleteVehicle _old};
         private _name = ["lamp_red","lamp_green"] select _x;
         private _lamp = createSimpleObject [format ["\x\slpo\addons\core\art\%1.p3d",_name],getPosASL _a,true];
         _lamp attachTo [_a,SLPO_signs # _i];
-        _lamp setDir ([27,-27] select _i);
+        _lamp setDir ([23,-23] select _i);
         _boxes set [_i,_lamp];
         private _c = [[1,0.045,0.015],[0.04,1,0.07]] select _x;
-        (_lights # _i) setLightColor _c;
-        (_lights # _i) setLightAmbient (_c vectorMultiply 0.16);
+        private _spill = _lights # _i;
+        private _z = [SLPO_lensHeight,-SLPO_lensHeight] select _x;
+        _spill lightAttachObject [_a,(SLPO_signs # _i) vectorAdd [[0.064,-0.064] select _i,0.15,_z]];
+        _spill setLightColor _c;
+        _spill setLightAmbient (_c vectorMultiply 0.12);
         _last set [_i,_x];
     };
 } forEach (_board # 1);
 if (diag_tickTime >= _next) then {
     _scene set [6,diag_tickTime+0.10];
-    {_x setLightIntensity (9*SLPO_light)} forEach _lights;
+    // This is a personal preference. It has no effect on lens state.
+    if ((_scene param [11,-1]) != SLPO_light) then {
+        {_x setLightIntensity (9*SLPO_light)} forEach _lights;
+        _scene set [11,SLPO_light];
+    };
     {
         private _u = _x;
         private _r = _u getVariable ["SLPO_trip",[]];
