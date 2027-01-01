@@ -12,6 +12,13 @@ SLPO_cable = 0.82;
 SLPO_top = 3.312;
 SLPO_wireOffset = 0.118;
 SLPO_snapDrop = 0.0595;
+// Original 282 mm tiles, each sized for its own number of subdivisions.
+// Signs choose the outgoing and returning arms of the fold.
+SLPO_weave = [
+    [1.63,0.37,-0.37,-1.63],
+    [1.72,0.78,0,-0.78,-1.72],
+    [1.72,1.08,0.20,-0.20,-1.08,-1.72]
+];
 SLPO_aftStop = -2.68;
 SLPO_foreStop = 8.68;
 SLPO_turnTime = 0.68;

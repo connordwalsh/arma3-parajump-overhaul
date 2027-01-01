@@ -27,7 +27,8 @@ def weave():
     subprocess.run([hemtt,'utils','paa','convert',raw,out/'weave_co.paa'],check=True)
 import sys
 lights_only='--lamps-only' in sys.argv
-if '--pivot-only' not in sys.argv and not lights_only: weave()
+web_only='--web-only' in sys.argv
+if '--pivot-only' not in sys.argv and not lights_only and not web_only: weave()
 def color(rgb):
     return '#(argb,8,8,3)color('+rgb+',1,CO)'
 alloy=color('0.28,0.29,0.27')
@@ -43,7 +44,7 @@ def norm(a):
     assert length>1e-10
     return [x/length for x in a]
 def model(name):
-    if lights_only and name not in ("lamp_red","lamp_green"):
+    if (lights_only and name not in ("lamp_red","lamp_green")) or (web_only and not name.startswith("web")):
         faces.clear()
         return
     # MLOD visual LOD only. SimpleObjects must not supply roadway or PhysX.
@@ -84,8 +85,13 @@ def tube(a,b,r,tex,segments=8,mat=''):
 box([0,0,0],[.01,.01,.01],'#(argb,8,8,3)color(0,0,0,0,CA)')
 model('slpo_pivot')
 if '--pivot-only' in sys.argv: sys.exit(0)
-box([0,0,0],[.01905,.282,.0027],base+'weave_co.paa')
-model('web')
+# Uniform object scale applies to all three axes. Precompensate the cross
+# section for each subdivision of a metre, allowing 3 mm seam overlap.
+for links, name in ((4,'web_low'),(5,'web'),(6,'web_high')):
+    ratio=.282/(1/links+.003)
+    box([0,0,0],[.01905*ratio,.282,.0027*ratio],base+'weave_co.paa')
+    model(name)
+if web_only: sys.exit(0)
 tube([0,-5.84,0],[0,5.84,0],.006,alloy)
 for s in (-1,1):
     tube([0,s*5.7,0],[0,s*5.84,0],.014,steel)

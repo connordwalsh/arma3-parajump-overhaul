@@ -302,3 +302,12 @@ All four flights reached the end of the step and entered one steerable canopy ea
 ### Check automatic departure inputs
 
 In a disposable exercise, keep the ordinary hooked jumper waiting at an open door with a clear exit and a valid main. Supply the older numeric last argument through a scripted movement call. Check that movement still works without an expression error or automatic request from that call. Check the blocked Boolean separately. Then return to ordinary inputs. In deliberate mode, hold the key from red through green, release it and press again. A simultaneous manual request must produce only one committed exit and one eligible opening.
+
+### Inspect the yellow line
+
+1. With a vanilla main, stand under a cable, hook on and let the line settle. Look at the snap, the fold and the pack from behind and from the aisle. Repeat with the T-11 and a chest-mounted bag when available.
+2. On one observer, change **Webbing detail** through Low, Standard and High while the jumper stays hooked. Look for a missing section, an extra strap or a pinch at the fold. Confirm the other observer's setting and the jumper's reach stay unchanged.
+3. Walk about two metres, reverse, stop and wait. The snap should trail briefly along the wire. Check that the last section follows the moving pack and that the whole line settles without continuous flutter. Repeat on the opposite side and during a jumpmaster turn.
+4. Unhook, hook again and make an eligible exit. Watch the line disappear at commitment. Verify the main visually and record the actual canopy after departure. Repeat on another client and check that changing the local detail did not affect the order of release.
+
+For camera comparisons, keep the pack, aircraft, speed, view and door consistent. Measure vertical movement separately from forward movement. A native third-person camera can rise as the view changes from cargo to freefall. Check the passenger's view for a later position correction independently of the jumper's camera.

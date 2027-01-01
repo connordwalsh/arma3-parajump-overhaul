@@ -38,7 +38,9 @@ Stage the whole new pair first. Test both PBOs on a separate preset. With the ga
 
 ## Optional art work
 
-No generator is needed for a normal build. In a disposable branch, run `python authoring/hardware.py` with HEMTT set as above, then `python authoring/place.py` to regenerate original models and materials. The hardware generator pins the reference HEMTT binary. For the light fixtures alone, run `python authoring/hardware.py --lamps-only` in a disposable checkout. This writes the two editable lamp models and their two materials. It leaves the supports, hook, wire and webbing intact. For new motion keys, use Blender 5.3.1 with the local BI bind pose and ARMA3_TOOLS set. From the repository root run the following in a fresh process.
+No generator is needed for a normal build. In a disposable branch, run `python authoring/hardware.py` with HEMTT set as above, then `python authoring/place.py` to regenerate original models and materials. The hardware generator pins the reference HEMTT binary. For the light fixtures alone, run `python authoring/hardware.py --lamps-only` in a disposable checkout. This writes the two editable lamp models and their two materials. It leaves the supports, hook, wire and webbing intact. To regenerate only the yellow webbing, run `python authoring/hardware.py --web-only`. The three editable models share the existing woven texture. Review all three together when changing the number of links, seam overlap or material dimensions.
+
+For new motion keys, use Blender 5.3.1 with the local BI bind pose and ARMA3_TOOLS set. From the repository root run the following in a fresh process.
 
 ```powershell
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python authoring/motion.py

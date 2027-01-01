@@ -36,8 +36,9 @@ if (diag_tickTime >= _next) then {
         private _r = _u getVariable ["SLPO_trip",[]];
         if ((_r param [4,-1]) >= 0 && {(_r # 1) in [1,2]} && {_sets findIf {(_x # 0) == _u} < 0}) then {
             private _parts = [createSimpleObject ["\x\slpo\addons\core\art\snap.p3d",getPosASL _a,true]];
+            private _tile = ["\x\slpo\addons\core\art\web_low.p3d","\x\slpo\addons\core\art\web.p3d","\x\slpo\addons\core\art\web_high.p3d"] select (SLPO_detail-4);
             for "_j" from 1 to SLPO_detail do {
-                _parts pushBack createSimpleObject ["\x\slpo\addons\core\art\web.p3d",getPosASL _a,true];
+                _parts pushBack createSimpleObject [_tile,getPosASL _a,true];
             };
             _sets pushBack [_u,_parts,[],0,0,0,-1,false,0,[],[]];
         };
@@ -101,26 +102,50 @@ for "_i" from (count _sets-1) to 0 step -1 do {
         private _top = _hook vectorAdd [0,0,-0.067];
         private _span = _b vectorDiff _top;
         private _length = vectorMagnitude _span;
-        private _sag = ((sqrt (0 max (SLPO_reach^2 - _length^2)))*0.39) min 0.38;
+        // A piece scales uniformly in the engine. Give each piece the same
+        // chord length. Opposite bows cancel in pairs and the longitudinal
+        // weights sum to the detail count, placing the end on the riser.
+        private _axis = if (_length > 0.001) then {_span vectorMultiply (1/_length)} else {[0,0,-1]};
+        private _bias = _a vectorWorldToModelVisual (_u vectorModelToWorldVisual [[0.56,-0.56] select _side,-0.44,-0.94]);
+        _bias set [1,(_bias # 1)+_lag*1.4];
+        private _normal = _axis vectorCrossProduct _bias;
+        if (vectorMagnitude _normal < 0.05) then {
+            _normal = _axis vectorCrossProduct ([[0,1,0],[1,0,0]] select (abs (_axis # 1) > 0.85));
+        };
+        _normal = vectorNormalized _normal;
+        private _bow = _normal vectorCrossProduct _axis;
+        // Only the exposed working portion is drawn. Shorten the loop by
+        // the riser and straighten it when the span takes up the slack.
+        private _laid = _length max ((1+0.1*(SLPO_reach-1.38)) min (2.34*_length));
+        private _link = _laid/SLPO_detail;
+        private _slack = (_laid-_length)/SLPO_detail;
+        private _scale = 0.13 max ((_link+0.003)/0.282);
         private _prev = _top;
-        private _right = [1,0,0];
-        private _sideways = [1,-1] select _side;
-        private _sway = _lag * 1.4;
-        for "_j" from 1 to SLPO_detail do {
-            private _t = _j / SLPO_detail;
-            private _arc = 4*_t*(1-_t);
-            private _node = (_top vectorAdd (_span vectorMultiply _t)) vectorAdd ([_sideways*0.57,_sway,-0.85] vectorMultiply (_arc*_sag));
-            private _seg = _node vectorDiff _prev;
-            private _piece = _parts # _j;
-            private _dir = vectorNormalized _seg;
-            private _up = vectorNormalized (_right vectorCrossProduct _dir);
+        private _rollX = 0;
+        private _rollY = 0;
+        {
+            private _along = _link - (abs _x)*_slack;
+            private _rise = sqrt (0 max ((_link-_along)*(_link+_along)));
+            if (_x < 0) then {_rise = -_rise};
+            private _seg = (_axis vectorMultiply _along) vectorAdd (_bow vectorMultiply _rise);
+            private _node = _prev vectorAdd _seg;
+            private _piece = _parts # (_forEachIndex+1);
+            private _dir = if (_link > 0.0001) then {_seg vectorMultiply (1/_link)} else {_axis};
+            // Carry the orientation of the snap bar through the fold.
+            // Reprojecting world right per link twists near lateral steps.
+            private _inPlane = _normal vectorCrossProduct _dir;
+            if (_forEachIndex == 0) then {
+                _rollX = _normal # 0;
+                _rollY = _inPlane # 0;
+                if (abs _rollX + abs _rollY < 0.08) then {_rollX = 1};
+            };
+            private _up = vectorNormalized ((_inPlane vectorMultiply _rollX) vectorDiff (_normal vectorMultiply _rollY));
             private _mid = (_prev vectorAdd _node) vectorMultiply 0.5;
-            private _scale = 0.13 max ((vectorMagnitude _seg + 0.003)/0.282);
             _piece setVectorDirAndUp [_a vectorModelToWorldVisual _dir,_a vectorModelToWorldVisual _up];
             _piece setPosWorld (_a modelToWorldVisualWorld _mid);
             _piece setObjectScale _scale;
             if (_rest) then {_shape pushBack [_piece,_mid,_dir,_up,_scale]};
             _prev = _node;
-        };
+        } forEach (SLPO_weave # (SLPO_detail-4));
     };
 };

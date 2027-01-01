@@ -2,6 +2,8 @@
 
 ## Unreleased · 0.6.0-work
 
+- The yellow static line now bends through pieces of equal length. It keeps a more consistent width through the fold when walking or changing the webbing detail setting. Cable reach, hooking, release and deployment rules are unchanged.
+
 - Older scripted movement calls that pass a numeric heading no longer interrupt the automatic-jump check. These calls can move a jumper but cannot supply consent for automatic departure.
 
 - Ordinary jumpers and jumpmasters now pitch into freefall as they leave. A jump from the lean begins later in the step, keeping the shorter departure time. The initial downward step through the floor has been removed. The seated observer can still see a delayed correction.
