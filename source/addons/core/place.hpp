@@ -47,6 +47,9 @@ class CfgVehicles {
             minAngleY = -179;
             maxAngleY = 179;
             initFov = 0.75;
+            // Airspeed changes neither the passenger's focal length nor the
+            // distance to the opposite bench. Leave manual zoom available.
+            speedZoomMaxFOV = 0.75;
             minFov = 0.375;
             maxFov = 1.1;
         };

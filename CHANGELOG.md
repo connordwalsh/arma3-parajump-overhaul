@@ -2,6 +2,8 @@
 
 ## Unreleased · 0.6.0-work
 
+- Standing no longer widens the default first-person view with aircraft speed. Normal manual zoom limits are unchanged. Native seats can still hide people in the aisle.
+
 - Blocked actions, safety offers and the other stick’s readiness now use a brief HUD notice. Mission hints and requested inspection results remain separate. Changing the equipment or ending a role clears outdated information.
 
 - The optional intercom bridge checks the original passenger position while standing. A withdrawn ACRE2 network or TFAR slot can no longer linger through a change of policy. Disabling the option removes carried access.

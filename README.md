@@ -8,6 +8,8 @@ Run a two-door jump from a moving USAF C-130J. Walk the aisle, clip onto the ove
 
 > **Avoid Return to seat in flight.** The MVP can kill a player during the transfer. The development branch protects another jumper’s reserved seat during recovery. Two earlier timed conflicts were rejected before native entry. A late external seat change can still put the returning person in the wrong seat briefly, even if a later correction succeeds. Stay standing and restart the exercise for another pass. Other players may see a delayed jump in position at freefall. Scripted AI landings also remain under investigation. Multiplayer acceptance is open.
 
+The first-person view now keeps the same default scale through Stand, walking and hooking on at speed. This corrects the apparent zoom change.
+
 **Seated visibility is limited.** A native seated passenger can lose sight of a standing jumper in first person. The passenger may appear only through an opening. Keep commands on voice and confirm readiness with the people in each line. [Reproduce the issue](docs/Testing.md#cabin-visibility-and-stride).
 
 **Running a stick?** Use the [jumpmaster checks and signals](docs/Jumpmaster.md#checks-and-hand-signals) and the [optional safety assistant](docs/Player.md#assistance-on-red). Readiness is advisory. Each jumper keeps control over changes to their own hook.

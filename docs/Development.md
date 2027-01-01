@@ -202,3 +202,7 @@ The opt-in listener checks the original seat, passenger and aircraft on its exis
 ### Short crew notices
 
 `fn_notice.sqf` owns one named local title layer above the sight line. `fn_reason.sqf` can recompute the reason for a refusal without sending a message or repeating the action. During the existing menu refresh, a live notice expires when its actor, aircraft, parent, trip ticket or condition changes. Safety offers refer to the exact proposal. Readiness checks use the two current station occupants. The notice takes no input and sends no network calls. Inspection results and ordinary mission hints use separate layers.
+
+### Keep the cabin scale stable
+
+The single passenger support has its own `ViewCargo` in [place.hpp](../source/addons/core/place.hpp). Its speed-dependent field of view now ends at the same value as `initFov` (0.75). The manual range remains 0.375 to 1.10. This uses a [native view setting](https://dev.arma3.com/post/spotrep-00067) and requires no per-frame camera or velocity changes. Pilot controls, the aircraft config and native passenger seats are untouched. The aircraft can still render the interior in front of people outside its native seats. The third-person camera origin and the change to native freefall remain separate issues.
