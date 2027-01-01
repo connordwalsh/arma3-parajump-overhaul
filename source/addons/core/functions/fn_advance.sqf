@@ -53,6 +53,8 @@ if ((_local param [22,0]) > 0 && {_now >= (_local # 22)}) then {
         _local set [11,_now+0.075];
     };
 };
+// Old instrumented missions supplied a heading in argument eight. Only
+// an explicit unblocked input (or the Boolean default) may request an exit.
 if (_r # 4 >= 0 || {!isNil {_u getVariable "SLPO_intent"}}) then {
-    [_u,_r,_local,_now,_p,_delta,_blocked] call SLPO_fnc_depart;
+    [_u,_r,_local,_now,_p,_delta,_blocked isNotEqualTo false] call SLPO_fnc_depart;
 };

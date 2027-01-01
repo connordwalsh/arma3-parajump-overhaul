@@ -162,3 +162,9 @@ The [aircraft profile](../source/addons/core/functions/fn_profile.sqf) defines t
 The [path](../source/addons/core/functions/fn_exitArc.sqf) starts at the deck, then lowers the support gradually by 25 cm. The [pose](../authoring/motion.py) draws the elbows in, lifts the trailing toes, then spreads the arms as the body pitches outward. The neck and head rotate less than the torso. Native seat release can insert a standing rifle pose. Switch to the native freefall state at full weight so that standing pose cannot pull the head back up for a frame.
 
 The transition uses the animated character and the normal game camera. Aircraft velocity, lateral clearance checks, backpack identity and the separation-based deployment clock are unchanged. Check the phase of the last attached draw when changing either the animation or the two durations. Test the shorter path even when the ordinary exit looks smooth.
+
+### Movement input compatibility
+
+The [live input adapter](../source/addons/core/functions/fn_motion.sqf) calls [advance](../source/addons/core/functions/fn_advance.sqf) with the actor, trip, local controller state, tick time, elapsed time, forward and lateral axes, then a Boolean indicating whether input is blocked. Omission of the last argument means ordinary unblocked movement. Use the game controls for normal play.
+
+Older fixtures passed a numeric heading at the end. The controller ignores that heading for travel. Only Boolean false, including the default, is eligible to feed automatic departure. Other values clear pending intent for that sample. The authority still makes the final decision. Do not use an old numeric argument to test intentional green-light exits.

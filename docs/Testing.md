@@ -298,3 +298,7 @@ An AI pilot flew at about 290 km/h in still air. One local graphical client wore
 | From lean, starboard | +3.0 cm | −12.1 cm | 2.404 s |
 
 All four flights reached the end of the step and entered one steerable canopy each. The three simulated clearance checks per frame recorded no hits in 864 tests. A foot reference reached 3.4 cm below nominal floor level at the start of a step. Toe references remained above it. These runs leave a larger height change on the right. Verify the boots from the side and repeat with a remote pilot, a separate observer and a human player before drawing conclusions about how the transition feels.
+
+### Check automatic departure inputs
+
+In a disposable exercise, keep the ordinary hooked jumper waiting at an open door with a clear exit and a valid main. Supply the older numeric last argument through a scripted movement call. Check that movement still works without an expression error or automatic request from that call. Check the blocked Boolean separately. Then return to ordinary inputs. In deliberate mode, hold the key from red through green, release it and press again. A simultaneous manual request must produce only one committed exit and one eligible opening.
