@@ -262,3 +262,12 @@ A controlled 960 × 540 camera comparison placed the upper and lower lens centre
 2. In the moving aircraft's coordinate frame, compare the last attached draw, first detached draw and next draw. Measure the simulation position, drawn body origin, head, camera and aircraft separately. Report the forward and vertical changes and the elapsed milliseconds. The freefall pose can finish blending after the first free frame.
 3. Test for an aircraft hit across the simulated clearance path at 0.18, 0.95 and 1.55 m above the model origin. Check the parent, health, outward velocity, actual canopy and command count. A successful opening alone cannot rule out an obstruction.
 4. Repeat in third person and with a seated observer. Continue the observer trace for at least half a second after separation. Keep any delayed jump in that view separate from the departing player's first two frames.
+
+### Check the jumpmaster’s stance
+
+Run the same check on port and starboard with a waiting jumper already in place. Watch from an independent client. If a seated view masks the actor, keep that as a separate failure and add a clear view from the aisle.
+
+- Look along each jamb, then across it and down from just inside the opening. Check the fingertips, palm and thumb against the metal and the forward net. A gap can be hidden from a single angle.
+- Watch both boots at deck level during entry, steady lean and return. Check the sill and the back of the heel. Let the first jumper remain at the normal mark.
+- Repeat without a pack, with a vanilla pack, then with a T-11 and a loaded front kitbag. Compare whether the rig obscures the first jumper or pushes a hand out of sight.
+- Operate the lights, return inside and have the waiting jumper depart. On a second pass, leave directly from the lean. Record the view, role, door, kit and actual outcome. Treat the actor’s animation state as a timing reference only.

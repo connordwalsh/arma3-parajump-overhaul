@@ -148,3 +148,9 @@ The model recipe uses 175 mm between lens centres. Keep the two states on the sa
 The shared eligibility check reads the physical main captured on hookup. A public trip starts with the aircraft and stores the object at index 10. An authoritative row starts with the unit and keeps that object at 13. Index 10 in that row is a timestamp. Test both representations with a second object of the same class. The final server check at commitment, the separation check and the deployment timer remain independent safeguards. A disconnected manual jump is a different path.
 
 The client explains a rejected explicit request using its latest snapshot. It does not wait for a message from the server, so a later change on the server can still cause a silent refusal. An owner restored to the standing support after a cancelled seat transfer receives a separate one-time hint. That hint cannot guarantee that a different seat was never entered.
+
+### Fitting the braced pose
+
+The [original motion generator](../authoring/motion.py) positions each wrist with a two-link arm solve. A single direction to the index finger leaves the roll of the palm undetermined. The brace now uses the direction along the middle finger and the span across the knuckles. Each side has its own signed basis. That keeps the wrists turned toward the jamb during the small breathing movement. The leg targets and ordinary exit are unchanged by this adjustment.
+
+To adjust a new airframe, check the width and depth at hand height. Keep shoulder-to-elbow and elbow-to-wrist lengths fixed. Reject a reach that the solver has to shorten substantially or a pose that works at only one door. Use the [visual checks](Testing.md#check-the-jumpmasters-stance) before changing the approach lane.

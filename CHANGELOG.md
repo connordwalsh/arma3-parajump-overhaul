@@ -2,6 +2,8 @@
 
 ## Unreleased · 0.6.0-work
 
+- Both jumpmasters now brace with the broad part of the gloves facing the frame. The stance, positions of the waiting jumpers and door controls stay the same.
+
 - The departing player's view now uses the same clearance checks whether the aircraft runs on that player's machine or another computer. This includes an AI flight in single-player. The first-person change in height and the delayed motion seen by a passenger remain under investigation.
 
 - Equipment checks now report an empty back. They distinguish a missing main from an unsupported pack without identifying unrelated gear. Adding, removing or replacing a pack during a check still cancels it.

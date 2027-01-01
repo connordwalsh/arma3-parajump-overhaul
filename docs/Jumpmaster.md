@@ -65,3 +65,7 @@ These are native Arma approximations. Brief the cues together and keep voice pri
 ## Debrief a stick
 
 In the optional Altis exercise the two designated master slots and pilot can [review training exits](Missions.md#review-a-training-flight) if the server enables evaluation. Compare order and gaps within each line. Ask about unconfirmed openings and pack changes over voice. A recorded canopy alone cannot tell you who commanded the opening.
+
+### Position at the open door
+
+The brace puts both hands toward the frame while the boots remain inside. Leave the waiting jumper on their usual mark. When ready, return inside to clear the opening before sending the stick. Report a hovering glove or boot with the door side, clothing and equipment. An observer looking along the frame can see gaps that are hard to judge head-on.

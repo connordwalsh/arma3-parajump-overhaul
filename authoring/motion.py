@@ -63,7 +63,7 @@ def pose(kind,t):
         shoulder,arm,elbow,wrist,thigh,knee,foot=[side+n for n in ('shoulder','arm','forearm','hand','upleg','leg','foot')]
         matrices[shoulder]=matrices['spine3']
         armroot=at(arm,shoulder)
-        grip = V((s*0.421,0.095,0.202)) if lean else V((s*.094,.32,.18+reach*.05))
+        grip = V((s*0.49,0.148,0.19)) if lean else V((s*.094,.32,.18+reach*.05))
         if hook:
             grip = V((s*(.133+.067*h),.30-.23*h,.19+.84*h)) if s==1 else V((s*.10,.29,.11+.38*h))
         if rise:
@@ -71,7 +71,20 @@ def pose(kind,t):
         tip=solve(arm,elbow,wrist,armroot,grip,V((s*.86,-1,-.8)))
         # hand travels up the jamb, or inward over the reserve
         digit=wrist+'index1'
-        orient(wrist,digit,tip,tip+(V((.16*s,.1,1)) if lean else (V((-.1*s,.23,1)) if hook else V((-s,.10,.56)))))
+        if lean:
+            # Orient the palm using the full width of the knuckles. Pointing
+            # just the index finger leaves roll (and the little finger) free.
+            def basis(up,across):
+                up=up.normalized()
+                normal=up.cross(across).normalized()
+                return M((normal.cross(up),normal,up)).transposed()
+            u=bind[wrist+'middle2']-bind[wrist]
+            span=bind[wrist+'pinky1']-bind[digit]
+            forward=V((s*0.1,0.06,1))
+            gripWidth=V((s*cos(radians(77)),-sin(radians(77)),0))
+            place(wrist,basis(forward,gripWidth)@basis(u,span).transposed(),tip)
+        else:
+            orient(wrist,digit,tip,tip+(V((-.1*s,.23,1)) if hook else V((-s,.10,.56))))
         for name in bind:
             if name.startswith(wrist) and name!=wrist: matrices[name]=matrices[wrist]
         # The cabin sill is well inboard of the pivot. Stagger both
