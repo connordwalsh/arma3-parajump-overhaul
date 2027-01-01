@@ -162,8 +162,8 @@
             <English>Let enrolled training aircraft keep a temporary list of attempts, door intervals and observed canopies. The Altis exercise lets the pilot and both jumpmaster slots review these by scroll wheel.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_FEEDBACK">
-            <Original>Show feedback for explicit attempts and crew events.</Original>
-            <English>Show feedback for explicit attempts and crew events.</English>
+            <Original>Show short notices for attempted actions, safety offers and the other jumpmaster's readiness. Mission hints stay available.</Original>
+            <English>Show short notices for attempted actions, safety offers and the other jumpmaster's readiness. Mission hints stay available.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_GESTURES">
             <Original>Offer seven voluntary gestures to a stationary jumpmaster. Signals never move a jumper or change the lights.</Original>

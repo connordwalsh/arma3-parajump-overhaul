@@ -45,7 +45,7 @@ Under **Options → Controls → Configure Addons → Static Line**, check confl
 | Presentation • Lamp spill (`SLPO_light`) | 0–2, 0.65 | Local | Sets the spill around the lit lens. Zero leaves the signal visible. The server still controls each signal. |
 | Presentation • Cabin detail range (m) (`SLPO_range`) | 25–200 m, 75 | Local | Build local props within this distance of the aircraft. |
 | Presentation • Webbing detail (`SLPO_detail`) | Low 4 / Standard 5 / High 6, Standard | Local | Number of pieces in the local yellow strap. Each level has matching proportions. Changing this has no effect on walking reach or automatic release. |
-| Presentation • Show feedback (`SLPO_feedback`) | On | Local | Show feedback for explicit attempts and crew events. |
+| Presentation • Show feedback (`SLPO_feedback`) | On | Local | Show brief notices for explicit attempts, safety offers and changes to the other stick’s readiness. Off also clears active notices. Requested inspections use their own display. |
 | Cabin • Walk in view direction (`SLPO_viewWalk`) | On | Local | Project movement onto the deck along your view. While free look is active the body axes control walking. Off uses body axes throughout. |
 | Diagnostics • Log release times (`SLPO_debug`) | Off | Local | Record role-neutral transition and deployment timings in the local RPT. |
 

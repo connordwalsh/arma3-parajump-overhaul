@@ -198,3 +198,7 @@ A completed local check uses a named, non-interactive Arma title layer. It leave
 ### Passenger channel changes in flight
 
 The opt-in listener checks the original seat, passenger and aircraft on its existing update cycle. ACRE2 grants can shrink. The temporary station clears a withdrawn occupant, connection and access flag together. A TFAR choice can pass back only while the support and original identity agree and the last known native selection is still current. The bridge removes its own override on loss of eligibility. It never replaces provider functions. Test provider updates separately because station structures can change.
+
+### Short crew notices
+
+`fn_notice.sqf` owns one named local title layer above the sight line. `fn_reason.sqf` can recompute the reason for a refusal without sending a message or repeating the action. During the existing menu refresh, a live notice expires when its actor, aircraft, parent, trip ticket or condition changes. Safety offers refer to the exact proposal. Readiness checks use the two current station occupants. The notice takes no input and sends no network calls. Inspection results and ordinary mission hints use separate layers.

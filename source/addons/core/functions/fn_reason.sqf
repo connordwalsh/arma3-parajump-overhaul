@@ -1,6 +1,6 @@
-// Only explicit requests or a cancelled seat transfer may show a hint.
+// Only explicit requests or a cancelled seat transfer may show a notice.
 // Automatic approaches, walking packets and observer updates are silent.
-params ["_u","_a","_op","_b","_r"];
+params ["_u","_a","_op","_b","_r",["_checkOnly",false]];
 if (!hasInterface || {_u != player} || {!local _u} || {!SLPO_feedback} || {isRemoteExecuted} ||
     {!alive _u} || {!alive _a} || {lifeState _u == "INCAPACITATED"} || {_u getVariable ["ACE_isUnconscious",false]} ||
     {!(_op in ["left","right","lean","open","close","hook","off","jump","green","red","sit","stand","aid","acceptAid","seatCancelled"])}) exitWith {};
@@ -41,7 +41,8 @@ private _reason = switch true do {
     case (_op in ["jump","green","lean"]): {"STR_SLPO_NEED_FRAME"};
     default {"STR_SLPO_DENIED"};
 };
+if (_checkOnly) exitWith {_reason};
 private _last = localNamespace getVariable ["SLPO_reason",["",0]];
 if (_last # 0 == _reason && {diag_tickTime < _last # 1}) exitWith {};
 localNamespace setVariable ["SLPO_reason",[_reason,diag_tickTime+2]];
-hintSilent localize _reason;
+[_u,_a,localize _reason,"reason",[_op,SLPO_context,_reason]] call SLPO_fnc_notice;

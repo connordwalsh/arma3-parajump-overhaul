@@ -44,6 +44,11 @@ class RscTitles {
             };
         };
     };
+    class SLPO_Notice: SLPO_Inspection {
+        duration = 3.5;
+        onLoad = "uiNamespace setVariable ['SLPO_noticeHint',_this # 0]";
+        onUnload = "if ((_this # 0) isEqualTo (uiNamespace getVariable ['SLPO_noticeHint',displayNull])) then {uiNamespace setVariable ['SLPO_noticeHint',nil]}";
+    };
 };
 class CfgFunctions {
     class SLPO {
@@ -56,6 +61,7 @@ class CfgFunctions {
             class peer {};
             class inspect {};
             class reason {};
+            class notice {};
             class gesture {};
             class evaluate {};
             class cabinAudio {};

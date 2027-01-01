@@ -49,6 +49,7 @@ if (_target != _old # 0 || {isNull _target && {count (_old # 1)>0}}) then {
     };
     localNamespace setVariable ["SLPO_actions",[_target,_ids]];
 };
+if (!isNil {localNamespace getVariable "SLPO_noticeState"}) then {[] call SLPO_fnc_notice};
 private _visible = [];
 if (!isNull _target) then {
     private _b = _a getVariable ["SLPO_board",SLPO_blank];
@@ -73,17 +74,24 @@ if (!isNull _target) then {
             private _other = 1-_role;
             private _new = (_b # 9) # _other;
             if (_new isNotEqualTo ((_previous # 4) # _other)) then {
-                hintSilent format [[localize "STR_SLPO_PEER_WAIT",localize "STR_SLPO_PEER_READY"] select _new,
+                private _text = format [[localize "STR_SLPO_PEER_WAIT",localize "STR_SLPO_PEER_READY"] select _new,
                     [localize "STR_SLPO_PORT",localize "STR_SLPO_STARBOARD"] select _other];
+                [_u,_a,_text,"ready",[_role,(_b # 0) # _other,_new]] call SLPO_fnc_notice;
             };
         };
-        if (_ask isNotEqualTo []) then {
+        if (_ask isNotEqualTo [] && {_previous isEqualTo [] || {_previous # 1 != _u} ||
+            {_previous # 2 != _target} || {_previous # 5 isNotEqualTo _ask}}) then {
             if (_ask # 1 == _u) then {
                 private _off = _ask # 3 == "off";
                 _target setUserActionText [_keys # (_ops find "acceptAid"),[localize "STR_SLPO_ACCEPT_HOOK",localize "STR_SLPO_ACCEPT_OFF"] select _off];
-                if (SLPO_feedback) then {hintSilent ([localize "STR_SLPO_AID_HOOK",localize "STR_SLPO_AID_OFF"] select _off)};
+                if (SLPO_feedback) then {
+                    private _text = [localize "STR_SLPO_AID_HOOK",localize "STR_SLPO_AID_OFF"] select _off;
+                    [_u,_a,_text,"aid",_ask] call SLPO_fnc_notice;
+                };
             };
-            if (_ask # 0 == _u && {SLPO_feedback}) then {hintSilent localize "STR_SLPO_OFFER_SENT"};
+            if (_ask # 0 == _u && {SLPO_feedback}) then {
+                [_u,_a,localize "STR_SLPO_OFFER_SENT","aid",_ask] call SLPO_fnc_notice;
+            };
         };
         localNamespace setVariable ["SLPO_notices",_current];
     };

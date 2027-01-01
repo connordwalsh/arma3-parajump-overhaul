@@ -95,8 +95,8 @@ if (_standing && {count _own == 4} && {_own # 1 == _listener}) then {
     {
         if (_x > 0 && {!_layout || {
             private _base = _source # _forEachIndex;
-            !(([_base,"hasAccess"] call CBA_fnc_hashGet) isEqualTo true) ||
-                {!(([_base,"isLimited"] call CBA_fnc_hashGet) isEqualTo false)}
+            ([_base,"hasAccess"] call CBA_fnc_hashGet) isNotEqualTo true ||
+                {([_base,"isLimited"] call CBA_fnc_hashGet) isNotEqualTo false}
         }}) then {
             _changed = true;
             _grants set [_forEachIndex,0];
