@@ -203,3 +203,12 @@ In a server-controlled rotation all 12 initially held passengers could take thei
 Two scripted graphical clients on a dedicated server tracked a T-11 and a vanilla jumper from the waiting positions into freefall. Each client found one matching main display per jumper. The display was hidden on the first free frame. Its object reference survived that frame and was gone on the next. Each jumper entered the intended canopy after one opening command with the default delay. This covers those two loadouts in the lab. Repeat with an independent exterior observer and a seated passenger. Native seated visibility remains unresolved.
 
 For a chest-pack check, equip a kitbag with a green smoke grenade and an optic. Use one provider to put it on the chest before equipping the main. Keep two jumpers in line while both jumpmasters lean, return and release their stations. Check each person from the aisle and through their door. In separate scripted tests with each provider, all four people had one local chest display and one main display. The original chest containers stayed hidden in cargo. The kitbag can still overlap the person’s legs in a deep crouch. Inspect the load again after landing.
+
+
+### Check a late join with two loaded kitbags
+
+1. On a dedicated server, have the first participant stand, hook on and approach the left door with a T-11 and a loaded front kitbag. Keep the light red. Join with a second graphical client carrying a vanilla main and the same kitbag. Take the other side.
+2. Check the front of **each** jumper on both machines. The T-11 reserve is separate from the green kitbag at the belt. A visible reserve by itself does not establish that the kitbag is present. Look for a second bag at the boarding point, on the aircraft or on the jumper.
+3. Observe both exits. Check the first free frame and the following frame, then verify the deployed wings and the actual contents. Repeat with the other chest-pack provider on a clean start.
+
+In a scripted Redux exercise each client tracked one local display per wearer after startup. A front view showed the green bags on both jumpers. The T-11 and vanilla main each opened once at the default delay. This exercise used two local clients on one computer. A passenger in a native seat can still lose sight of the entire jumper.

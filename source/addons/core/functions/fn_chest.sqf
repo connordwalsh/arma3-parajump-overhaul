@@ -2,6 +2,19 @@
 // variables, original attachment and global simulation stay with BackpackOnChest.
 params ["_scene",["_dispose",false]];
 _scene params ["_a","","","","","","","_proxies","_due"];
+// Both providers can store a detached container while its wearer is in
+// cargo. Redux peers can see the previous world position and a clear
+// hidden bit. Only draw for the provider's own detached object when both
+// sim and render place it well outside the wearer's reach. A near or
+// reattached visible original takes precedence on this very frame.
+private _parked = {
+    params ["_wearer","_container"];
+    isNull attachedTo _container && {isObjectHidden _container || {
+        !isNil "bocr_main_fnc_chestpackContainer" &&
+        {getPosWorldVisual _container distanceSqr getPosWorldVisual _wearer > 9} &&
+        {getPosWorld _container distanceSqr getPosWorld _wearer > 9}
+    }}
+};
 if (!_dispose && {diag_tickTime >= _due}) then {
     _scene set [8,diag_tickTime + 0.22];
     private _redux = !isNil "bocr_main_fnc_chestpackContainer";
@@ -22,15 +35,15 @@ if (!_dispose && {diag_tickTime >= _due}) then {
                 private _cls = if (_redux) then {[_u] call bocr_main_fnc_chestpack} else {[_u] call zade_boc_fnc_chestpack};
                 if (_cls isEqualType "" && {_cls != ""} && {isClass (configFile >> "CfgVehicles" >> _cls)}) then {
                     private _item = if (_redux) then {[_u] call bocr_main_fnc_chestpackContainer} else {[_u] call zade_boc_fnc_chestpackContainer};
-                    // Both tested providers park a hidden, detached container
+                    // Both tested providers can leave a detached container
                     // in cargo. Leave its visibility and attachment untouched.
-                    private _stored = !isNull _item && {isObjectHidden _item} && {isNull attachedTo _item};
+                    private _stored = !isNull _item && {[_u,_item] call _parked};
                     if (!isNull _item && {isSimpleObject _item} && {typeOf _item == _cls} && {!isObjectHidden _u} &&
                         {_stored || {attachedTo _item == _u && {!isObjectHidden _item}}}) then {
                         private _proxy = createSimpleObject [_cls,getPosASL _u,true];
                         if (!isNull _proxy) then {
                             if (!_stored) then {_item hideObject true};
-                            if (isObjectHidden _item) then {
+                            if (_stored || {isObjectHidden _item}) then {
                                 private _bounds = boundingBoxReal _proxy;
                                 private _origin = ((_bounds # 0) vectorAdd (_bounds # 1)) vectorMultiply 0.5;
                                 _proxies pushBack [_u,_item,_proxy,_origin,_stored,false];
@@ -47,8 +60,8 @@ for "_i" from (count _proxies - 1) to 0 step -1 do {
     // Null object references never compare equal. Use isNull to detect a
     // parked provider item returning to an attachment.
     if (_dispose || {!alive _a} || {!alive _u} || {isNull _item} || {([_u] call SLPO_fnc_plane) != _a} ||
-        {_replaced} || {isObjectHidden _u} || {!isObjectHidden _item} ||
-        {if (_stored) then {!isNull attachedTo _item} else {attachedTo _item != _u}}) then {
+        {_replaced} || {isObjectHidden _u} ||
+        {if (_stored) then {!([_u,_item] call _parked)} else {attachedTo _item != _u || {!isObjectHidden _item}}}) then {
         if (!_stored && {!isNull _item} && {isObjectHidden _item} && {isNull objectParent _u || {objectParent _u != _a}}) then {_item hideObject false};
         _proxy hideObject true;
         deleteVehicle _proxy;

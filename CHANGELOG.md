@@ -2,7 +2,7 @@
 
 ## Unreleased · 0.6.0-work
 
-- Fixed missing chest kit when either supported chest-pack provider parks its container in cargo. The provider keeps the real loadout throughout the jump.
+- Fixed missing chest kit when a provider stores its container in cargo. With Redux, another client could see an empty harness even when the wearer saw the bag. SLPO now checks both the drawn and simulated position before supplying a local display. The provider keeps the real loadout throughout the jump.
 - Restored the appearance of supported worn mains in the standing system. The display uses the installed model. Gear identity and deployment still come from the actual backpack.
 - Added local controls for the connection and release animation, snap and footstep sounds, and door-dependent wind. These effects do not transmit on voice channels.
 - Cached the shape of resting webbing in aircraft coordinates. A moving snap follows actual travel with a short delay. Reduced repeat work for settled observers.

@@ -125,3 +125,10 @@ The owner still schedules deployment from physical separation. This independent 
 A provider may keep a hidden, detached chest container or present a visible attached one. Keep these cases separate. Only restore visibility if this client hid the attached item. The provider owns the chest loadout throughout. At separation hide local representations before scheduling their deletion. Check the first free frame for visibility and the following frame for surviving objects.
 
 When checking whether a chest container has a parent, use `isNull attachedTo _item`. Comparing its parent to `objNull` with an equality operator can give the wrong answer. In the parked-item control the parent passed `isNull` and also compared unequal to `objNull`, causing an immediate removal every time the display was created.
+
+
+### Distinguish storage from attachment
+
+Resolve each chest container through the active provider. Verify its class and identity. A hidden, detached object can represent stored equipment. On Redux, a remote observer can see the same detached object with its hidden flag clear and a stale position far from the player. Never assume all clients see a single storage coordinate. For that case require both simulation and rendering to place the object more than three metres from its wearer. Drop the local display if the visible original comes close or acquires a parent. Preserve the real container on every machine.
+
+For gait checks, line up the original input time with observed cabin displacement and the last walking frame. An animation name can change before the observer sees the final step. Count fresh starts after the stop separately and keep the station target error independent of the station claim radius.
