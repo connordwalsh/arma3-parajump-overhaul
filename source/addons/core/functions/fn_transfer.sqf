@@ -13,27 +13,17 @@ if ((_work param [0,-1]) != _ticket) then {
 private _parent = objectParent _u;
 private _return = _seat > 0 && {typeOf _from == "SLPO_CabinPlace"};
 private _available = {[_to,_seat] call SLPO_fnc_vacant};
-if (_parent == _from && {!(_work # 2)}) then {
-    if (_return && {!(call _available) || {!isNull attachedTo _u}}) exitWith {_work set [4,true]};
-    _work set [2,true];
-    if (_return) then {
-        [_u,_from,_to,_ticket] call SLPO_fnc_seatLink;
-    } else {
-        unassignVehicle _u;
-        moveOut _u;
-    };
-    _parent = objectParent _u;
-};
 private _age = _now-(_work # 1);
 private _offer = _u getVariable ["SLPO_vacancy",[]];
-if (_return && {isNull _parent} && {!isServer} && {!(_work # 4)} && {_work # 3 == 0}) then {
-    if (_age >= 1.32) then {_work set [4,true]};
-    if ((_offer param [0,-1]) == _ticket) then {
+// A remote passenger keeps the original cargo parent for the whole
+// challenge. A rejected request must not trigger GetOutMan or a seat link.
+if (_return && {!isServer} && {!(_work # 2)} && {_parent == _from}) then {
+    if (_age >= 1.32 || {!isNull attachedTo _u} || {!(call _available)} ||
+        {([_u] call SLPO_fnc_plane) != _to}) then {_work set [4,true]};
+    if ((_offer param [0,-1]) == _ticket && {!(_work # 4)}) then {
         if !(_offer # 1) exitWith {_work set [4,true]};
         if ((_work # 5) == 0) then {_work set [5,_now+0.04]};
-        // Check this ticket on the original link. Leave time after the
-        // reply for the server's vacancy monitor to revoke a late claim.
-        if (!(_work # 4) && {!(_work # 6)} && {_now >= _work # 5}) then {
+        if (!(_work # 6) && {_now >= _work # 5}) then {
             _work set [6,["confirmSeat",[],_u] call SLPO_fnc_send];
         };
         if ((_work # 6) && {_offer param [2,false]} && {(_work # 8)==0}) then {
@@ -41,9 +31,26 @@ if (_return && {isNull _parent} && {!isServer} && {!(_work # 4)} && {_work # 3 =
         };
     };
 };
-if (_return && {isNull _parent} && {!isServer} && {!(_work # 4)} && {_work # 3 == 0} &&
+if (_return && {!(_work # 2)} && {_parent != _from}) exitWith {
+    _u setVariable ["SLPO_vacancy",nil];
+    _u setVariable ["SLPO_transfer",nil];
+    -1
+};
+if (_return && {!isServer} && {!(_work # 2)} && {!(_work # 4)} &&
     {!(_work # 6) || {(_offer param [0,-1]) != _ticket} || {!(_offer param [2,false])} ||
      {(_work # 8)==0} || {_now < _work # 8}}) exitWith {0};
+if (_parent == _from && {!(_work # 2)} && {!(_work # 4)}) then {
+    if (_return && {!(call _available) || {!isNull attachedTo _u}}) exitWith {_work set [4,true]};
+    _work set [2,true];
+    if (_return) then {
+        if (SLPO_debug) then {diag_log format ["[SLPO] support release %1",[_ticket,_seat,local _from,_age,systemTimeUTC]]};
+        [_u,_from,_to,_ticket] call SLPO_fnc_seatLink;
+    } else {
+        unassignVehicle _u;
+        moveOut _u;
+    };
+    _parent = objectParent _u;
+};
 if (isNull _parent && {_seat >= 0} && {_now >= _work # 3}) then {
     _work set [3,_now+0.24];
     if (_return) then {

@@ -159,19 +159,22 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
                     };
                 };
             };
-            // Verify vacancy on the authority AFTER the support lets go.
-            // Until then the actor is held on the support, even when the
-            // client still sees an empty destination. Watch this single
-            // index through the owner's bounded request and allow one veto.
-            if (_stage == 4 && {!local _u} && {isNull objectParent _u} &&
-                {(_r param [17,-1]) != (_r # 6) || {_now < (_r param [18,0])}}) then {
+            // Start the challenge on the original support. Keep watching the
+            // reserved index through release, without extending the deadline.
+            if (_stage == 4 && {!local _u} && {
+                if ((_r param [17,-1]) != (_r # 6)) then {
+                    objectParent _u == (_r # 14) # 2 && {([_u] call SLPO_fnc_plane) == _a}
+                } else {
+                    _now < (_r param [18,0]) && {objectParent _u == (_r # 14) # 2 || {isNull objectParent _u}}
+                }
+            }) then {
                 private _index = _r # 7;
                 private _empty = [_a,_index] call SLPO_fnc_vacant;
                 if ((_r param [17,-1]) != (_r # 6) || {!_empty}) then {
                     _r set [17,_r # 6];
                     _r set [18,[0,_now+1.32] select _empty];
                     _u setVariable ["SLPO_vacancy",[_r # 6,_empty],_peer];
-                    if (SLPO_debug) then {diag_log format ["[SLPO] vacancy at release %1",[_r # 6,_index,_empty]]};
+                    if (SLPO_debug) then {diag_log format ["[SLPO] return vacancy %1",[_r # 6,_index,_empty]]};
                 };
             };
             // Once an actual parent arrives, run the same ticket, owner and

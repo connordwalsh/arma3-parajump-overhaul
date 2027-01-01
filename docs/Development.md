@@ -182,3 +182,9 @@ The client can report `resumeStand` or `seated` before Arma tells the server whi
 For a cancellation, the existing transition starts from the last cabin position. If the same passenger is already playing the standing idle on that support, the owner leaves it playing. An actual change of pose still uses the normal animation path.
 
 This handles message order. It cannot reserve an Arma cargo position against another script force-boarding a unit between the last vacancy check and the engine’s admission decision.
+
+### Vacancy checks before leaving the standing support
+
+For a remote return the server offers a specific cargo index and checks it again on the same ticket. Both checks take place with the original support still under the passenger. The server verifies that support belongs to the requested aircraft. The owner rechecks the index locally, including after the reply. A refusal during this step returns the passenger to standing without issuing a native exit or attaching a bridge. A change of parent during the challenge invalidates the request.
+
+Only a confirmed, still-vacant destination can start the usual native transfer. The last vacancy observation and Arma’s acceptance of a cargo position are separate events. A mission script can still change occupancy between them. Inspect actual seat indices on both machines through the whole operation. Keep the in-flight warning in effect.

@@ -323,3 +323,9 @@ For camera comparisons, keep the pack, aircraft, speed, view and door consistent
 5. Repeat with a disconnection during the reservation. Wait for the server to see the departure and remove the support and outstanding reservation before reconnecting. Verify a fresh ticket when the replacement boards and stands. Keep engine signature verification enabled.
 
 A hidden native passenger may report a model position at the aircraft origin on another machine. Keep that coordinate separate from visible motion. Confirm the appearance from a fixed independent view.
+
+### Separate a refusal from a completed transfer
+
+Use an isolated test flight. Take the reserved seat on the returning passenger’s machine just before the final vacancy check. Repeat on the aircraft authority and again at the original support’s native release. For the first case verify the jumper remains in the support throughout, with no support exit event and no temporary link. Follow both actors on a separate graphical client. Record the first frame after cancellation and the largest camera and body steps over the following 650 ms.
+
+Check a subsequent return to a different, vacant seat independently. A single wrong native index, a lost occupant or an unsupported interval needs investigation even if the final place is correct. Preserve other passengers, locks, equipment and health. A test with no observer in the mission cannot establish a visual result.

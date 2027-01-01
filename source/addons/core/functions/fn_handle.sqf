@@ -31,7 +31,8 @@ if (_stage > 0 && {_stage < 3} && {_op != "abort"} && {([_u] call SLPO_fnc_plane
 // replication hold. A delayed or repeated challenge must never renew it.
 if (_op == "confirmSeat") exitWith {
     if (_stage != 4 || {(_r param [17,-1]) != _ticket} ||
-        {(_r param [19,-1]) == _ticket} || {!isNull objectParent _u}) exitWith {};
+        {(_r param [19,-1]) == _ticket} || {objectParent _u != (_r # 14) # 2} ||
+        {([_u] call SLPO_fnc_plane) != _a}) exitWith {};
     _r set [19,_ticket];
     private _seat = _r # 7;
     private _ok = diag_tickTime < (_r # 18) && {!isNull ((_r # 14) # 2)} &&
