@@ -166,8 +166,8 @@
             <English>Show short notices for attempted actions, safety offers and the other jumpmaster's readiness. Mission hints stay available.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_GESTURES">
-            <Original>Offer seven voluntary gestures to a stationary jumpmaster. Signals never move a jumper or change the lights.</Original>
-            <English>Offer seven voluntary gestures to a stationary jumpmaster. Signals never move a jumper or change the lights.</English>
+            <Original>Allow seven hand signals. Others see a stationary jumpmaster nod when marking the stick ready. Neither action changes the lights or releases anyone.</Original>
+            <English>Allow seven hand signals. Others see a stationary jumpmaster nod when marking the stick ready. Neither action changes the lights or releases anyone.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_HOLD">
             <Original>Release the lean key to come inside. Off selects toggle. The action menu always uses Lean outside and Return inside.</Original>

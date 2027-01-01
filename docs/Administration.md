@@ -20,7 +20,7 @@ Under **Options → Controls → Configure Addons → Static Line**, check confl
 | Signals • Coordination (`SLPO_mode`) | Independent / Synchronized / Coordinated. Independent | Shared | Independent sides, either master controls both, or two fresh votes. Changing mode resets both to red. |
 | Signals • Red on closure (`SLPO_closeRed`) | On | Shared | A newly closed door cancels green on that side. Linked policies reset both sides and consent. |
 | Stations • Jumpmaster readiness (`SLPO_readiness`) | On | Shared | Advisory stick status, separate from coordinated lamp consent. |
-| Stations • Jumpmaster hand signals (`SLPO_gestures`) | On | Shared | Voluntary only. Stand still as a jumpmaster before opening the signal choices. |
+| Stations • Jumpmaster hand signals (`SLPO_gestures`) | On | Shared | Enables seven voluntary hand signals and the nod others see when a stationary jumpmaster reports ready. Disabling gestures leaves stick readiness, lights and voice calls independent. |
 | Stations • Optional safety assistant (`SLPO_safety`) | Off | Shared | One volunteer can check a line and offer to hook or unhook. Requires the other person to accept while close on red. |
 | Stations • Cabin checks (`SLPO_checks`) | On | Shared | Brief door and equipment checks. When off, door status remains available if readiness is enabled. |
 | Presentation • Reach for the static line (`SLPO_kitMotion`) | On | Local | Show an overhead reach during connection and release. It cannot make a hook valid. |

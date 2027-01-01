@@ -31,7 +31,7 @@ if (_stage == 2) then {_p = [_sign*SLPO_jamb,SLPO_doorY,SLPO_deck]; _yaw = _sign
 if (_stage == 3) then {_p = [_sign*SLPO_exitX,SLPO_doorY,SLPO_deck-0.25]; _yaw = _sign * 90};
 if (_stage == 4) then {_p = +(SLPO_seats # _seat); _p set [2,SLPO_deck]};
 if (count _previous == 0 || {(_previous # 0) isNotEqualTo _pair}) then {
-    _previous = [_pair,-1,_p,_yaw,_p,_yaw,_now,_p,_yaw,0,0,0,false,_stage,"","",0,_u getVariable ["SLPO_cue",[]],[],serverTime,_r # 4,_r # 10,0];
+    _previous = [_pair,-1,_p,_yaw,_p,_yaw,_now,_p,_yaw,0,0,0,false,_stage,"","",0,_u getVariable ["SLPO_cue",[]],[],serverTime,_r # 4,_r # 10,0,[]];
     _u setVariable ["SLPO_view",_previous];
 };
 if (_previous # 1 != _ticket || {_p isNotEqualTo (_previous # 2)} || {_yaw != (_previous # 3)}) then {
@@ -156,9 +156,28 @@ if (!isDedicated && {_now >= (_previous param [11,0])} && {alive _u} && {lifeSta
 // one new, validated signal on this exact standing ticket. A late passenger
 // adopts the current snapshot, even if the previous cue is still in scope.
 if (hasInterface && {_r # 12 >= 0 || {_previous # 18 isNotEqualTo []}}) then {
+    // Only observers see the acknowledgement. The native owner gesture moves
+    // the player's eye and can fail to reach a second cargo proxy. Use the
+    // already confirmed stick mark, without a new packet or a queued command.
+    private _role = _r # 12;
+    private _board = _a getVariable ["SLPO_board",SLPO_blank];
+    private _assigned = _role >= 0 && {(_board # 0) # _role == _u};
+    private _ready = _assigned && {(_board # 9) # _role};
+    private _mark = _previous param [23,[]];
+    private _same = _mark isNotEqualTo [] && {_mark # 0 == _ticket} && {_mark # 1 == _role};
+    private _rise = _same && {_ready} && {!(_mark # 2)};
+    if (!_assigned) then {
+        _previous set [23,[]];
+    } else {
+        if (!_same || {_ready isNotEqualTo (_mark # 2)}) then {_previous set [23,[_ticket,_role,_ready]]};
+    };
     private _active = _previous # 18;
+    private _nod = (_active param [0,""]) == "gestureyes" && {gestureState _u == "gestureyes"};
+    private _show = _assigned && {SLPO_gestures} && {_stage == 1} && {alive _u} && {alive _a} &&
+        {lifeState _u != "INCAPACITATED"} && {!(_u getVariable ["ACE_isUnconscious",false])} &&
+        {animationState _u == "slpo_idle"};
     if (_active isNotEqualTo [] && {
-        _active # 1 != _ticket || {_stage != 1} || {!SLPO_gestures} || {animationState _u != "slpo_idle"} ||
+        _active # 1 != _ticket || {!_show} || {_nod && {!_ready || {!SLPO_readiness}}} ||
         {gestureState _u != _active # 0} || {_now > _active # 2}
     }) then {
         if (alive _u && {gestureState _u == _active # 0}) then {_u switchGesture ["GestureEmpty",0,0.24,false]};
@@ -167,14 +186,21 @@ if (hasInterface && {_r # 12 >= 0 || {_previous # 18 isNotEqualTo []}}) then {
     private _cue = _u getVariable ["SLPO_cue",[]];
     if (_cue isNotEqualTo _previous # 17) then {
         _previous set [17,_cue];
-        if (SLPO_gestures && {_stage == 1} && {_r # 12 >= 0} && {alive _u} &&
+        if (_show &&
             {_cue isEqualTypeParams [0,0,0]} && {_cue # 0 == _ticket} && {_cue # 1 in [0,1,2,3,4,5,6]} &&
             {_cue # 2 >= _previous # 19} && {abs (serverTime - (_cue # 2)) < 1} &&
-            {animationState _u == "slpo_idle"} && {gestureState _u in ["","<none>","gestureempty"]}) then {
+            {_nod || {gestureState _u in ["","<none>","gestureempty"]}}) then {
             private _action = SLPO_handSignals # (_cue # 1);
             _u switchGesture [_action,0,0.28,false];
             _previous set [18,[toLower _action,_ticket,_now+4.1]];
         };
+    };
+    // An explicit hand signal always has priority. Do not play an old nod
+    // after a walk, equipment action, setting change or initial snapshot.
+    if (_rise && {_show} && {SLPO_readiness} && {_previous # 18 isEqualTo []} &&
+        {gestureState _u in ["","<none>","gestureempty"]}) then {
+        _u switchGesture ["GestureYes",0,0.35,false];
+        _previous set [18,["gestureyes",_ticket,_now+1.30]];
     };
 };
 if (_t >= 1 && {(_previous param [10,-1]) > _now}) exitWith {};

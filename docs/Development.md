@@ -206,3 +206,9 @@ The opt-in listener checks the original seat, passenger and aircraft on its exis
 ### Keep the cabin scale stable
 
 The single passenger support has its own `ViewCargo` in [place.hpp](../source/addons/core/place.hpp). Its speed-dependent field of view now ends at the same value as `initFov` (0.75). The manual range remains 0.375 to 1.10. This uses a [native view setting](https://dev.arma3.com/post/spotrep-00067) and requires no per-frame camera or velocity changes. Pilot controls, the aircraft config and native passenger seats are untouched. The aircraft can still render the interior in front of people outside its native seats. The third-person camera origin and the change to native freefall remain separate issues.
+
+### Readiness and head movement
+
+A native gesture on the player can shift the first-person eye while leaving a second cargo proxy stationary. The observer reconstructs the acknowledgement in [fn_observe.sqf](../source/addons/core/functions/fn_observe.sqf). It compares the current stick mark on the server board with its last value for the same role and ticket. A first snapshot, new trip or new station establishes a baseline. A change to ready can play `GestureYes` once on an idle proxy. The local player does not run the nod. The shared gesture option controls the effect.
+
+The existing readiness mark remains authoritative. There is no extra remote request, vote or delayed replay. A hand signal can replace a nod immediately. Cancellation clears only an overlay the addon still recognizes. Check the arm, head and first-person camera separately when changing this path.

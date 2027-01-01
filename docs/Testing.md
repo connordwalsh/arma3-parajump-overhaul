@@ -359,3 +359,9 @@ On two clients, offer help to a nearby jumper with a red light. Check both ends 
 Start in cargo at a steady heading without zoom input. Compare the size of a known feature at the same distance before and after Stand. Walk down the aisle, hook on, take a station, open the door and step down from the role. Switch to third person if available and return to first person. Check that a manual zoom in and out still works. Repeat through acceleration, deceleration and a temporary fall in frame rate.
 
 For a reproducible measurement, compare the screen distance between two points in camera space, one metre above and one metre below the centre ray at five metres. Use `worldToScreen positionCameraToWorld [0,1,5]` and its negative-Y counterpart in a draw handler. Use the native seat on the same display as the reference. The standing view should stay within 0.002 screen units at rest and at speed. Keep a separate record for view switches, seat visibility, separation, clearance and damage. A correct field of view does not establish that another passenger is visible.
+
+### Watch the other jumpmaster acknowledge readiness
+
+Take both stations in a stationary aircraft. Use two graphical players with gestures and readiness enabled. While facing the other jumpmaster, ask them to report ready. Check for one short nod on their character, no movement of their own first-person camera, and no change to lights or consent. Repeat on the other side.
+
+Withdraw before the nod finishes. Repeat with **Stop** immediately after reporting ready. The explicit signal takes priority. Disable gestures and repeat the report. Restore gestures while the mark remains active and join with another client. Neither event should replay it. A new report after withdrawal should be visible again. Try these checks from a standing viewpoint because the native passenger view can still mask a standing person.
