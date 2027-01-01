@@ -75,6 +75,7 @@ if (hasInterface) then {
     };
     [{call SLPO_fnc_controls},0.15] call CBA_fnc_addPerFrameHandler;
     [{call SLPO_fnc_present},0.45] call CBA_fnc_addPerFrameHandler;
+    [{call SLPO_fnc_cabinAudio},0.10] call CBA_fnc_addPerFrameHandler;
     [{
         // A scripted player change can leave both soldiers local. Do not
         // leave a pending command behind when the controlled body changes.

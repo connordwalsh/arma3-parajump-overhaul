@@ -8,7 +8,7 @@ for "_i" from (count _all - 1) to 0 step -1 do {
     if !((_scene # 0) in _near) then {
         [_scene,true] call SLPO_fnc_chest;
         {deleteVehicle _x} forEach ((_scene # 1) + (_scene # 2) + (_scene # 3));
-        {{deleteVehicle _x} forEach (_x # 1)} forEach (_scene # 4);
+        {{_x hideObject true; deleteVehicle _x} forEach (_x # 1)} forEach (_scene # 4);
         _all deleteAt _i;
     };
 };
@@ -28,7 +28,7 @@ for "_i" from (count _all - 1) to 0 step -1 do {
             _l lightAttachObject [_a,(SLPO_signs # _forEachIndex) vectorAdd [0,0.18,0]];
             _lights pushBack _l;
         } forEach [-1,1];
-        _all pushBack [_a,_wires,_lights,[objNull,objNull],[],[-1,-1],0,[],0];
+        _all pushBack [_a,_wires,_lights,[objNull,objNull],[],[-1,-1],0,[],0,[],[]];
     };
 } forEach _near;
 localNamespace setVariable ["SLPO_scenes",_all];

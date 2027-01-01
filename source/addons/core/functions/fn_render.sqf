@@ -29,25 +29,65 @@ if (diag_tickTime >= _next) then {
             for "_j" from 1 to SLPO_detail do {
                 _parts pushBack createSimpleObject ["\x\slpo\addons\core\art\web.p3d",getPosASL _a,true];
             };
-            _sets pushBack [_u,_parts];
+            _sets pushBack [_u,_parts,[],0,0,0,-1,false,0,[],[]];
         };
     } forEach (_board # 6);
 };
+// A moving aircraft has separate simulation and visual transforms. Never
+// attach resting webbing to its simulation object. Cache the local shape,
+// then project it into this rendered frame just like a moving strap.
+private _previous = _scene param [9,[]];
+private _frame = [getPosWorldVisual _a,vectorDirVisual _a,vectorUpVisual _a];
+private _same = _previous isEqualTo _frame;
+private _straight = _same || {count _previous == 3 && {_previous # 1 isEqualTo _frame # 1} && {_previous # 2 isEqualTo _frame # 2}};
+_scene set [9,_frame];
 for "_i" from (count _sets-1) to 0 step -1 do {
-    (_sets # _i) params ["_u","_parts"];
+    private _line = _sets # _i;
+    _line params ["_u","_parts","_ref","_changed","_when","_lag","_was","_fixed","_reach","_anchor","_shape"];
     private _r = _u getVariable ["SLPO_trip",[]];
     private _side = _r param [4,-1];
     if (!alive _u || {_side < 0} || {_r # 0 != _a} || {!((_r # 1) in [1,2])} || {count _parts != SLPO_detail+1}) then {
-        {deleteVehicle _x} forEach _parts;
+        {_x hideObject true; deleteVehicle _x} forEach _parts;
         _sets deleteAt _i;
     } else {
-        private _spine = _u selectionPosition ["spine3","Memory"];
-        private _pack = _u modelToWorldVisual (_spine vectorAdd [0,-0.265,0.025]);
+        private _fit = _u getVariable ["SLPO_riser",[]];
+        private _tip = if (_fit isNotEqualTo [] && {_fit # 1 == _r # 10}) then {_fit # 6} else {
+            (_u selectionPosition ["spine3","Memory"]) vectorAdd [0,-0.265,0.025]
+        };
+        private _pack = _u modelToWorldVisual _tip;
         private _b = _a worldToModelVisual _pack;
-        private _hook = [([-1,1] select _side)*SLPO_cable,((_b # 1) max SLPO_aftStop min SLPO_foreStop),SLPO_top-SLPO_snapDrop];
+        // Resample the passenger on every frame, even at apparent rest.
+        private _now = diag_tickTime;
+        private _renew = _was != _side || {_reach != SLPO_reach} || {_ref isEqualTo []};
+        private _moved = _renew || {_b distance _anchor > 0.007};
+        if (_fixed && {!_moved}) then {
+            if (!_same) then {
+                {
+                    _x params ["_obj","_mid","_dir","_up","_scale"];
+                    if (!_straight) then {
+                        _obj setVectorDirAndUp [_a vectorModelToWorldVisual _dir,_a vectorModelToWorldVisual _up];
+                    };
+                    _obj setPosWorld (_a modelToWorldVisualWorld _mid);
+                    if (!_straight && {_scale > 0}) then {_obj setObjectScale _scale};
+                } forEach _shape;
+            };
+            continue
+        };
+        if (_moved) then {_changed = _now; _line set [3,_now]; _line set [9,_b]};
+        private _rest = _now - _changed > 0.35;
+        // Ease the slider behind actual travel. Time-based decay gives
+        // a short follow-through on reversal and no perpetual wag at rest.
+        _lag = if (_renew || {_rest}) then {0} else {
+            (((_lag + (_ref # 1) - (_b # 1)) * exp (-11*(_now-_when))) max -0.09) min 0.09
+        };
+        _line set [2,_b]; _line set [4,_now]; _line set [5,_lag];
+        _line set [6,_side]; _line set [7,_rest]; _line set [8,SLPO_reach];
+        if (_fixed || {_rest}) then {_shape resize 0};
+        private _hook = [([-1,1] select _side)*SLPO_cable,(((_b # 1)+_lag) max SLPO_aftStop min SLPO_foreStop),SLPO_top-SLPO_snapDrop];
         private _snap = _parts # 0;
-        _snap setVectorDirAndUp [vectorDirVisual _a,vectorUpVisual _a];
+        _snap setVectorDirAndUp [_frame # 1,_frame # 2];
         _snap setPosWorld (_a modelToWorldVisualWorld _hook);
+        if (_rest) then {_shape pushBack [_snap,_hook,[0,1,0],[0,0,1],0]};
         private _top = _hook vectorAdd [0,0,-0.067];
         private _span = _b vectorDiff _top;
         private _length = vectorMagnitude _span;
@@ -55,7 +95,7 @@ for "_i" from (count _sets-1) to 0 step -1 do {
         private _prev = _top;
         private _right = [1,0,0];
         private _sideways = [1,-1] select _side;
-        private _sway = 0.043*sin (diag_tickTime*113+(_b # 1)*70);
+        private _sway = _lag * 1.4;
         for "_j" from 1 to SLPO_detail do {
             private _t = _j / SLPO_detail;
             private _arc = 4*_t*(1-_t);
@@ -64,9 +104,12 @@ for "_i" from (count _sets-1) to 0 step -1 do {
             private _piece = _parts # _j;
             private _dir = vectorNormalized _seg;
             private _up = vectorNormalized (_right vectorCrossProduct _dir);
+            private _mid = (_prev vectorAdd _node) vectorMultiply 0.5;
+            private _scale = 0.13 max ((vectorMagnitude _seg + 0.003)/0.282);
             _piece setVectorDirAndUp [_a vectorModelToWorldVisual _dir,_a vectorModelToWorldVisual _up];
-            _piece setPosWorld (_a modelToWorldVisualWorld ((_prev vectorAdd _node) vectorMultiply 0.5));
-            _piece setObjectScale (0.13 max ((vectorMagnitude _seg + 0.003)/0.282));
+            _piece setPosWorld (_a modelToWorldVisualWorld _mid);
+            _piece setObjectScale _scale;
+            if (_rest) then {_shape pushBack [_piece,_mid,_dir,_up,_scale]};
             _prev = _node;
         };
     };

@@ -4,6 +4,23 @@ params ["_u","_a"];
 if (local _u || {isNull _u}) exitWith {};
 private _r = _u getVariable ["SLPO_trip",[]];
 if ((_r param [1,0]) < 1 || {(_r # 0) != _a}) exitWith {};
+private _previous = _u getVariable ["SLPO_view",[]];
+private _now = diag_tickTime;
+// Settled ordinary observers need no pose or animation work between checks.
+// Compare the current ticket and accepted pose on every update, including the
+// first stride after rest. Skip no moving, bracing, gesturing or exiting body.
+if (count _previous >= 23 && {_r # 1 == 1} && {_r # 12 < 0} &&
+    {_previous # 1 == _r # 6} && {_now >= (_previous # 6)+(_previous # 9)} &&
+    {_previous # 7 isEqualTo _previous # 2} && {_now >= _previous # 16} && {_now < _previous # 10} &&
+    {isDedicated || {_now < _previous # 11}} && {_previous # 14 == ""} &&
+    {_previous # 18 isEqualTo []} && {_previous # 22 == 0} && {_previous # 0 isEqualTo _r # 11} && {
+        private _sample = _u getVariable ["SLPO_pose",[]];
+        if ((_sample param [0,-1]) == _r # 6) then {
+            _previous # 2 isEqualTo _sample # 1 && {_previous # 3 == _sample # 2}
+        } else {
+            _previous # 2 isEqualTo _r # 2 && {_previous # 3 == _r # 3}
+        }
+    }) exitWith {};
 private _pair = _r param [11,[]];
 if (count _pair != 4 || {isNull (_pair # 0)} || {isNull (_pair # 1)} || {isNull (_pair # 2)} || {objectParent _u != _pair # 2} || {isNull (_pair # 3)} || {attachedTo (_pair # 2) != _pair # 3} || {attachedTo (_pair # 3) != _pair # 1} || {attachedTo (_pair # 1) != _pair # 0} || {attachedTo (_pair # 0) != _a}) exitWith {};
 _r params ["","_stage","_p","_yaw","","","_ticket","_seat","_side"];
@@ -13,10 +30,8 @@ private _sign = [-1,1] select (_side max 0);
 if (_stage == 2) then {_p = [_sign*SLPO_jamb,SLPO_doorY,SLPO_deck]; _yaw = _sign * 90};
 if (_stage == 3) then {_p = [_sign*SLPO_exitX,SLPO_doorY,SLPO_deck-0.25]; _yaw = _sign * 90};
 if (_stage == 4) then {_p = +(SLPO_seats # _seat); _p set [2,SLPO_deck]};
-private _previous = _u getVariable ["SLPO_view",[]];
-private _now = diag_tickTime;
 if (count _previous == 0 || {(_previous # 0) isNotEqualTo _pair}) then {
-    _previous = [_pair,-1,_p,_yaw,_p,_yaw,_now,_p,_yaw,0,0,0,false,_stage,"","",0,_u getVariable ["SLPO_cue",[]],[],serverTime];
+    _previous = [_pair,-1,_p,_yaw,_p,_yaw,_now,_p,_yaw,0,0,0,false,_stage,"","",0,_u getVariable ["SLPO_cue",[]],[],serverTime,_r # 4,_r # 10,0];
     _u setVariable ["SLPO_view",_previous];
 };
 if (_previous # 1 != _ticket || {_p isNotEqualTo (_previous # 2)} || {_yaw != (_previous # 3)}) then {
@@ -26,6 +41,22 @@ if (_previous # 1 != _ticket || {_p isNotEqualTo (_previous # 2)} || {_yaw != (_
         _previous set [1,_ticket]; _previous set [2,_p];
     };
     private _new = _previous # 1 != _ticket;
+    // Mirror only a change seen on this support. Never replay a hookup for
+    // an initial snapshot, a dropped main or a role change.
+    if (_new && {hasInterface}) then {
+        private _oldHook = _previous # 20;
+        private _item = _previous # 21;
+        private _on = _r # 4 >= 0 && {_oldHook < 0} && {!isNull (_r # 10)} && {unitBackpack _u == _r # 10};
+        private _off = _r # 4 < 0 && {_oldHook >= 0} && {!isNull _item} && {unitBackpack _u == _item};
+        _previous set [20,_r # 4]; _previous set [21,_r # 10];
+        if (SLPO_kitMotion && {_stage == 1} && {_previous # 13 == 1} && {_previous # 1 > 0} &&
+            {_yaw == _previous # 3} && {_on || {_off}} && {alive _u} &&
+            {lifeState _u != "INCAPACITATED"} && {!(_u getVariable ["ACE_isUnconscious",false])} &&
+            {animationState _u in ["slpo_idle","passenger_quadbike"]}) then {
+            _u switchMove ["SLPO_Hook",0,0.18,false];
+            _previous set [22,_now+0.79];
+        };
+    };
     private _turn = _new && {_stage == 1} && {_previous # 13 == 1} &&
         {abs (((_yaw-(_previous # 8)+540)%360)-180) > 0.1};
     // The engine already interpolates the linked support in render time.
@@ -82,6 +113,12 @@ if (!isDedicated && {alive _u} && {lifeState _u != "INCAPACITATED"} && {!(_u get
         _stepAnim = ["slpo_left","slpo_right"] select (_mid > _begin);
     } else {
         if (_stage == 1 && {_now < _previous # 16}) then {_stepAnim = _previous # 15};
+    };
+    if ((_previous # 22)>0 && {_now >= _previous # 22 || {_stage != 1} || {_stepAnim != ""} || {!SLPO_kitMotion}}) then {
+        if (_stepAnim == "" && {_stage == 1} && {animationState _u == "slpo_hook"}) then {
+            _u switchMove ["SLPO_Idle",0,0.18,false];
+        };
+        _previous set [22,0];
     };
     if (_stepAnim != "") then {
         private _state = animationState _u;

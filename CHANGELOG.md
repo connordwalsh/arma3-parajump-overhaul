@@ -2,6 +2,10 @@
 
 ## Unreleased · 0.6.0-work
 
+- Restored the appearance of supported worn mains in the standing system. The display uses the installed model. Gear identity and deployment still come from the actual backpack.
+- Added local controls for the connection and release animation, snap and footstep sounds, and door-dependent wind. These effects do not transmit on voice channels.
+- Cached the shape of resting webbing in aircraft coordinates. A moving snap follows actual travel with a short delay. Reduced repeat work for settled observers.
+
 - Added an [opt-in training review](docs/Missions.md#review-a-training-flight) for the pilot and assigned jumpmaster slots. It tracks exit order, door intervals, main changes, interrupted commitments and observed canopies.
 - Kept a TFAR disconnect made while standing through a return to the same aircraft. Voice support remains experimental.
 

@@ -59,7 +59,7 @@ def build():
         path = Path(filename)
         if filename not in ('.hemtt/project.toml', 'mod.cpp', 'addons/core/$PBOPREFIX$') and (
                 not filename.startswith('addons/core/') or path.suffix.lower() not in
-                ('.sqf', '.cpp', '.hpp', '.xml', '.rtm', '.p3d', '.paa', '.rvmat')):
+                ('.sqf', '.cpp', '.hpp', '.xml', '.rtm', '.p3d', '.paa', '.rvmat', '.ogg')):
             raise ValueError(f'Review unexpected source file {filename}')
     scratch = ROOT/'.build'
     if scratch.resolve() != scratch:

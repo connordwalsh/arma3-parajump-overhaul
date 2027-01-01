@@ -177,6 +177,14 @@
             <Original>Horizontal tolerance at the first position or the assigned aft station.</Original>
             <English>Horizontal tolerance at the first position or the assigned aft station.</English>
         </Key>
+        <Key ID="STR_SLPO_HELP_KITMOTION">
+            <Original>Show the overhead movement when a passenger connects or releases a snap hook. The server still checks every hookup.</Original>
+            <English>Show the overhead movement when a passenger connects or releases a snap hook. The server still checks every hookup.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_KITVOLUME">
+            <Original>Your own snap hook, boots and webbing. Set to zero to silence the extra equipment sounds.</Original>
+            <English>Your own snap hook, boots and webbing. Set to zero to silence the extra equipment sounds.</English>
+        </Key>
         <Key ID="STR_SLPO_HELP_LIGHT">
             <Original>Local illumination. Fixture colour always follows server permission.</Original>
             <English>Local illumination. Fixture colour always follows server permission.</English>
@@ -228,6 +236,10 @@
         <Key ID="STR_SLPO_HELP_VIEWWALK">
             <Original>Walk toward your view. During free look, or with this setting off, move relative to your body.</Original>
             <English>Walk toward your view. During free look, or with this setting off, move relative to your body.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_WIND">
+            <Original>Add wind as the paratroop doors open in flight. Louder near the opening. Zero silences this extra layer.</Original>
+            <English>Add wind as the paratroop doors open in flight. Louder near the opening. Zero silences this extra layer.</English>
         </Key>
         <Key ID="STR_SLPO_HOOK">
             <Original>Hook On</Original>
@@ -397,6 +409,14 @@
             <Original>Jump radius (m)</Original>
             <English>Jump radius (m)</English>
         </Key>
+        <Key ID="STR_SLPO_OPT_KITMOTION">
+            <Original>Reach for the static line</Original>
+            <English>Reach for the static line</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_KITVOLUME">
+            <Original>Equipment and deck volume</Original>
+            <English>Equipment and deck volume</English>
+        </Key>
         <Key ID="STR_SLPO_OPT_LIGHT">
             <Original>Lamp spill</Original>
             <English>Lamp spill</English>
@@ -448,6 +468,10 @@
         <Key ID="STR_SLPO_OPT_VIEWWALK">
             <Original>Walk in view direction</Original>
             <English>Walk in view direction</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_WIND">
+            <Original>Open-door airflow</Original>
+            <English>Open-door airflow</English>
         </Key>
         <Key ID="STR_SLPO_PEER_READY">
             <Original>%1 stick ready.</Original>

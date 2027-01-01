@@ -23,6 +23,9 @@ Under **Options → Controls → Configure Addons → Static Line**, check confl
 | Stations • Jumpmaster hand signals (`SLPO_gestures`) | On | Shared | Voluntary only. Stand still as a jumpmaster before opening the signal choices. |
 | Stations • Optional safety assistant (`SLPO_safety`) | Off | Shared | One volunteer can check a line and offer to hook or unhook. Requires the other person to accept while close on red. |
 | Stations • Cabin checks (`SLPO_checks`) | On | Shared | Brief door and equipment checks. When off, door status remains available if readiness is enabled. |
+| Presentation • Reach for the static line (`SLPO_kitMotion`) | On | Local | Show an overhead reach during connection and release. It cannot make a hook valid. |
+| Presentation • Equipment and deck volume (`SLPO_kitVolume`) | 0–1, 0.45 | Local | Control your own clip, release and footstep sounds. Zero silences this layer. |
+| Presentation • Open-door airflow (`SLPO_wind`) | 0–1, 0.30 | Local | Increase wind near either open door in flight. Set to zero to turn this layer off. |
 | Presentation • Explain blocked actions (`SLPO_context`) | On | Local | Show the most useful available reason instead of a generic rejection. Requires feedback. |
 | Cabin • Carry passenger intercom (`SLPO_intercom`) | Off | Shared | Takes effect on the next Stand. Test one compatible voice provider at a time. An off setting leaves the provider’s native behavior in place. |
 | Exit • Jump on green (`SLPO_autoJump`) | 0 deliberate, 1 immediate, 2 manual | Shared | Default 0. A jumper waiting at the mark makes a fresh step toward the door after green. Mode 1 accepts waiting jumpers. Jumpmasters always initiate their own exits. |

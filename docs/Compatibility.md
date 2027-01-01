@@ -55,3 +55,11 @@ Install each provider and its required voice components separately through the p
 ## Check passenger opt-out
 
 Two local graphical clients on a signed dedicated server kept a deliberate ACRE2 disconnect across standing, hooking and reseating. Limiting the second network left neither available to the disconnected jumper. A TFAR client initially lost a choice made while standing during the native return. The current code carries that choice only for the same passenger and original aircraft. Both scripted clients retained the disconnect in a repeat. A new native setting takes precedence if the server changed it. Radio interoperability remains experimental pending live speech and interrupted-flight checks.
+
+## Main appearance while standing
+
+On the tested aircraft the cargo position can suppress a worn backpack even when Arma reports the correct item. The standing system locally displays the installed model of a recognized main. Vanilla and Intruder use one fit, T-11 and MC6 another, and T-10 variants their own webbing position. Other configured mains still require a separate visual check. Unusual uniforms and third-party attachments can clip.
+
+A displayed model cannot supply a missing pack or open a second canopy. The underlying main must remain equipped. Chest-mounted equipment stays under its own provider's control. A native seated observer can still lose the whole standing jumper. Check that separately from a visible jumper missing their pack.
+
+Backpack on Chest and Backpack on Chest Redux can keep a hidden container while a passenger is in cargo. The local display can follow this container without changing its visibility or transferring its contents. Test each provider separately. Check the actual load after the jump and report any overlap with the uniform, reserve or harness.

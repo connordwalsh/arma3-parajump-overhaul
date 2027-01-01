@@ -45,3 +45,15 @@ blender --background --factory-startup --disable-autoexec --python-exit-code 1 -
 ```
 
 The generators overwrite corresponding editable assets. Review every diff, rebuild from source and check the passenger proxy, all motions, view limits, lights and webbing in the game. Never add a BI reference file to the repository.
+
+## Recreating the four equipment effects
+
+The checked-in Ogg Vorbis clips are build inputs. You can build without installing any audio tools. To study or change the original sound design, use Python 3.12 or newer and your own FFmpeg with libvorbis. In a clean checkout use a destination that does not exist.
+
+```powershell
+$encoder = Read-Host 'Full path to ffmpeg.exe'
+python -B authoring/foley.py $encoder .build/foley
+Get-ChildItem .build/foley/*.ogg | Get-FileHash
+```
+
+The script writes four mono clips at 44.1 kHz and reports the uncompressed sample hashes. Encoders can produce different file bytes. Compare with `source/addons/core/art`, audition each clip and keep unrelated media outside the addon. Check opening, removal, reset, quiet settings and speech clarity in game before changing the default levels.

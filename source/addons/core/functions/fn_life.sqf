@@ -13,6 +13,7 @@ if (_mode == "watch") exitWith {
 };
 if (_hooks isEqualTo []) exitWith {};
 _u setVariable ["SLPO_life",nil];
+_u setVariable ["SLPO_clasp",nil];
 {_u removeEventHandler _x} forEach _hooks;
 _u setVariable ["SLPO_key",nil];
 _u setVariable ["SLPO_vacancy",nil];

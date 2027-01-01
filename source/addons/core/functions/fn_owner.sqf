@@ -119,6 +119,13 @@ if (_ticket != (_local param [0,-1])) then {
         _u setVariable ["SLPO_aborted",_ticket];
         ["abort",[],_u] call SLPO_fnc_send;
     };
+    // Keep the actual backpack for one accepted connection. Equipment
+    // invalidation is not a deliberate release of a snap hook.
+    private _lastMain = _u getVariable ["SLPO_clasp",objNull];
+    private _connected = _hook >= 0 && {(_local param [14,-1]) < 0} && {!isNull (_r # 10)} && {unitBackpack _u == _r # 10};
+    private _disconnected = _hook < 0 && {(_local param [14,-1]) >= 0} &&
+        {!isNull _lastMain} && {unitBackpack _u == _lastMain} && {[_u] call SLPO_fnc_usable};
+    if (_hook >= 0) then {_u setVariable ["SLPO_clasp",_r # 10]} else {_u setVariable ["SLPO_clasp",nil]};
     // A hookup, pack loss or correction may publish a fresh ticket during
     // the 0.68 s step. Keep the original elapsed time and animation if the
     // role target is unchanged. A reversal starts from the current bearing.
@@ -133,7 +140,10 @@ if (_ticket != (_local param [0,-1])) then {
     };
     private _until = 0;
     if (_stage == 1 && {_before == 0}) then {_anim = "SLPO_Rise"; _until = _now+0.40};
-    if (_stage == 1 && {_before == 1} && {_hook >= 0} && {(_local # 14) < 0}) then {_anim = "SLPO_Hook"; _until = _now+0.79};
+    if (SLPO_kitMotion && {_stage == 1} && {_before == 1} && {_connected || {_disconnected}}) then {
+        _anim = "SLPO_Hook";
+        _until = _now+0.79;
+    };
     // A new station changes the standing target without changing stage. Keep the
     // native cargo view and step around the current point, even if already hooked.
     private _turn = _stage == 1 && {_before == 1} && {abs (((_yaw-_angle+540)%360)-180) > 0.1};

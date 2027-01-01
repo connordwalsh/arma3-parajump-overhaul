@@ -41,3 +41,9 @@ Stand, stop near the appropriate line and choose **Check my main and line**. The
 A server can enable one optional safety assistant per aircraft. To volunteer, stand as an unhooked ordinary passenger, choose **Assist as safety**, and stay on the jumper’s side within 1.65 m. Use **Check nearest jumper** before offering help. With a red light, choose **Offer help with static line**. This asks to connect an unhooked jumper or disconnect a hooked one. Confirm the person and side over voice. No one can use the offer to change your line on their own.
 
 As the recipient, read the specific action, then accept or decline from your own wheel. An unanswered offer expires after ten seconds. Moving away, losing the role, changing trip or going green cancels it. While assisting, stay clear of the exit. Choose **End safety duty** before returning to the stick. A safety assistant never leaves automatically.
+
+## Checking your harness and hearing commands
+
+Use the wheel to confirm that **Unhook** is available after connecting. A team member who can see you should see the worn main and the yellow line. If a seated observer cannot see the jumper, confirm status by voice. Do not take silence or a missing visual as permission to jump.
+
+Under **Options → Addon Options → Static Line → Presentation**, turn **Reach for the static line** off to omit the extra movement. Lower **Equipment and deck volume** for quieter snaps and boot contact. Lower **Open-door airflow** if it interferes with a command. Set either volume to zero to mute that layer. These local adjustments leave your actions, aircraft sounds and radio preferences alone.

@@ -14,3 +14,7 @@ The Static-Line project authored the addon scripts, configuration, string resour
 | ACE, BackpackOnChest and BackpackOnChest Redux | ACE Team, DerZade and the Redux contributors. Optional. Use separate installations. |
 
 [Provider pages and checks](docs/Compatibility.md) describe the integrations. Their authors retain their own rights. No endorsement is implied. Do not include Workshop PBOs, extracted assets, recordings, platform credentials, keys or private logs in contributions.
+
+## Equipment effects
+
+The project generated four original mono effects from filtered noise and simulated impacts using [the included source](authoring/foley.py). They contain no field recordings, player speech, music, provider audio or game samples. The optional encoder is obtained separately. This changes no licensing terms.

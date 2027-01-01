@@ -189,3 +189,15 @@ Two local graphical clients on a dedicated server each made a fresh step from a 
 ## Contested native cargo
 
 On the ground, compare a passenger and aircraft owned by different peers. Log every actual entry as well as final occupancy. In separate runs with position 39 or 42 occupied, an ordinary native entry request still placed the passenger in position 1. A request disabling automatic reassignment could leave an empty target unused. Matching assignments on both owners did not guarantee entry. Keep the airborne warning. A human listen-host flight is also outstanding. Scripted host selection failed before gameplay, so those results cannot establish a gameplay failure on a normal host.
+
+## Harness, sound and full cabins
+
+1. Compare the same character and worn main on foot and in a supported stand. Photograph from the side and behind, then inspect a lean and the waiting jumper at both doors. Check both the worn model and the actual item in inventory. Repeat with each supported main and separately with each chest provider.
+2. Walk hooked, stop and reverse. Check the snap on the cable, the free end at the pack and every joint. Turn the new presentation options off and repeat. A rejected action, changed pack or join snapshot should produce no false closure sound. Only real steps should sound.
+3. On two clients observe a T-11 and a vanilla departure. Count local presentations throughout, including the first free frame, and record actual canopy entrances separately from opening commands. Change the main on the next attempt. Do not reuse its previous hookup.
+4. Open and close the doors at different speeds. Compare near and forward seats. Test complete sentences over each voice provider separately with the wind high, low and disabled. Keep voices out of recordings.
+5. Fill two aircraft with 42 cargo participants each. Shared aisle space can leave passengers seated. Let the people blocking the next place clear it and retry **Stand**. Check health, exact seat events, hook state, unchanged permissions on the other aircraft and disappearance of supports and local props after cleanup. Do not use an airborne seat return for a human test.
+
+In a server-controlled rotation all 12 initially held passengers could take their turn while a second aircraft remained occupied. This exercised ordered reuse with synthetic passengers. Simultaneous contention for a native seat remains a separate failure.
+
+Two scripted graphical clients on a dedicated server tracked a T-11 and a vanilla jumper from the waiting positions into freefall. Each client found one matching main display per jumper. The display was hidden on the first free frame. Its object reference survived that frame and was gone on the next. Each jumper entered the intended canopy after one opening command with the default delay. This covers those two loadouts in the lab. Repeat with an independent exterior observer and a seated passenger. Native seated visibility remains unresolved.

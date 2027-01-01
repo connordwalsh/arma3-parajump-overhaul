@@ -26,6 +26,7 @@ class CfgFunctions {
             class reason {};
             class gesture {};
             class evaluate {};
+            class cabinAudio {};
             class init {postInit = 1;};
             class supported {};
             class seat {};
