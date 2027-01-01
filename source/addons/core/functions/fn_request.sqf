@@ -6,7 +6,11 @@ private _peer = remoteExecutedOwner;
 if (SLPO_debug && {_op != "move"}) then {diag_log format ["[SLPO] network %1 caller %2 actor owner %3 player %4 remote %5",_op,_peer,owner _u,isPlayer _u,isRemoteExecuted]};
 if (_peer <= 2 || {_peer != owner _u} || {!isPlayer _u} || {!isRemoteExecuted}) exitWith {};
 if !(_op in ["left","right","give","stand","sit","hook","off","open","close","red","green","lean","inside","jump","auto","move","handSignal","ready","waitStick","safety","leaveSafety","aid","acceptAid","declineAid","confirmSeat","seated","resumeStand","abort","released"]) exitWith {};
-if (_op == "move" && {count _extra != 3 || {!(_extra isEqualTypeAll 0)} || {_extra findIf {!finite _x || {abs _x > 720}} >= 0}}) exitWith {};
+if (_op == "move" && {
+    !(count _extra in [3,4]) || {!(_extra isEqualTypeAll 0)} ||
+    {_extra findIf {!finite _x || {abs _x > 720}} >= 0} ||
+    {count _extra == 4 && {(_extra # 3) <= 0 || {(_extra # 3) > 1.85}}}
+}) exitWith {};
 if (_op == "auto" && {count _extra != 2 || {!(_extra isEqualTypeAll 0)} || {!(_extra # 0 in [0,1])} || {!finite (_extra # 1)}}) exitWith {};
 if (_op == "aid" && {count _extra != 1 || {!(_extra isEqualTypeParams [objNull])}}) exitWith {};
 if (_op in ["acceptAid","declineAid"] && {count _extra != 1 || {!(_extra isEqualTypeParams [0])} || {!finite (_extra # 0)}}) exitWith {};

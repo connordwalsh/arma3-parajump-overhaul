@@ -72,7 +72,9 @@ For a new pack verify both providers, backpack simulation, actual wing and reser
 
 ## Stride and door stance
 
-The configured pace is reduced by 24% of the engine load value, capped at a 27% reduction. Owner and observer select the nearest of nine nominal rates. Each rate divides the desired speed by the travel of the installed clip. The same direction can keep playing across updates. A reversal carries the current cycle phase. Turn and medical animation rates stay independent. Motion along a constraint, partial axes and modified native animations still need visual checks.
+The configured pace is reduced by 24% of the engine load value, capped at a 27% reduction. The owner measures distance along the deck after cable and cabin limits, divides by the elapsed step time and caps the result at that loaded pace. Differences below 0.01 m/s near full pace count as normal travel. The direction comes from the same step. The owner and observer choose the nearest of nine nominal rates. A reversal carries the current cycle phase. Turning and medical animations keep their own rates.
+
+The usual `move` request has three values for position and heading. A slower step adds one optional rate in m/s. The server checks the payload and validates travel as before. Only an accepted move reaching its requested position can pass a reduced rate to the observer in `SLPO_pose`. The value affects animation alone. The observer matches the current trip and uses the rate with that step, without estimating a stride from the time between packets. There is no additional event. Older servers reject the longer payload, so update the server and all participants together. Very short steps and speeds below the slowest cycle can still show imperfect foot placement.
 
 The brace recipe in [motion.py](../authoring/motion.py) solves hips, knees and arms against the original doorway pivot. The ankle offset puts weight inboard of the raised sill. The rendered boot includes a toe beyond that ankle. Inspect the full mesh at floor level and repeat the check when changing uniforms or packs.
 

@@ -85,7 +85,14 @@ if (_op == "move") exitWith {
     };
     // A movement sample can predate the handover. Never trust a client yaw.
     _r set [2,_p]; _r set [11,diag_tickTime];
-    _u setVariable ["SLPO_pose",[_ticket,_p,_r # 3],true];
+    private _pose = [_ticket,_p,_r # 3];
+    // Publish a reduced foot speed only after the ordinary route, rate and
+    // range checks. A correction has no reliable cadence of its own.
+    if (count _extra == 4 && {_want distance2D _p < 0.001} && {_from distance2D _p > 0.001}) then {
+        private _normal = SLPO_pace * (1 - (0.27 min ((load _u) * 0.24)));
+        if ((_extra # 3) > 0 && {(_extra # 3) < _normal}) then {_pose pushBack (_extra # 3)};
+    };
+    _u setVariable ["SLPO_pose",_pose,true];
 };
 // A plausible path alone does not grant access at a door. Confirm the replicated
 // body as well. Allow for a few network frames, never a walk from another row.

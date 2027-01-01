@@ -237,3 +237,9 @@ A controlled 960 × 540 camera comparison placed the upper and lower lens centre
 2. Swap the main for a different instance of the same class during a personal check. Repeat with checks temporarily disabled on a test server. The first attempt in each case should end without a report. Confirm that a fresh check works.
 3. Put a jumpmaster beside a hooked jumper. Begin **Check nearest jumper**, have the jumper unhook during the check and then hook on again. Verify that the next check reports the new connection. Repeat with a different jumper walking between them. A report must never silently switch people.
 4. Try leaving the station during door inspection, an incapacitation and a fresh playable character. Confirm the old body has no pending action or display. Test light changes separately. A valid door report should use the current signal.
+
+### Walking slowly and beside a bench
+
+1. Use matching builds on a server and two graphical clients. Keep one player standing where they can see the other’s boots. Start with a full forward and backward walk. Repeat with a partial movement axis if available.
+2. Walk diagonally into a straight section of bench while the aisle ahead is clear. Once sideways travel stops, the remaining movement along the bench should use shorter, slower steps. Push directly against the bench and check that the feet settle. Walk clear and reverse.
+3. Repeat with a main and loaded chest pack, then with the line attached. Compare deck travel, visible boot motion, stop position and late animation restarts on both machines. Check the player at rest after a late join. A clip name alone cannot confirm natural foot placement.

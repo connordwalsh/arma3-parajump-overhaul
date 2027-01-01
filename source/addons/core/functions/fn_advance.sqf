@@ -11,14 +11,19 @@ private _p = _local # 4;
 private _q = if (_forward == 0 && {_strafe == 0}) then {_p} else {
     [_p,_p vectorAdd (_delta vectorMultiply (_dt*_pace)),_r # 4,_a,_u] call SLPO_fnc_constrain
 };
-private _walk = _p distance _q > 0.0001;
+private _travel = _p distance _q;
+private _walk = _travel > 0.0001;
+// A short analog step or an accepted slide along a bench covers less deck
+// than a full stride. Do not change position, input or collision response.
+private _cadence = if (_walk && {_dt > 0}) then {_pace min (_travel / _dt)} else {_pace};
+if (_cadence >= _pace - 0.01) then {_cadence = _pace};
 _local set [4,_q]; _local set [5,_yaw];
 private _last = _local param [15,[_p,_yaw]];
 if (_q distance (_last # 0) > 0.0001 || {abs (((_yaw-(_last # 1)+540)%360)-180) > 0.025}) then {
     [_u,_r # 11,_q,_yaw] call SLPO_fnc_pivot;
     _local set [15,[_q,_yaw]];
 };
-private _anim = if (_walk) then {[_p,_q,_yaw,_pace] call SLPO_fnc_gait} else {"SLPO_Idle"};
+private _anim = if (_walk) then {[_p,_q,_yaw,_cadence] call SLPO_fnc_gait} else {"SLPO_Idle"};
 if (_walk) then {_local set [17,0]};
 if (_local # 17 == 0 && {_anim != _local # 13}) then {
     // Carry the native cycle across a direction change. A fresh walk starts at rest.
@@ -27,7 +32,11 @@ if (_local # 17 == 0 && {_anim != _local # 13}) then {
     _local set [13,_anim];
 };
 if (_now >= (_local # 11) && {_q distance (_local # 12) > 0.008 || {abs (((_yaw-(_local param [16,180])+540)%360)-180) > 0.025}}) then {
-    ["move",[_q # 0,_q # 1,_yaw],_u] call SLPO_fnc_send;
+    private _sample = [_q # 0,_q # 1,_yaw];
+    // Rate is present only for a reduced stride. It has no
+    // authority over movement and does not add network events.
+    if (_walk && {_cadence < _pace}) then {_sample pushBack _cadence};
+    ["move",_sample,_u] call SLPO_fnc_send;
     // Raise cadence only while taking a step. Idle checks and
     // the final stop correction retain their previous throttle.
     _local set [11,_now+([0.075,0.040] select _walk)]; _local set [12,_q]; _local set [16,_yaw];
