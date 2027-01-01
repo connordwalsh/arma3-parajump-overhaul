@@ -13,6 +13,38 @@ class CfgPatches {
 };
 #include "moves.hpp"
 #include "place.hpp"
+
+// Static inspection result. No input, selectable rows or inventory access.
+// Its own named layer leaves mission hints and radio notices alone.
+class RscTitles {
+    class SLPO_Inspection {
+        idd = -1;
+        duration = 5;
+        fadeIn = 0;
+        fadeOut = 0;
+        movingEnable = 0;
+        onLoad = "uiNamespace setVariable ['SLPO_inspectionHint',_this # 0]";
+        onUnload = "if ((_this # 0) isEqualTo (uiNamespace getVariable ['SLPO_inspectionHint',displayNull])) then {uiNamespace setVariable ['SLPO_inspectionHint',nil]}";
+        class controls {
+            class Summary {
+                idc = 100;
+                type = 0;
+                style = 528;
+                x = 0;
+                y = 0;
+                w = 0;
+                h = 0;
+                text = "";
+                font = "RobotoCondensed";
+                sizeEx = "0.024 * safeZoneH";
+                shadow = 1;
+                lineSpacing = 1;
+                colorText[] = {1,1,1,1};
+                colorBackground[] = {0.03,0.04,0.035,0.84};
+            };
+        };
+    };
+};
 class CfgFunctions {
     class SLPO {
         class Operations {

@@ -19,11 +19,23 @@ _u setVariable ["SLPO_check",_check];
 // One local, temporary check. Validate the same person, authority and physical
 // main during the action. Never reassign a check to the next nearby jumper.
 [{
+    disableSerialization;
     params ["_check","_handle"];
     _check params ["_u","_a","_ticket","_op","_other","_serial","_due","_peerKey","_main","_hadPack","_human","_role"];
-    if (isNull _u || {((_u getVariable ["SLPO_check",[]]) param [5,-1]) != _serial}) exitWith {
+    private _expires = _check param [12,-1];
+    private _showing = _expires >= 0;
+    private _finish = {
         [_handle] call CBA_fnc_removePerFrameHandler;
+        private _view = uiNamespace getVariable ["SLPO_report",[]];
+        if ((_view param [0,-1]) == _serial) then {
+            "SLPO_Inspection" cutFadeOut 0;
+            uiNamespace setVariable ["SLPO_report",nil];
+        };
     };
+    if (isNull _u || {(localNamespace getVariable ["SLPO_checkSerial",0]) != _serial} ||
+        {!_showing && {((_u getVariable ["SLPO_check",[]]) param [5,-1]) != _serial}}) exitWith {call _finish};
+    private _now = CBA_missionTime;
+    if (_showing && {_now >= _expires}) exitWith {call _finish};
     private _b = _a getVariable ["SLPO_board",SLPO_blank];
     private _r = _u getVariable ["SLPO_trip",[]];
     private _ok = _u == player && {local _u} && {alive _a} && {alive _other} &&
@@ -36,12 +48,14 @@ _u setVariable ["SLPO_check",_check];
             if (_hadPack) then {!isNull _main && {unitBackpack _other == _main}} else {isNull unitBackpack _other}
         }} &&
         {[_u,_a,_op,_b,_r,_other] call SLPO_fnc_allowed};
-    if (_ok && {CBA_missionTime < _due}) exitWith {};
-    [_handle] call CBA_fnc_removePerFrameHandler;
-    _u setVariable ["SLPO_check",nil];
-    if (SLPO_debug) then {diag_log format ["[SLPO] inspection %1",[_serial,_op,_ok]]};
-    if (!_ok) exitWith {};
-    if (_op == "inspectDoor") exitWith {
+    if (_ok && {_now < _due}) exitWith {};
+    if (!_showing) then {
+        _u setVariable ["SLPO_check",nil];
+        if (SLPO_debug) then {diag_log format ["[SLPO] inspection %1",[_serial,_op,_ok]]};
+    };
+    if (!_ok || {!(shownHUD param [0,true])} || {visibleMap} || {dialog} ||
+        {isNull findDisplay 46} || {!isNull findDisplay 602}) exitWith {call _finish};
+    private _message = if (_op == "inspectDoor") then {
         private _side = (_b # 0) find _u;
         private _phase = [_a,_side] call SLPO_fnc_phase;
         private _door = [localize "STR_SLPO_DOOR_SHUT",localize "STR_SLPO_DOOR_OPEN",localize "STR_SLPO_DOOR_MOVING",localize "STR_SLPO_DOOR_MOVING"] param [[_phase,2] select (_phase < 0),localize "STR_SLPO_DOOR_MOVING"];
@@ -50,22 +64,51 @@ _u setVariable ["SLPO_check",_check];
         private _sticks = if (SLPO_readiness) then {
             ((_b # 9) apply {[localize "STR_SLPO_UNCONFIRMED",localize "STR_SLPO_CONFIRMED"] select _x}) joinString " / "
         } else {"-"};
-        hintSilent format [localize "STR_SLPO_DOOR_REPORT",[localize "STR_SLPO_PORT",localize "STR_SLPO_STARBOARD"] select _side,_door,_lamp,_gap,_sticks,endl];
-    };
-    private _trip = _other getVariable ["SLPO_trip",[]];
-    if (count _trip < 11) exitWith {};
-    private _line = _trip # 4;
-    private _linked = _line >= 0;
-    private _intact = !_linked || {unitBackpack _other == _trip # 10};
-    // The named jumper may be someone else. Only identify supported mains.
-    private _pack = switch (true) do {
-        case (!_intact): {localize "STR_SLPO_REPORT_CHANGED"};
-        case (isNull unitBackpack _other): {localize "STR_SLPO_REPORT_NONE"};
-        case ([_other] call SLPO_fnc_usable): {
-            getText (configFile >> "CfgVehicles" >> backpack _other >> "displayName")
+        format [localize "STR_SLPO_DOOR_REPORT",[localize "STR_SLPO_PORT",localize "STR_SLPO_STARBOARD"] select _side,_door,_lamp,_gap,_sticks,endl]
+    } else {
+        private _trip = _other getVariable ["SLPO_trip",[]];
+        if (count _trip < 11) exitWith {""};
+        private _line = _trip # 4;
+        private _linked = _line >= 0;
+        private _intact = !_linked || {unitBackpack _other == _trip # 10};
+        // The named jumper may be someone else. Only identify supported mains.
+        private _pack = switch (true) do {
+            case (!_intact): {localize "STR_SLPO_REPORT_CHANGED"};
+            case (isNull unitBackpack _other): {localize "STR_SLPO_REPORT_NONE"};
+            case ([_other] call SLPO_fnc_usable): {
+                getText (configFile >> "CfgVehicles" >> backpack _other >> "displayName")
+            };
+            default {localize "STR_SLPO_REPORT_UNSUPPORTED"};
         };
-        default {localize "STR_SLPO_REPORT_UNSUPPORTED"};
+        private _state = [localize "STR_SLPO_FREE",localize "STR_SLPO_PORT",localize "STR_SLPO_STARBOARD"] # (_line+1);
+        format [localize "STR_SLPO_KIT_REPORT",name _other,_pack,_state,endl]
     };
-    private _state = [localize "STR_SLPO_FREE",localize "STR_SLPO_PORT",localize "STR_SLPO_STARBOARD"] # (_line+1);
-    hintSilent format [localize "STR_SLPO_KIT_REPORT",name _other,_pack,_state,endl];
+    // A report describes the checked state, never a stream of live updates.
+    // Retire it on a changed door, person, main or line, or when a menu covers the view.
+    if (_message == "") exitWith {call _finish};
+    if (_showing) exitWith {
+        private _box = (uiNamespace getVariable ["SLPO_report",[]]) param [1,controlNull];
+        if (isNull _box || {_message != _check # 13}) exitWith {call _finish};
+        if (_expires-_now <= 0.25 && {count _check == 14}) then {
+            _check pushBack true;
+            _box ctrlSetFade 1;
+            _box ctrlCommit 0.23;
+        };
+    };
+    // Do not occupy the shared hint slot or interpret names as markup.
+    "SLPO_Inspection" cutRsc ["SLPO_Inspection","PLAIN",0,false];
+    private _box = (uiNamespace getVariable ["SLPO_inspectionHint",displayNull]) displayCtrl 100;
+    if (isNull _box) exitWith {"SLPO_Inspection" cutFadeOut 0; call _finish};
+    private _width = (safeZoneH*0.55) min (safeZoneW*0.8);
+    private _height = safeZoneH*0.024;
+    private _pos = [safeZoneX+(safeZoneW-_width)/2,safeZoneY+safeZoneH*0.68,_width,safeZoneH*0.23];
+    _box ctrlSetPosition _pos;
+    _box ctrlSetText _message;
+    _box ctrlShow true;
+    _box ctrlCommit 0;
+    _pos set [3,((ctrlTextHeight _box + 0.012*safeZoneH) max (_height*3.6)) min (_pos # 3)];
+    _box ctrlSetPosition _pos;
+    _box ctrlCommit 0;
+    uiNamespace setVariable ["SLPO_report",[_serial,_box]];
+    _check append [_now+4.5,_message];
 },0.05,_check] call CBA_fnc_addPerFrameHandler;

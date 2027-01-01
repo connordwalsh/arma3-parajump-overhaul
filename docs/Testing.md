@@ -329,3 +329,9 @@ A hidden native passenger may report a model position at the aircraft origin on 
 Use an isolated test flight. Take the reserved seat on the returning passenger’s machine just before the final vacancy check. Repeat on the aircraft authority and again at the original support’s native release. For the first case verify the jumper remains in the support throughout, with no support exit event and no temporary link. Follow both actors on a separate graphical client. Record the first frame after cancellation and the largest camera and body steps over the following 650 ms.
 
 Check a subsequent return to a different, vacant seat independently. A single wrong native index, a lost occupant or an unsupported interval needs investigation even if the final place is correct. Preserve other passengers, locks, equipment and health. A test with no observer in the mission cannot establish a visual result.
+
+### Check the displayed result
+
+Start with the HUD visible. Finish a personal check and a same-side jumpmaster check. Look for the correct name, main and line in a short report below the centre of the view. Trigger an unrelated mission hint. The report should remain readable without blocking controls. Replace the main with another of the same class. The old report should clear. Check again and leave the equipment alone. Expect the report to disappear after roughly four seconds.
+
+Repeat with an empty slot, an ordinary kitbag, a valid main, a door changing state, a new inspection and a closed map after an interruption. Confirm the text fits your interface size and the display stays clear during the actual jump.

@@ -188,3 +188,7 @@ This handles message order. It cannot reserve an Arma cargo position against ano
 For a remote return the server offers a specific cargo index and checks it again on the same ticket. Both checks take place with the original support still under the passenger. The server verifies that support belongs to the requested aircraft. The owner rechecks the index locally, including after the reply. A refusal during this step returns the passenger to standing without issuing a native exit or attaching a bridge. A change of parent during the challenge invalidates the request.
 
 Only a confirmed, still-vacant destination can start the usual native transfer. The last vacancy observation and Arma’s acceptance of a cargo position are separate events. A mission script can still change occupancy between them. Inspect actual seat indices on both machines through the whole operation. Keep the in-flight warning in effect.
+
+### Inspection display lifetime
+
+A completed local check uses a named, non-interactive Arma title layer. It leaves the shared hint channel available for other messages. The summary uses plain text so player names cannot supply formatting. The inspection callback rechecks the ticket, person, role, pack and current message while visible. It retires the result on invalidation, expiry or a new check. The title also has a bounded native lifetime. No additional network message or permanent input handler is needed.
