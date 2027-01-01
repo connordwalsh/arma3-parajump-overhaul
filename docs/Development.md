@@ -194,3 +194,7 @@ Only a confirmed, still-vacant destination can start the usual native transfer. 
 ### Inspection display lifetime
 
 A completed local check uses a named, non-interactive Arma title layer. It leaves the shared hint channel available for other messages. The summary uses plain text so player names cannot supply formatting. The inspection callback rechecks the ticket, person, role, pack and current message while visible. It retires the result on invalidation, expiry or a new check. The title also has a bounded native lifetime. No additional network message or permanent input handler is needed.
+
+### Passenger channel changes in flight
+
+The opt-in listener checks the original seat, passenger and aircraft on its existing update cycle. ACRE2 grants can shrink. The temporary station clears a withdrawn occupant, connection and access flag together. A TFAR choice can pass back only while the support and original identity agree and the last known native selection is still current. The bridge removes its own override on loss of eligibility. It never replaces provider functions. Test provider updates separately because station structures can change.

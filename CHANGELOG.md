@@ -2,6 +2,8 @@
 
 ## Unreleased · 0.6.0-work
 
+- The optional intercom bridge checks the original passenger position while standing. A withdrawn ACRE2 network or TFAR slot can no longer linger through a change of policy. Disabling the option removes carried access.
+
 - A remote passenger now waits for the server to confirm the seat is still free after leaving the standing support. If another passenger has boarded, the return can cancel before Arma picks another seat. **Avoid airborne reseating.** A large camera jump during the handoff and late external boarding remain release concerns.
 
 - Requested equipment and door checks have a short, read-only display of their own. A mission hint can arrive without replacing the report. Changing the checked equipment or starting another inspection clears the old result.

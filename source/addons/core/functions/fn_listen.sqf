@@ -2,31 +2,53 @@
 // overwrite a native role. Keep the provider's own receive, transmit and
 // voice activation tests. Only this player's current airframe is traversed.
 if (!hasInterface || {isRemoteExecuted}) exitWith {};
+// When the option is off there is normally no work, even with a provider
+// loaded. Leave one cleanup pass for previously carried or visible stations.
+if (!SLPO_intercom && {isNil {localNamespace getVariable "SLPO_receiver"}} &&
+    {isNull (localNamespace getVariable ["SLPO_tfarPlace",objNull])} &&
+    {isNull player || {isNil {(objectParent player) getVariable "SLPO_link"}}}) exitWith {};
 private _listener = player;
 private _here = objectParent _listener;
 private _aboard = !isNull _listener && {local _listener} && {alive _listener} && {alive _here};
 private _standing = _aboard && {typeOf _here == "SLPO_CabinPlace"};
 private _air = if (_standing) then {[_listener] call SLPO_fnc_plane} else {_here};
-private _valid = _aboard && {alive _air} && {[_air] call SLPO_fnc_supported};
+private _valid = SLPO_intercom && {_aboard} && {alive _air} && {[_air] call SLPO_fnc_supported};
 private _own = if (_standing) then {_here getVariable ["SLPO_link",[]]} else {[]};
 if (_standing && {(_own param [1,objNull]) != _listener || {(_own param [0,objNull]) != _air}}) then {_valid = false};
 if (localNamespace getVariable ["SLPO_tfar",false]) exitWith {
     private _previous = localNamespace getVariable ["SLPO_tfarPlace",objNull];
     // The unit has no native parent during the seat handoff. Preserve this
     // exact support for a possible rollback, never a lost life or another trip.
-    if (!isNull _previous && {isNull _here} && {alive _listener} && {local _listener} && {
+    if (SLPO_intercom && {!isNull _previous} && {isNull _here} && {alive _listener} && {local _listener} && {
         private _return = _listener getVariable ["SLPO_trip",[]];
         (_return param [1,0]) == 4 && {alive (_return # 0)} &&
         {((_return param [11,[]]) param [2,objNull]) == _previous}
     }) exitWith {};
-    if (_valid && {_standing} && {count _own == 4}) then {
+    if (_standing && {count _own == 4} && {_own # 1 == _listener}) then {
         private _key = "TFAR_IntercomSlot_"+netId _listener;
         private _slot = _here getVariable [_key,_own # 3];
-        // Copy a deliberate channel choice once, while membership is certain.
-        // If the mission changed the corresponding native slot, it takes priority.
         private _prior = _here getVariable ["SLPO_tfarLast",_own # 3];
-        if (_slot isEqualType 0 && {_slot != _prior} && {finite _slot}) then {
-            if (([_air,_listener] call TFAR_fnc_getIntercomChannel) == _prior) then {
+        private _plane = _own # 0;
+        private _native = if (_valid) then {[_plane,_listener] call TFAR_fnc_getIntercomChannel} else {-1};
+        private _sameId = (_here getVariable ["TFAR_vehicleIDOverride",""]) == netId _plane;
+        // Only copy a deliberate change from a known starting point. A
+        // mission withdrawing the original slot wins, even when the support
+        // still has a previously valid choice.
+        private _retained = _valid && {_sameId} &&
+            {(_plane getVariable ["TFAR_vehicleIDOverride",netId _plane]) == netId _plane} &&
+            {isNil {_listener getVariable "TFAR_vehicleIDOverride"}};
+        if (_retained && {_native isEqualTo -1} && {_native != _prior}) exitWith {
+            _here setVariable [_key,-1,true];
+            _here setVariable ["SLPO_tfarLast",-1];
+        };
+        if (!_retained || {_native isNotEqualTo _prior}) then {
+            _here setVariable ["SLPO_tfarLast",nil];
+            _here setVariable [_key,nil,true];
+            if (_sameId) then {_here setVariable ["TFAR_vehicleIDOverride",nil,true]};
+            _here setVariable ["SLPO_link",nil,true];
+            _valid = false;
+        } else {
+            if (_slot isEqualType 0 && {_slot != _prior} && {finite _slot}) then {
                 _air setVariable [_key,_slot,true];
                 _here setVariable ["SLPO_tfarLast",_slot];
             };
@@ -58,6 +80,46 @@ private _stations = "acre_sys_intercom_intercomStations";
 private _names = "acre_sys_intercom_intercomNames";
 private _broadcast = "acre_sys_intercom_broadcasting";
 private _cargo = "acre_sys_intercom_station_cargo_0";
+// Native station policy can change in flight. Intersect the original grant
+// with the current permissions, on the standing listener as well as peers.
+// A removed grant stays removed until the next native seating and Stand.
+if (_standing && {count _own == 4} && {_own # 1 == _listener}) then {
+    private _native = format ["acre_sys_intercom_station_cargo_%1",_own # 2];
+    private _source = _air getVariable [_native,[]];
+    private _grants = +(_own # 3);
+    private _current = _here getVariable [_cargo,[]];
+    private _layout = _valid && {count _source == count _grants} && {count _current == count _grants} &&
+        {(_air getVariable [_names,[]]) isEqualTo (_here getVariable [_names,[]])} &&
+        {_native in (_air getVariable [_stations,[]])};
+    private _changed = false;
+    {
+        if (_x > 0 && {!_layout || {
+            private _base = _source # _forEachIndex;
+            !(([_base,"hasAccess"] call CBA_fnc_hashGet) isEqualTo true) ||
+                {!(([_base,"isLimited"] call CBA_fnc_hashGet) isEqualTo false)}
+        }}) then {
+            _changed = true;
+            _grants set [_forEachIndex,0];
+        };
+    } forEach _grants;
+    if (_changed) then {
+        private _rows = +_current;
+        {
+            if ((_grants param [_forEachIndex,0]) == 0) then {
+                [_x,"unit",objNull] call CBA_fnc_hashSet;
+                [_x,"connection",0] call CBA_fnc_hashSet;
+                [_x,"hasAccess",false] call CBA_fnc_hashSet;
+            };
+        } forEach _rows;
+        _here setVariable [_cargo,_rows,true];
+        if (_grants findIf {_x > 0} < 0) then {
+            _here setVariable ["SLPO_link",nil,true];
+            _valid = false;
+        } else {
+            _here setVariable ["SLPO_link",[_air,_listener,_own # 2,_grants],true];
+        };
+    };
+};
 private _last = localNamespace getVariable ["SLPO_receiver",[]];
 private _prior = _last param [0,objNull];
 private _keys = _last param [1,[]];

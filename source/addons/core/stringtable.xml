@@ -178,8 +178,8 @@
             <English>Distance from upper pack to cable for Hook On, capped by working span.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_INTERCOM">
-            <Original>Experimental. On the next Stand, keep eligible channels from the current seat on tested ACRE2 or TFAR beta versions. Requires the same provider on all participants.</Original>
-            <English>Experimental. On the next Stand, keep eligible channels from the current seat on tested ACRE2 or TFAR beta versions. Requires the same provider on all participants.</English>
+            <Original>Experimental. Carry eligible passenger channels on the next Stand. Switching off removes carried access. Requires the same supported ACRE2 or TFAR beta version on all participants.</Original>
+            <English>Experimental. Carry eligible passenger channels on the next Stand. Switching off removes carried access. Requires the same supported ACRE2 or TFAR beta version on all participants.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_INTERVAL">
             <Original>Time after a confirmed departure before the same door accepts another ordinary jumper. Zero keeps physical clearance alone.</Original>

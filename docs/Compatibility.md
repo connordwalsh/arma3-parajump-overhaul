@@ -56,6 +56,8 @@ Install each provider and its required voice components separately through the p
 
 Two local graphical clients on a signed dedicated server kept a deliberate ACRE2 disconnect across standing, hooking and reseating. Limiting the second network left neither available to the disconnected jumper. A TFAR client initially lost a choice made while standing during the native return. The current code carries that choice only for the same passenger and original aircraft. Both scripted clients retained the disconnect in a repeat. A new native setting takes precedence if the server changed it. Radio interoperability remains experimental pending live speech and interrupted-flight checks.
 
+A jumpmaster or mission maker should treat the passenger’s original seat as the limit of the connection. If a connected ACRE2 network there becomes limited or unavailable, the bridge drops that network. Other eligible networks can stay connected. If the mission disconnects a TFAR slot, the carried slot follows it. A conflicting identity ends the temporary link. Turning the option off and back on in the air cannot silently restore the temporary link. To start a new connection, use a native seat on the ground, confirm the desired channels and stand again.
+
 ## Main appearance while standing
 
 On the tested aircraft the cargo position can suppress a worn backpack even when Arma reports the correct item. The standing system locally displays the installed model of a recognized main. Vanilla and Intruder use one fit, T-11 and MC6 another, and T-10 variants their own webbing position. Other configured mains still require a separate visual check. Unusual uniforms and third-party attachments can clip.
