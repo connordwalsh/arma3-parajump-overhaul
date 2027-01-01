@@ -368,10 +368,27 @@ Withdraw before the nod finishes. Repeat with **Stop** immediately after reporti
 
 ### Inspect a harness with another player
 
-1. Put a vanilla main on a jumpmaster and a T-11 on a jumper. Stand near the same door. Hook the jumper on and leave the light red. Stand still with both hands clear of other gestures.
+1. Enable **Cabin checks**. Put a vanilla main on a jumpmaster and a T-11 on a jumper. Stand near the same door. Hook the jumper on and leave the light red. Stand still with both hands clear of other gestures.
 2. Use **Check my main and line** on each wheel. Look for one short left-hand pull at the shoulder on the wearer and on the other client. Verify the correct main and connection on each personal report. The view, weapon, station, light and line must stay steady.
 3. Cancel a check before the report appears. Repeat after swapping the pack mid-check. The old check must give no result. Verify that a replacement pack needs a new hookup. Start another check and confirm normal operation.
 4. Turn **Equipment movements** off on only one client. Repeat the checks. The reports must still work. Only the enabled client should see the motions. Turn it back on after the check and look for any replay.
 5. Repeat with the chest bag loaded and from both sides. Watch the glove and elbow through the whole movement. Repeat while walking and while issuing a hand signal. The inspection must never force a stop, raise a stowed weapon or prevent an exit. A seated observer may encounter the separate native cargo visibility defect.
 
 Cancel during the reach, while the hand is high and as it returns. Compare hand travel from the last draw before cancellation with an uninterrupted pull. On the other client, time the arrival of the withdrawal separately from the hand movement. Distinguish a delay in receiving the change from a replay or a jump to the hip. Keep the camera check clear of a subsequent overhead hook.
+
+## Check the action wheel
+
+Use a fresh settings profile with **Optional drills** off. Sit in rear cargo 41 and repeat in 42 with a supported main. Compare the visible wheel on the ground and again in flight.
+
+| State | Expected addon actions in this exercise |
+|---|---|
+| Seated | Stand |
+| Standing at the bench | Return to seat, Hook On |
+| Hooked at the first mark, door closed | Unhook |
+| Hooked master at closed frame | Relinquish station, Unhook |
+| Same frame fully open | Relinquish station, Unhook, Jump, Lean outside |
+| Braced master | Jump, Return inside |
+
+These are addon entries for the stated positions. The aircraft has its own menu. Scroll to the matching **Open Left Jump Door** or **Open Right Jump Door** and operate it. Verify the opposite door stays closed. After returning inside, choose the matching close action and check the red lamp. Repeat with a second player closing the door during a lean. Never reseat in flight.
+
+With only readiness enabled, check for **Report stick ready** and no inspection. Add checks and hand signals, choose the signal submenu, then disable those options. Check that the submenu disappears and that role and hook actions still work. Repeat on a joiner. The controlled animation tests do not establish that a human can select the aircraft's action in every view.

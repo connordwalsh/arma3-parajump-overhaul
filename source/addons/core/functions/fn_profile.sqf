@@ -2,6 +2,20 @@
 // X is starboard, Y forward, Z above the model origin. Port is station 0.
 SLPO_type = "USAF_C130J";
 SLPO_sources = ["door_2_1","door_2_2"];
+// Read the two USAF open/close pairs once. A missing or unrelated action
+// leaves its own slot empty. Never compile or invoke third-party statements.
+SLPO_doorControls = [0,1] apply {
+    private _source = SLPO_sources # _x;
+    private _names = [["OpenLdoor","Closeldoor"],["OpenRdoor","Closerdoor"]] # _x;
+    _names apply {
+        private _cfg = configFile >> "CfgVehicles" >> SLPO_type >> "UserActions" >> _x;
+        private _pos = getText (_cfg >> "position");
+        private _range = getNumber (_cfg >> "radius");
+        if (_range > 0 && {_pos != ""} && {getText (_cfg >> "displayName") != ""} &&
+            {(toLower getText (_cfg >> "condition")) find _source >= 0} &&
+            {(toLower getText (_cfg >> "statement")) find _source >= 0}) then {[_pos,_range]} else {[]}
+    }
+};
 SLPO_deck = 1.293;
 SLPO_origin = [-4,2.75,SLPO_deck];
 SLPO_arm = 5;

@@ -2,6 +2,10 @@
 
 ## Unreleased · 0.6.0-work
 
+- The default wheel now keeps voice-led operations simple. Optional drills group checks, hand signals, safety assistance and readiness. All four start off. Existing server preferences still apply.
+- Use the aircraft's own left and right door actions at the frame. The training flight names the appropriate door. SLPO offers its matching action only as a fallback.
+- Continuous body turning and body-relative walking move to the second phase. The historical plan remains available.
+
 - **Check my main and line** now includes a short left-handed pull at the shoulder when standing still. Each player can hide the movement in Presentation. The inspection result stays on the inspecting player’s screen.
 
 - A stationary jumpmaster gives a visible nod to observers when reporting the stick ready. A hand signal can take over immediately. Joining a crew with an existing ready mark does not trigger a new gesture.

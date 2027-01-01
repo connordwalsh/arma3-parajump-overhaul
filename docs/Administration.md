@@ -19,10 +19,10 @@ Under **Options → Controls → Configure Addons → Static Line**, check confl
 |---|---|---|---|
 | Signals • Coordination (`SLPO_mode`) | Independent / Synchronized / Coordinated. Independent | Shared | Independent sides, either master controls both, or two fresh votes. Changing mode resets both to red. |
 | Signals • Red on closure (`SLPO_closeRed`) | On | Shared | A newly closed door cancels green on that side. Linked policies reset both sides and consent. |
-| Stations • Jumpmaster readiness (`SLPO_readiness`) | On | Shared | Advisory stick status, separate from coordinated lamp consent. |
-| Stations • Jumpmaster hand signals (`SLPO_gestures`) | On | Shared | Enables seven voluntary hand signals and the nod others see when a stationary jumpmaster reports ready. Disabling gestures leaves stick readiness, lights and voice calls independent. |
-| Stations • Optional safety assistant (`SLPO_safety`) | Off | Shared | One volunteer can check a line and offer to hook or unhook. Requires the other person to accept while close on red. |
-| Stations • Cabin checks (`SLPO_checks`) | On | Shared | Brief door and equipment checks. When off, door status remains available if readiness is enabled. |
+| Optional drills • Jumpmaster readiness (`SLPO_readiness`) | Off | Shared | Advisory stick status, separate from coordinated lamp consent. |
+| Optional drills • Jumpmaster hand signals (`SLPO_gestures`) | Off | Shared | Enables seven voluntary hand signals and the nod others see when a stationary jumpmaster reports ready. Disabling gestures leaves stick readiness, lights and voice calls independent. |
+| Optional drills • Optional safety assistant (`SLPO_safety`) | Off | Shared | One volunteer can check a line and offer to hook or unhook. Requires the other person to accept while close on red. |
+| Optional drills • Cabin checks (`SLPO_checks`) | Off | Shared | Brief door and equipment checks. Readiness alone adds no inspection action. |
 | Presentation • Equipment movements (`SLPO_kitMotion`) | On | Local | Show hookup and release reaches and the short shoulder pull during a stationary personal check. Leaves line validation, the inspection result and other players’ preferences unchanged. |
 | Presentation • Equipment and deck volume (`SLPO_kitVolume`) | 0–1, 0.45 | Local | Control your own clip, release and footstep sounds. Zero silences this layer. |
 | Presentation • Open-door airflow (`SLPO_wind`) | 0–1, 0.30 | Local | Increase wind near either open door in flight. Set to zero to turn this layer off. |
@@ -97,3 +97,7 @@ force SLPO_evaluation = true;
 ### Exercise diagnostics
 
 The Altis lobby parameter `SLT_Samples` defaults to 0. Set it to 1 for a planned diagnostic run. This can log input axes, viewing direction, position, HUD state, equipment and landing details to local RPTs. Inform participants first. Restore 0 at the next start. Instructor review uses its own temporary register and needs no detailed logs. Existing server presets that explicitly select 1 will still turn tracing on.
+
+## Updating a unit's controls
+
+On a fresh profile the ordinary menu has no drills. Existing explicit CBA, mission or server overrides still apply. To use the shorter menu on an existing server, open **Optional drills** and turn off **Cabin checks**, **Jumpmaster hand signals**, **Jumpmaster readiness** and **Optional safety assistant**. Keep light coordination, equipment validation and automatic jumping configured separately. Disabling drills changes none of these safety checks.

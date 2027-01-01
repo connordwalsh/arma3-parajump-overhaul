@@ -57,3 +57,7 @@ This exercise keeps up to 64 recent entries for that aircraft. It does not produ
 ### Reading the timing fields
 
 A left T-11 followed by a right vanilla jumper can show **First on side** for both. The next left jumper might show **Gap 4.21 s** and **Canopy 2.42 s**. The first number is the interval between the two left exits. The second is the server’s observation of this jumper’s canopy. Interrupted attempts have no invented exit time. Use the visual result and the jumper’s account to investigate a missing or unexpected wing.
+
+## Briefing a door team
+
+The drill uses the same USAF jump-door actions as a mission without the exercise. Choose the correct side by aircraft left or right. Brief the signal mode and the policy for jumping on green. The standard setup relies on voice. Enable individual options under **Optional drills** only when the exercise needs them.

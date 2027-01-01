@@ -32,7 +32,7 @@ switch _op do {
     case "signals": {SLPO_gestures && {_role >= 0} && {_walk} && {animationState _u == "slpo_idle"} && {isNil {_u getVariable "SLPO_gesture"}} && {isNil {_u getVariable "SLPO_check"}}};
     case "cancelCheck": {!isNil {_u getVariable "SLPO_check"}};
     case "selfCheck": {SLPO_checks && {_walk} && {_subject == _u || isNil {_u getVariable "SLPO_check"}}};
-    case "inspectDoor": {(SLPO_checks || SLPO_readiness) && {_near} && {_subject == _u || isNil {_u getVariable "SLPO_check"}}};
+    case "inspectDoor": {SLPO_checks && {_near} && {_subject == _u || isNil {_u getVariable "SLPO_check"}}};
     case "inspectKit": {
         SLPO_checks && {_walk} && {_role >= 0 || {_board # 10 == _u}} &&
         {!isNull _subject || isNil {_u getVariable "SLPO_check"}} && {

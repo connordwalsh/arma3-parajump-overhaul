@@ -49,6 +49,10 @@
             <Original>Diagnostics</Original>
             <English>Diagnostics</English>
         </Key>
+        <Key ID="STR_SLPO_CAT_DRILLS">
+            <Original>Optional drills</Original>
+            <English>Optional drills</English>
+        </Key>
         <Key ID="STR_SLPO_CAT_EXIT">
             <Original>Exit</Original>
             <English>Exit</English>
@@ -226,8 +230,8 @@
             <English>Effective pack-to-cable working span, including height. The rest remains stowed.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_READINESS">
-            <Original>Let jumpmasters mark a stick ready and check both reports at a door. Readiness never grants permission to jump.</Original>
-            <English>Let jumpmasters mark a stick ready and check both reports at a door. Readiness never grants permission to jump.</English>
+            <Original>Let jumpmasters report readiness to each other. Enable inspections to review both reports at the door. Readiness never grants permission to jump.</Original>
+            <English>Let jumpmasters report readiness to each other. Enable inspections to review both reports at the door. Readiness never grants permission to jump.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_SAFETY">
             <Original>Allow one standing safety assistant per aircraft to inspect nearby jumpers and offer help with hooking or unhooking. The jumper must accept.</Original>

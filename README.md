@@ -12,9 +12,9 @@ The first-person view now keeps the same default scale through Stand, walking an
 
 **Seated visibility is limited.** A native seated passenger can lose sight of a standing jumper in first person. The passenger may appear only through an opening. Keep commands on voice and confirm readiness with the people in each line. [Reproduce the issue](docs/Testing.md#cabin-visibility-and-stride).
 
-**Running a stick?** Use the [jumpmaster checks and signals](docs/Jumpmaster.md#checks-and-hand-signals) and the [optional safety assistant](docs/Player.md#assistance-on-red). Readiness is advisory. Each jumper keeps control over changes to their own hook.
+**Running a stick?** Use voice. At the aft doorframe, assume your station and use the aircraft's **Open Left Jump Door** or **Open Right Jump Door**. Brief the light policy before anyone approaches.
 
-**Checking your rig?** The development branch shows the worn main on the standing support. Look for your harness and yellow webbing. Stop and choose **Check my main and line** to check the worn pack and line. Others can see your character reach for the shoulder strap. [Personal options](docs/Administration.md#settings) control the reaching motion, gear sounds and wind. These effects carry no release authority.
+**Checking your rig?** Look for the worn main, yellow webbing and **Unhook** on the wheel. The server can enable [optional drills](docs/Administration.md#settings), including [inspections and signals](docs/Jumpmaster.md#checks-and-hand-signals) and the [safety assistant](docs/Player.md#assistance-on-red). They start off.
 
 **Running a training flight?** Enable [instructor review](docs/Missions.md#review-a-training-flight) to check order, door intervals and actual canopy observations in the Altis drill. It starts off.
 

@@ -2,15 +2,27 @@
 
 **Completed foundation** · v0.5.0 preserves the approved movement, roles, native controls, signals and equipment path. **Open** · multiplayer and human acceptance. [Current evidence](docs/Testing.md) · [History](CHANGELOG.md)
 
-## Crew revision
+## Current work order
 
-Work starts with seated visibility, visible steps, jumpmaster contact and optional ACRE2 and TFAR intercom. The walking update adjusts the cadence of eight native cycles and moves the jumpmaster’s boots inside the sill. Verify actual foot travel, grip, first-jumper clearance and seated visibility independently. The green-light beta adds server checks, spacing and red on closure. Scripted local clients have made separate green exits with mixed canopies. Verify same-door sequencing, red interruptions under latency and human input. Passenger intercom is in opt-in testing. Check speech, disconnects, channel restrictions and isolation before relying on it. Readiness, inspections, seven signals and consensual safety assistance are in development. Verify the cues from both lines, repeat with a late join and interrupt a check during an equipment change. A stationary personal inspection now includes a short harness pull. Check it against different vests and loaded chest bags from both sides. Instructor review, equipment motion, local sound controls, pack appearance and moving webbing are now in testing. Check pack fit, duplicate visuals, voice clarity and the two lamps in sun and darkness. Repeat with full sticks before relying on the measured local frame times.
+| Phase | Deliverables in order | What the crew should notice |
+|---|---|---|
+| 1. Simpler controls | 1. Shorter wheel · 2. One door control per operation · 3. Optional drill settings | Stand, hook and run a door without a list of training commands. |
+| 2. Natural movement | 4. Continuous mouse turning · 5. Body-relative movement and free look · 6. Integrate roles, lines, exits and observer animation | Walk and look around as on patrol. Taking a station should leave the player in charge of facing the line. Compare the same player and kit on foot and in a banking aircraft. |
+| 3. Seats and cameras | 7. Contested returns · 8. Seated visibility · 9. Apparent scale · 10. Third person · 11. Freefall continuity | Follow a jumper from a bench through exit. Check both seats and both viewpoints when another passenger claims the seat late. |
+| 4. Multiplayer and voice | 12. Synchronization · 13. Footsteps · 14. Reconnect and interruption recovery · 15. ACRE2 · 16. TFAR | See the same motion on two screens. Rejoin without stale roles or timers. Hear both directions on the authorized aircraft channel. |
+| 5. Operational polish | 17. Bracing · 18. Green sequencing · 19. Static-line presentation · 20. Crew flight and stable release | Check loaded kit, clearance and once-only deployment with human crews. Publish a tested revision with rollback instructions. |
+
+Milestones can ship independently once qualified. The existing 25-item roadmap below records the earlier goals and their evidence. Current phase numbers in this table take precedence.
+
+## Crew revision history
+
+Earlier work began with seated visibility, visible steps, jumpmaster contact and optional ACRE2 and TFAR intercom. The walking update adjusts the cadence of eight native cycles and moves the jumpmaster’s boots inside the sill. Verify actual foot travel, grip, first-jumper clearance and seated visibility independently. The green-light beta adds server checks, spacing and red on closure. Scripted local clients have made separate green exits with mixed canopies. Verify same-door sequencing, red interruptions under latency and human input. Passenger intercom is in opt-in testing. Check speech, disconnects, channel restrictions and isolation before relying on it. Readiness, inspections, seven signals and consensual safety assistance are in development. Verify the cues from both lines, repeat with a late join and interrupt a check during an equipment change. A stationary personal inspection now includes a short harness pull. Check it against different vests and loaded chest bags from both sides. Instructor review, equipment motion, local sound controls, pack appearance and moving webbing are now in testing. Check pack fit, duplicate visuals, voice clarity and the two lamps in sun and darkness. Repeat with full sticks before relying on the measured local frame times.
 
 The historical list below preserves the original milestones. The long-term control goal has changed. After the immediate repairs, compare ordinary patrol movement with full mouse turning and body-relative travel in a banking cabin. Native hold and toggle free look should preserve the direction of travel. Station assignments should keep the heading selected by the player. The standing positions and mirrored turns in the current build remain useful controls for that comparison.
 
-## Phase One · reliability and multiplayer stability
+## Historical phase One · reliability and multiplayer stability
 
-All five items are active. [Measured results](docs/Testing.md#reliability-preview) include full-cabin recovery after a temporary shortage, timed conflicts and a failing last-moment seat claim. The observer still sees a delayed correction after separation. Headless delay, the vertical view change and forced reconnects remain open. Keep the warning against airborne reseating until the full matrix passes.
+These five issues retain their original evidence. [Measured results](docs/Testing.md#reliability-preview) include full-cabin recovery after a temporary shortage, timed conflicts and a failing last-moment seat claim. The observer still sees a delayed correction after separation. Headless delay, the vertical view change and forced reconnects remain open. Keep the warning against airborne reseating until the full matrix passes.
 
 | # | Gameplay outcome | Depends on | Completion evidence |
 |---|---|---|---|
@@ -20,7 +32,7 @@ All five items are active. [Measured results](docs/Testing.md#reliability-previe
 | 4 | Reconnect into the current flight cleanly | Verified clients and current snapshots | Repeated clean joins, disconnects and forced replacements during activity without verification errors, stale state or duplicate props. |
 | 5 | Recover from interrupted actions | Life, equipment and owner checks | Interrupt every stage. No stale authority, timer, support or restriction. Other participants continue. |
 
-## Phase Two · cabin movement and camera
+## Historical phase Two · cabin movement and camera
 
 | # | Gameplay outcome | Depends on | Completion evidence |
 |---|---|---|---|
@@ -30,7 +42,7 @@ All five items are active. [Measured results](docs/Testing.md#reliability-previe
 | 9 | Step sideways and diagonally cleanly | Travel vector and movement blending | Owner and observer see feet agree with the accepted path through reversals and stops. |
 | 10 | Move past benches and kit without snagging | Surveyed cabin, role points, tether and occupied positions | Both aisles and door approaches pass loaded crossing tests without clipping, trapping or passing through another person. |
 
-## Phase Three · jumpmaster presentation and immersion
+## Historical phase Three · jumpmaster presentation and immersion
 
 | # | Gameplay outcome | Depends on | Completion evidence |
 |---|---|---|---|
@@ -40,7 +52,7 @@ All five items are active. [Measured results](docs/Testing.md#reliability-previe
 | 14 | Keep the first jumper clear | Refined bounds, brace and real kit | Ten cycles per side preserve the ready point, sight, contact, signals and unobstructed return, then the same jumper exits successfully. |
 | 15 | Plant feet during half-turns | Mirrored step and observer timing | One natural step per change, no sliding or replay, approximately 0.68 s in either direction. |
 
-## Phase Four · static-line equipment and presentation
+## Historical phase Four · static-line equipment and presentation
 
 | # | Gameplay outcome | Depends on | Completion evidence |
 |---|---|---|---|
@@ -50,7 +62,7 @@ All five items are active. [Measured results](docs/Testing.md#reliability-previe
 | 19 | Attach to the correct pack | Verified vanilla, T-11, T-10, MC6 and Intruder geometry | Every recognized variant keeps its attachment aligned through movement, lean and exit. |
 | 20 | Reach up and hook on visibly | Hand targets, clip and interruption handling | Observers see reach, manipulation and return to ready. Cancellation leaves the correct connection state. |
 
-## Phase Five · jumping and operational refinement
+## Historical phase Five · jumping and operational refinement
 
 | # | Gameplay outcome | Depends on | Completion evidence |
 |---|---|---|---|

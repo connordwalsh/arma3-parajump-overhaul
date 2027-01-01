@@ -222,3 +222,9 @@ The existing owner request path sends `checkMotion` with an attempt number and a
 A remote observer consumes each change once. The initial snapshot, a late packet, a disabled preference or a busy pose can skip it. Walking takes priority. Cancelling or losing the main can drop the arm before the check finishes. The report still depends on the same person, physical backpack, line and permission. Keep the original gesture option separate from the shared jumpmaster signals. Deploy the addon on all peers together.
 
 A cancelled gesture needs a separate return path. Clearing to the generic empty gesture can take the wrist from shoulder to hip in one frame. [The gesture handler](../source/addons/core/functions/fn_gesture.sqf) samples the local left hand in model coordinates and selects a matching outgoing phase of the same motion. The wearer sends a manual cancellation immediately. A second player can see it later because the message goes through the server. Keep attempt identity and the age limit when adjusting the visual. The second client must never receive the personal report.
+
+## Door action ownership
+
+The USAF aircraft supplies the left and right jump-door controls. The aircraft profile caches each action's position and radius independently. At the station the addon compares the current deck point with the matching memory point in aircraft coordinates. A world-space test mixed frames at flight speed and made the duplicate fallback appear intermittently. Keep the server's role checks for addon requests. Read the physical door phase for lean, release and red-on-closure even when someone operates an aircraft action outside SLPO. Aircraft actions have their own permissions.
+
+Optional drills are independent. The wheel registers only enabled groups, with the original label and priority index for each entry. A setting change removes obsolete handles even if the passenger remains on the same support.

@@ -36,7 +36,7 @@ See [bindings and options](Administration.md) and [known limits](Testing.md).
 
 ## Assistance on red
 
-Stand, stop near the appropriate line and choose **Check my main and line**. The report shows your main and connected side. **None equipped** means the backpack slot is empty. **Unsupported pack** means the item on your back is not a recognized main. Equip the intended main before hooking on. Hooking on, unhooking, adding, removing or replacing a pack during the check cancels it. Repeat it when you’re ready. Choose **Cancel inspection** to stop it yourself.
+By default, inspect the worn pack and yellow line and confirm that **Unhook** is available. On servers that enable **Cabin checks**, stand, stop near the appropriate line and choose **Check my main and line**. The report shows your main and connected side. **None equipped** means the backpack slot is empty. **Unsupported pack** means the item on your back is not a recognized main. Equip the intended main before hooking on. Hooking on, unhooking, adding, removing or replacing a pack during the check cancels it. Repeat it when you’re ready. Choose **Cancel inspection** to stop it yourself.
 
 If you stand still with your hands free, your character reaches up with the left hand and gives the harness a short pull. Other players can see this motion if they have it enabled. The report stays on your screen. Moving can stop the gesture. You can still walk, call a stop or jump. A shoulder movement alone never certifies equipment.
 

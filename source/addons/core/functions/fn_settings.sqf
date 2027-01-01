@@ -1,10 +1,10 @@
 call SLPO_fnc_profile;
 call SLPO_fnc_mains;
 private _title = localize "STR_SLPO_TITLE";
-["SLPO_gestures","CHECKBOX",[localize "STR_SLPO_OPT_GESTURES",localize "STR_SLPO_HELP_GESTURES"],[_title,localize "STR_SLPO_CAT_STATIONS"],true,1] call CBA_fnc_addSetting;
-["SLPO_readiness","CHECKBOX",[localize "STR_SLPO_OPT_READINESS",localize "STR_SLPO_HELP_READINESS"],[_title,localize "STR_SLPO_CAT_STATIONS"],true,1] call CBA_fnc_addSetting;
-["SLPO_safety","CHECKBOX",[localize "STR_SLPO_OPT_SAFETY",localize "STR_SLPO_HELP_SAFETY"],[_title,localize "STR_SLPO_CAT_STATIONS"],false,1] call CBA_fnc_addSetting;
-["SLPO_checks","CHECKBOX",[localize "STR_SLPO_OPT_CHECKS",localize "STR_SLPO_HELP_CHECKS"],[_title,localize "STR_SLPO_CAT_STATIONS"],true,1] call CBA_fnc_addSetting;
+["SLPO_gestures","CHECKBOX",[localize "STR_SLPO_OPT_GESTURES",localize "STR_SLPO_HELP_GESTURES"],[_title,localize "STR_SLPO_CAT_DRILLS"],false,1] call CBA_fnc_addSetting;
+["SLPO_readiness","CHECKBOX",[localize "STR_SLPO_OPT_READINESS",localize "STR_SLPO_HELP_READINESS"],[_title,localize "STR_SLPO_CAT_DRILLS"],false,1] call CBA_fnc_addSetting;
+["SLPO_safety","CHECKBOX",[localize "STR_SLPO_OPT_SAFETY",localize "STR_SLPO_HELP_SAFETY"],[_title,localize "STR_SLPO_CAT_DRILLS"],false,1] call CBA_fnc_addSetting;
+["SLPO_checks","CHECKBOX",[localize "STR_SLPO_OPT_CHECKS",localize "STR_SLPO_HELP_CHECKS"],[_title,localize "STR_SLPO_CAT_DRILLS"],false,1] call CBA_fnc_addSetting;
 ["SLPO_kitMotion","CHECKBOX",[localize "STR_SLPO_OPT_KITMOTION",localize "STR_SLPO_HELP_KITMOTION"],[_title,localize "STR_SLPO_CAT_PRESENTATION"],true,0] call CBA_fnc_addSetting;
 ["SLPO_kitVolume","SLIDER",[localize "STR_SLPO_OPT_KITVOLUME",localize "STR_SLPO_HELP_KITVOLUME"],[_title,localize "STR_SLPO_CAT_PRESENTATION"],[0,1,0.45,2],0] call CBA_fnc_addSetting;
 ["SLPO_wind","SLIDER",[localize "STR_SLPO_OPT_WIND",localize "STR_SLPO_HELP_WIND"],[_title,localize "STR_SLPO_CAT_PRESENTATION"],[0,1,0.30,2],0] call CBA_fnc_addSetting;
