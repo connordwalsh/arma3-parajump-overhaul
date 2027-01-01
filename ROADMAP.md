@@ -12,6 +12,8 @@
 | 4. Multiplayer and voice | 12. Synchronization · 13. Footsteps · 14. Reconnect and interruption recovery · 15. ACRE2 · 16. TFAR | See the same motion on two screens. Rejoin without stale roles or timers. Hear both directions on the authorized aircraft channel. |
 | 5. Operational polish | 17. Bracing · 18. Green sequencing · 19. Static-line presentation · 20. Crew flight and stable release | Check loaded kit, clearance and once-only deployment with human crews. Publish a tested revision with rollback instructions. |
 
+[Compare ground and cabin movement](docs/Testing.md#compare-a-patrol-with-cabin-movement) before changing the controls. Record the current role turns as the reference and keep results from experimental movement builds separate.
+
 Milestones can ship independently once qualified. The existing 25-item roadmap below records the earlier goals and their evidence. Current phase numbers in this table take precedence.
 
 ## Crew revision history

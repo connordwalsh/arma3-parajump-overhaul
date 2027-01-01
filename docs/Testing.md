@@ -2,6 +2,46 @@
 
 Use a disposable test mission, clean profiles, matching providers and a separate server. Log the Git revision, hashes of both PBOs, difficulty, FPS, network conditions, roles and provider versions. Keep original logs and recordings private. Report a brief, redacted reproduction.
 
+## Compare a patrol with cabin movement
+
+**Phase Two test plan.** The current public build still sets facing by role. Record that behavior as the reference. The checks below describe the target for a movement candidate. Only a human playtest can establish how the mouse controls feel.
+
+Use the same character, helmet, main, load, bindings, sensitivity, field of view, frame-rate cap and difficulty in both runs. Start on level ground. Pick an obvious line and two landmarks at right angles. Then use the aisle, a bench edge and a doorframe in the USAF Utility C-130J. Keep the jump lights red until the departure test. Do not use **Return to seat** in flight. Start another run from a seat if needed.
+
+Use one jumper and a graphical witness. Try the witness in a seat and then standing where the boots are visible. If the seated view hides the jumper, record the visibility failure separately. Use a human pilot or the [AI training exercise](Missions.md). Repeat the multiplayer checks on a listen host and a dedicated server. Finish the straight flight before changing speed or banking.
+
+| # | Do this | What to watch |
+|---|---|---|
+| 1 | Walk forward along the line and release. | Note the last moving frame, final foot placement and stopping point. |
+| 2 | Back up and stop on the same line. | Feet should move backward and settle without a forward correction. |
+| 3 | Step left, then right. | Look for the correct leading foot and sideways drift after release. |
+| 4 | Walk all four diagonals. | Compare equal time at full input. The diagonal should cover the same distance as the straight walk. |
+| 5 | Turn 90° at rest and press forward. | The new body heading should define the path. Check for a second turn on the next frame. |
+| 6 | Turn 180° while walking. | The path should bend with the body. Check for a lurch or a reversal of input. |
+| 7 | Make two complete turns each way. | Cross north slowly and quickly. Watch for a stop, jump or change in sensitivity. |
+| 8 | Reverse forward and lateral movement several times. | Check footwork and timing on both screens. Hold against a cabin boundary and check for walking in place. |
+| 9 | Look well above and below level at rest and in motion. | Compare the actual picture, useful vertical range and any helmet obstruction. |
+| 10 | Hold free look and look 70° sideways while continuing forward. | Watch the original ground or deck line. Only the view should turn. |
+| 11 | Release free look and immediately turn the mouse a little. | The first new movement should register exactly once, with no leftover sideways input. |
+| 12 | Repeat with toggled free look, then with existing alternate bindings. | Check entry, exit and a change of view mode. Log head tracking separately when available. |
+| 13 | Repeat turns and glances with a loaded chest bag. | Check both shoulders and steep views. Verify the contents after landing for each provider. |
+| 14 | Hook on and walk to the line limit. | Try directly outward, then along the arc. Repeat the [short-line control](#working-length-at-the-aft-stop). |
+| 15 | Face obliquely. Claim a station, glance sideways, give it up, unhook and reconnect the line. | Record the body and the horizon separately at each action, including the very first frame. |
+| 16 | Enter the lean, look fore and aft and return inside. | Check the first jumper’s space, the view through the opening and restoration of the chosen standing direction. |
+| 17 | Approach each door from an angle. Repeat a departure during a glance. | Check green eligibility, outward alignment, physical clearance, the first freefall view and one correct canopy. |
+| 18 | Repeat the route through a speed change and gentle turns both ways. | Measure travel relative to the deck. Note the instant of any unwanted yaw or camera pull. |
+| 19 | Join from another graphical client after a completed turn and again during movement. | Check the first visible pose, stride, stops, role and equipment. A completed turn must stay complete. |
+
+For the green-light case use an ordinary hooked jumper. Arrive on red and keep the same input held while the light changes. In deliberate mode the jumper already waiting at the door must stay aboard. Release and take one fresh step toward the opening. A jumpmaster must remain in control of their own exit. Repeat in immediate and manual modes with both doorways clear.
+
+### Record the disagreement
+
+* Give each run a build, role, side, pack, provider, camera mode and network type. Include the input that triggered the first difference and whether a second player could see it.
+* Compare positions at the same instant in aircraft coordinates. Keep the owner, graphical witness, headless peer and server separate. A headless transform provides no picture. Report peak separation, number and duration of excursions above 25 cm, and sample age. Check each settled stop against 7.5 cm.
+* On a turn, record body direction, screen direction and direction of travel. A change from 359° to 1° is a 2° turn. Check the frames before, during and after the action. Compare jumps in camera direction against the body turning or staying still.
+* At departure record clearance and vertical and forward camera movement separately. Time the opening from actual separation. Verify the canopy class, main, reserve and bag contents. Repeat the manual opening control.
+* Record pass, fail, blocked, untested or inapplicable per check. Note which turns came from a person and which were scripted. Keep recordings and private identifiers out of public reports.
+
 ## Reliability preview
 
 **0.6.0-work is an unreleased development snapshot.** The measured behavior below covers separate builds and local scripted clients. Keep the airborne reseating warning in place.

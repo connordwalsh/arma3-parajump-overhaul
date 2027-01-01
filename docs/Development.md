@@ -236,3 +236,9 @@ Optional drills are independent. The wheel registers only enabled groups, with t
 When the proposed step would exceed that reach, project the original horizontal request back onto the circle about the stop. Scale both horizontal components together. Reapply the cabin bounds and keep the jumper on the connected side. A directly outward step then stays put, while a glancing step can still move along the arc. Solving only for the lateral component previously made some aft inputs move the jumper farther than the requested step.
 
 Retain the collision and occupancy checks after the projection. Reapplying the same constraint to the accepted point must reproduce it. Test the short end of the shared slider as well as the default, where the aisle often limits motion first.
+
+## Measuring a turn
+
+Use the [ground and cabin comparison](Testing.md#compare-a-patrol-with-cabin-movement) before changing the movement system. Transform the body forward vector and the rendered view direction into the same aircraft frame. Project each onto the deck, then compare with the direction of actual travel. Skip the travel angle when stationary. Use the shortest signed angle across north.
+
+Sample both sides of a role or line change. An unchanged body direction can coexist with a one-frame jump in the view. Measure the largest consecutive change during a held glance separately from the return to centre after release. Include a small turn immediately after release to catch dropped or doubled input. At separation, compare the picture with the aircraft's rendered position and measure collision clearance against simulation geometry.
