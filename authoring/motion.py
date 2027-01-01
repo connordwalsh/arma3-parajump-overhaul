@@ -28,6 +28,10 @@ def pose(kind,t):
     base = V((0,-0.2 if lean else 0.02,-drop))
     hook = kind == 'hook'
     rise = kind == 'rise'
+    check = kind == 'harness'
+    if check:
+        pitch=0
+        base=V((0,0,0))
     if hook or rise:
         pitch=8-17*h if hook else 8+23*(1-reach)
         drop=.042 if hook else .042+.32*(1-reach)
@@ -79,7 +83,23 @@ def pose(kind,t):
             grip = V((s*(.133+.067*h),.30-.23*h,.19+.84*h)) if s==1 else V((s*.10,.29,.11+.38*h))
         if rise:
             grip = V((s*.14,.26,.09-.19*(1-reach)))
-        tip=solve(arm,elbow,wrist,armroot,grip,V((s*.86,-1,-.8)))
+        if check and s == -1:
+            # Reach out in front of the vest, close on the harness and draw
+            # down along the strap. Ease out on the same side of the rifle.
+            def ease(a,b):
+                q=max(0,min(1,(t-a)/(b-a)))
+                return q*q*(3-2*q)
+            grasp=ease(.01,.37)*(1-ease(.64,.98))
+            pull=ease(.38,.64)
+            rest=V((-.275,.052,-.186))
+            contact=V((-0.226,0.224+.016*pull,0.43-.060*pull))
+            grip=rest.lerp(contact,grasp)
+            grip.y+=.168*4*grasp*(1-grasp)
+            grip.x-=.079*4*grasp*(1-grasp)
+        guide=V((s*.86,-1,-.8))
+        if check and s == -1:
+            guide=V((-.62,-.32,-.88))
+        tip=solve(arm,elbow,wrist,armroot,grip,guide)
         # hand travels up the jamb, or inward over the reserve
         digit=wrist+'index1'
         if lean:
@@ -94,10 +114,35 @@ def pose(kind,t):
             forward=V((s*0.1,0.06,1))
             gripWidth=V((s*cos(radians(77)),-sin(radians(77)),0))
             place(wrist,basis(forward,gripWidth)@basis(u,span).transposed(),tip)
+        elif check and s == -1:
+            # Keep the fingertips along the webbing. The thumb is at the
+            # inboard edge of the strap, with the palm facing the chest.
+            def plane(finger,span):
+                finger=finger.normalized()
+                normal=finger.cross(span).normalized()
+                return M((normal.cross(finger),normal,finger)).transposed()
+            ray=bind[wrist+'middle2']-bind[wrist]
+            width=bind[wrist+'pinky1']-bind[digit]
+            angle=radians(125*grasp)
+            toward=V((sin(angle),-.12*grasp,-cos(angle)))
+            across=V((-.8*grasp,-1+grasp,-.98*grasp))
+            place(wrist,plane(toward,across)@plane(ray,width).transposed(),tip)
         else:
             orient(wrist,digit,tip,tip+(V((-.1*s,.23,1)) if hook else V((-s,.10,.56))))
         for name in bind:
             if name.startswith(wrist) and name!=wrist: matrices[name]=matrices[wrist]
+        # Curl the fingers toward the chest during the short pull, leaving
+        # the thumb free and each knuckle fixed to its parent.
+        if check and s == -1:
+            close=ease(.26,.43)*(1-ease(.60,.78))
+            axis=toward.cross(V((0,-1,0))).normalized()
+            for group in ('index','middle','ring','pinky'):
+                parent=wrist
+                for j,degrees in enumerate((13,26,21),1):
+                    name=wrist+group+str(j)
+                    turn=M.Rotation(radians(degrees*close),3,axis)
+                    place(name,turn@matrices[parent][0],at(name,parent))
+                    parent=name
         # The cabin sill is well inboard of the pivot. Stagger both
         # soles on the flat floor with the knees aligned to the toes.
         ankle=V((s*0.186,-0.535-s*0.033,-0.895)) if lean else V((s*(.13-.05*reach),s*.19*(1-reach),-.891+.11*reach))
@@ -151,3 +196,4 @@ write('brace',8)
 write('exit',24)
 write('hook',17)
 write('rise',11)
+write('harness',21)

@@ -46,6 +46,8 @@ For new motion keys, use Blender 5.3.1 with the local BI bind pose and ARMA3_TOO
 blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python authoring/motion.py
 ```
 
+The motion script writes five original clips for the rise, brace, hook, harness check and exit. The interrupted check plays the returning part of the same harness clip. If you change its timing or wrist position, recheck the return phases in [fn_gesture.sqf](../source/addons/core/functions/fn_gesture.sqf) against rendered hand movement.
+
 The generators overwrite corresponding editable assets. Review every diff, rebuild from source and check the passenger proxy, all motions, view limits, lights and webbing in the game. Never add a BI reference file to the repository.
 
 ## Recreating the four equipment effects

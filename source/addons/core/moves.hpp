@@ -1,3 +1,16 @@
+// One left arm over the existing standing pose. The inspection does not
+// change a weapon, camera, cargo animation or authoritative equipment.
+class CfgGesturesMale {
+    class States {
+        class HandSignalRadio;
+        class SLPO_Harness: HandSignalRadio {
+            file = "\x\slpo\addons\core\art\harness.rtm";
+            speed = 1.17647;
+            looped = 0;
+        };
+        class SLPO_LowerCheck: SLPO_Harness {};
+    };
+};
 class CfgMovesBasic {
     class Actions {
         class NoActions;

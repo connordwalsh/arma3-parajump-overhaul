@@ -13,7 +13,8 @@ if (count _previous >= 23 && {_r # 1 == 1} && {_r # 12 < 0} &&
     {_previous # 1 == _r # 6} && {_now >= (_previous # 6)+(_previous # 9)} &&
     {_previous # 7 isEqualTo _previous # 2} && {_now >= _previous # 16} && {_now < _previous # 10} &&
     {isDedicated || {_now < _previous # 11}} && {_previous # 14 == ""} &&
-    {_previous # 18 isEqualTo []} && {_previous # 22 == 0} && {_previous # 0 isEqualTo _r # 11} && {
+    {_previous # 18 isEqualTo []} && {!hasInterface || {(_u getVariable ["SLPO_cue",[]]) isEqualTo _previous # 17}} &&
+    {_previous # 22 == 0} && {_previous # 0 isEqualTo _r # 11} && {
         private _sample = _u getVariable ["SLPO_pose",[]];
         if ((_sample param [0,-1]) == _r # 6) then {
             _previous # 2 isEqualTo _sample # 1 && {_previous # 3 == _sample # 2}
@@ -155,7 +156,8 @@ if (!isDedicated && {_now >= (_previous param [11,0])} && {alive _u} && {lifeSta
 // Arma can omit upper body overlays for a remote cargo proxy. Play only
 // one new, validated signal on this exact standing ticket. A late passenger
 // adopts the current snapshot, even if the previous cue is still in scope.
-if (hasInterface && {_r # 12 >= 0 || {_previous # 18 isNotEqualTo []}}) then {
+if (hasInterface && {_r # 12 >= 0 || {_previous # 18 isNotEqualTo []} ||
+    {(_u getVariable ["SLPO_cue",[]]) isNotEqualTo _previous # 17}}) then {
     // Only observers see the acknowledgement. The native owner gesture moves
     // the player's eye and can fail to reach a second cargo proxy. Use the
     // already confirmed stick mark, without a new packet or a queued command.
@@ -173,23 +175,41 @@ if (hasInterface && {_r # 12 >= 0 || {_previous # 18 isNotEqualTo []}}) then {
     };
     private _active = _previous # 18;
     private _nod = (_active param [0,""]) == "gestureyes" && {gestureState _u == "gestureyes"};
-    private _show = _assigned && {SLPO_gestures} && {_stage == 1} && {alive _u} && {alive _a} &&
+    private _cue = _u getVariable ["SLPO_cue",[]];
+    private _checking = (_active param [0,""]) == "slpo_harness";
+    private _rest = _stage == 1 && {alive _u} && {alive _a} &&
         {lifeState _u != "INCAPACITATED"} && {!(_u getVariable ["ACE_isUnconscious",false])} &&
         {animationState _u == "slpo_idle"};
+    private _show = _rest && {_assigned} && {SLPO_gestures};
+    private _equipment = _rest && {SLPO_checks} && {SLPO_kitMotion};
+    private _keep = if (_checking) then {_equipment && {_cue isEqualTo _previous # 17}} else {_show};
     if (_active isNotEqualTo [] && {
-        _active # 1 != _ticket || {!_show} || {_nod && {!_ready || {!SLPO_readiness}}} ||
+        _active # 1 != _ticket || {!_keep} || {_nod && {!_ready || {!SLPO_readiness}}} ||
         {gestureState _u != _active # 0} || {_now > _active # 2}
     }) then {
-        if (alive _u && {gestureState _u == _active # 0}) then {_u switchGesture ["GestureEmpty",0,0.24,false]};
+        if (alive _u && {gestureState _u == _active # 0}) then {
+            if (_checking) then {
+                [_u,"lowerCheck"] call SLPO_fnc_gesture;
+            } else {
+                _u switchGesture ["GestureEmpty",0,0.24,false];
+            };
+        };
         _previous set [18,[]];
     };
-    private _cue = _u getVariable ["SLPO_cue",[]];
     if (_cue isNotEqualTo _previous # 17) then {
         _previous set [17,_cue];
+        // A new, fixed check can play on an ordinary passenger as well as
+        // a jumpmaster. Consume skipped checks, including stale arrivals.
+        if (_equipment && {_cue isEqualTypeParams [0,0,0,0]} && {_cue # 0 == _ticket} &&
+            {_cue # 1 == 7} && {_cue # 2 >= _previous # 19} && {abs (serverTime - (_cue # 2)) < 0.50} &&
+            {gestureState _u in ["","<none>","gestureempty"]}) then {
+            _u switchGesture ["SLPO_Harness",0,0.28,false];
+            _previous set [18,["slpo_harness",_ticket,_now+1.25]];
+        };
         if (_show &&
             {_cue isEqualTypeParams [0,0,0]} && {_cue # 0 == _ticket} && {_cue # 1 in [0,1,2,3,4,5,6]} &&
             {_cue # 2 >= _previous # 19} && {abs (serverTime - (_cue # 2)) < 1} &&
-            {_nod || {gestureState _u in ["","<none>","gestureempty"]}}) then {
+            {_nod || {gestureState _u in ["","<none>","gestureempty","slpo_lowercheck"]}}) then {
             private _action = SLPO_handSignals # (_cue # 1);
             _u switchGesture [_action,0,0.28,false];
             _previous set [18,[toLower _action,_ticket,_now+4.1]];

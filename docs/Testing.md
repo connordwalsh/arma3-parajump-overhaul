@@ -365,3 +365,13 @@ For a reproducible measurement, compare the screen distance between two points i
 Take both stations in a stationary aircraft. Use two graphical players with gestures and readiness enabled. While facing the other jumpmaster, ask them to report ready. Check for one short nod on their character, no movement of their own first-person camera, and no change to lights or consent. Repeat on the other side.
 
 Withdraw before the nod finishes. Repeat with **Stop** immediately after reporting ready. The explicit signal takes priority. Disable gestures and repeat the report. Restore gestures while the mark remains active and join with another client. Neither event should replay it. A new report after withdrawal should be visible again. Try these checks from a standing viewpoint because the native passenger view can still mask a standing person.
+
+### Inspect a harness with another player
+
+1. Put a vanilla main on a jumpmaster and a T-11 on a jumper. Stand near the same door. Hook the jumper on and leave the light red. Stand still with both hands clear of other gestures.
+2. Use **Check my main and line** on each wheel. Look for one short left-hand pull at the shoulder on the wearer and on the other client. Verify the correct main and connection on each personal report. The view, weapon, station, light and line must stay steady.
+3. Cancel a check before the report appears. Repeat after swapping the pack mid-check. The old check must give no result. Verify that a replacement pack needs a new hookup. Start another check and confirm normal operation.
+4. Turn **Equipment movements** off on only one client. Repeat the checks. The reports must still work. Only the enabled client should see the motions. Turn it back on after the check and look for any replay.
+5. Repeat with the chest bag loaded and from both sides. Watch the glove and elbow through the whole movement. Repeat while walking and while issuing a hand signal. The inspection must never force a stop, raise a stowed weapon or prevent an exit. A seated observer may encounter the separate native cargo visibility defect.
+
+Cancel during the reach, while the hand is high and as it returns. Compare hand travel from the last draw before cancellation with an uninterrupted pull. On the other client, time the arrival of the withdrawal separately from the hand movement. Distinguish a delay in receiving the change from a replay or a jump to the hip. Keep the camera check clear of a subsequent overhead hook.

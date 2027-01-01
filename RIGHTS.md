@@ -2,7 +2,7 @@
 
 This source publication grants no additional software or asset license. The project owner has not selected a public license. Ask the owner before reuse, redistribution or a separate release. Do not submit material whose publication you cannot authorize.
 
-The Static-Line project authored the addon scripts, configuration, string resources, training mission, tests, support geometry, webbing texture, hardware, signal lamps, materials and movement keys. The editable model inputs and original authoring scripts are included. The invisible passenger position references an installed Arma proxy. Motion generation reads local reference joint positions from the user's separately installed tools. No sample rig, aircraft, third-party mesh, provider code or BI tool is included.
+The Static-Line project authored the addon scripts, configuration, string resources, training mission, tests, support geometry, webbing texture, hardware, signal lamps, materials and movement keys, including the original shoulder check. The editable model inputs and original authoring scripts are included. The invisible passenger position references an installed Arma proxy. Motion generation reads local reference joint positions from the user's separately installed tools. No sample rig, aircraft, third-party mesh, provider code or BI tool is included.
 
 | External work | Credit and boundary |
 |---|---|

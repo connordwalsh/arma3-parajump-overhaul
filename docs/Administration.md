@@ -23,7 +23,7 @@ Under **Options → Controls → Configure Addons → Static Line**, check confl
 | Stations • Jumpmaster hand signals (`SLPO_gestures`) | On | Shared | Enables seven voluntary hand signals and the nod others see when a stationary jumpmaster reports ready. Disabling gestures leaves stick readiness, lights and voice calls independent. |
 | Stations • Optional safety assistant (`SLPO_safety`) | Off | Shared | One volunteer can check a line and offer to hook or unhook. Requires the other person to accept while close on red. |
 | Stations • Cabin checks (`SLPO_checks`) | On | Shared | Brief door and equipment checks. When off, door status remains available if readiness is enabled. |
-| Presentation • Reach for the static line (`SLPO_kitMotion`) | On | Local | Show an overhead reach during connection and release. It cannot make a hook valid. |
+| Presentation • Equipment movements (`SLPO_kitMotion`) | On | Local | Show hookup and release reaches and the short shoulder pull during a stationary personal check. Leaves line validation, the inspection result and other players’ preferences unchanged. |
 | Presentation • Equipment and deck volume (`SLPO_kitVolume`) | 0–1, 0.45 | Local | Control your own clip, release and footstep sounds. Zero silences this layer. |
 | Presentation • Open-door airflow (`SLPO_wind`) | 0–1, 0.30 | Local | Increase wind near either open door in flight. Set to zero to turn this layer off. |
 | Presentation • Explain blocked actions (`SLPO_context`) | On | Local | Give the reason for a blocked action. Off gives a short general message. Requires feedback. |

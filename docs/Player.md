@@ -38,6 +38,8 @@ See [bindings and options](Administration.md) and [known limits](Testing.md).
 
 Stand, stop near the appropriate line and choose **Check my main and line**. The report shows your main and connected side. **None equipped** means the backpack slot is empty. **Unsupported pack** means the item on your back is not a recognized main. Equip the intended main before hooking on. Hooking on, unhooking, adding, removing or replacing a pack during the check cancels it. Repeat it when you’re ready. Choose **Cancel inspection** to stop it yourself.
 
+If you stand still with your hands free, your character reaches up with the left hand and gives the harness a short pull. Other players can see this motion if they have it enabled. The report stays on your screen. Moving can stop the gesture. You can still walk, call a stop or jump. A shoulder movement alone never certifies equipment.
+
 A completed check appears near the lower centre of your screen for about four seconds. It takes no input. A new check, a change of pack or line, or leaving the cabin clears it. If the map, a menu or a hidden HUD interrupts the view, return to the cabin view and check again. Other mission hints can still appear.
 
 A short notice higher up tells you why an action was refused or when safety offers help. It clears on its own after about three seconds. The action menu is where you accept or decline an offer. The notice timing does not set your reply window. If your equipment changes, check the menu again. Turn off **Explain blocked actions** for a generic refusal or **Show feedback** to silence these notices.
@@ -50,7 +52,7 @@ As the recipient, read the specific action, then accept or decline from your own
 
 Use the wheel to confirm that **Unhook** is available after connecting. A team member who can see you should see the worn main and the yellow line. If a seated observer cannot see the jumper, confirm status by voice. Do not take silence or a missing visual as permission to jump.
 
-Under **Options → Addon Options → Static Line → Presentation**, turn **Reach for the static line** off to omit the extra movement. Lower **Equipment and deck volume** for quieter snaps and boot contact. Lower **Open-door airflow** if it interferes with a command. Set either volume to zero to mute that layer. These local adjustments leave your actions, aircraft sounds and radio preferences alone.
+Under **Options → Addon Options → Static Line → Presentation**, turn **Equipment movements** off to hide the shoulder pull and the overhead reach when hooking and unhooking. This affects your view of everyone, including yourself. Lower **Equipment and deck volume** for quieter snaps and boot contact. Lower **Open-door airflow** if it interferes with a command. Set either volume to zero to mute that layer. These local adjustments leave your actions, aircraft sounds and radio preferences alone.
 
 ## When your kit or position changes
 

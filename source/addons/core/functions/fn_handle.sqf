@@ -109,10 +109,24 @@ if (_stage == 1 && {_op in ["lean","open","close","green","hook","jump","auto","
     (_a worldToModel ASLToAGL getPosASL vehicle _u) distance (_r # 2) > 0.43
 }) exitWith {[_f,_r] call SLPO_fnc_publish};
 if !([_u,_a,_op,_b,_r] call SLPO_fnc_allowed) exitWith {};
+// The private inspection report stays on the wearer's machine. Mirror
+// just a fixed left-arm cue. No inventory, target, report or new ticket.
+if (_op == "checkMotion") exitWith {
+    _extra params ["_serial","_start"];
+    private _last = _u getVariable ["SLPO_cue",[]];
+    if (!_start) exitWith {
+        // A cancellation cannot retract another check or a hand signal.
+        if ((_last param [3,-1]) == _serial && {_last # 0 == _ticket} && {_last # 1 == 7}) then {
+            _u setVariable ["SLPO_cue",[_ticket,-1,_last # 2,_serial],true];
+        };
+    };
+    if (!SLPO_checks || {serverTime - (_last param [2,-1]) < 0.50}) exitWith {};
+    _u setVariable ["SLPO_cue",[_ticket,7,serverTime,_serial],true];
+};
 if (_op == "handSignal") exitWith {
     if (count _extra != 1 || {!(_extra # 0 in [0,1,2,3,4,5,6])}) exitWith {};
     private _last = _u getVariable ["SLPO_cue",[]];
-    if (serverTime - (_last param [2,-1]) < 0.50) exitWith {};
+    if (count _last == 3 && {serverTime - (_last # 2) < 0.50}) exitWith {};
     _u setVariable ["SLPO_cue",[_ticket,_extra # 0,serverTime],true];
 };
 // Readiness is advisory and never a release vote. A helper can offer one

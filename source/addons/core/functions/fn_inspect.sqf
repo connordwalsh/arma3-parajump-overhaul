@@ -2,7 +2,28 @@
 // or command to the other player. Re-read the evidence at completion.
 params ["_op","_u","_a"];
 if (!hasInterface || {isRemoteExecuted} || {_u != player} || {!local _u}) exitWith {};
-if (_op == "cancelCheck") exitWith {_u setVariable ["SLPO_check",nil]};
+// Manual cancellation uses the same gesture cleanup as an interrupted
+// check. Send the matching withdrawal now, without waiting for a poll.
+private _lower = {
+    params ["_u","_ticket","_serial","_arm"];
+    if (_arm isEqualTo []) exitWith {};
+    if (!isNull _u && {local _u} && {_u == player} && {alive _u}) then {
+        if (_arm # 0 && {(localNamespace getVariable ["SLPO_checkSerial",0]) == _serial}) then {
+            [_u,"lowerCheck"] call SLPO_fnc_gesture;
+        };
+        if (((_u getVariable ["SLPO_trip",[]]) param [6,-1]) == _ticket) then {
+            ["checkMotion",[_serial,false],_u] call SLPO_fnc_send;
+        };
+    };
+    _arm resize 0;
+};
+if (_op == "cancelCheck") exitWith {
+    private _pending = _u getVariable ["SLPO_check",[]];
+    if (_pending isNotEqualTo []) then {
+        [_u,_pending # 2,_pending # 5,_pending param [12,[]]] call _lower;
+        _u setVariable ["SLPO_check",nil];
+    };
+};
 private _b = _a getVariable ["SLPO_board",SLPO_blank];
 private _r = _u getVariable ["SLPO_trip",[]];
 if !([_u,_a,_op,_b,_r] call SLPO_fnc_allowed) exitWith {};
@@ -15,16 +36,28 @@ localNamespace setVariable ["SLPO_checkSerial",_serial];
 private _pack = unitBackpack _other;
 private _peerKey = (_other getVariable ["SLPO_trip",[]]) param [6,-1];
 private _check = [_u,_a,_r # 6,_op,_other,_serial,CBA_missionTime+0.85,_peerKey,_pack,!isNull _pack,isPlayer _other,(_b # 0) find _u];
-_u setVariable ["SLPO_check",_check];
+// The person checking a harness can still move or cancel. Show a short
+// shoulder pull only from rest. Each viewer controls their own preference.
+private _arm = [];
+if (_op == "selfCheck" && {animationState _u == "slpo_idle"} &&
+    {gestureState _u in ["","<none>","gestureempty"]} &&
+    {["checkMotion",[_serial,true],_u] call SLPO_fnc_send}) then {
+    _arm pushBack SLPO_kitMotion;
+    if (SLPO_kitMotion) then {_u switchGesture ["SLPO_Harness",0,0.28,false]};
+};
+// Share the cancellation token only. Report and expiry stay in the handler.
+_u setVariable ["SLPO_check",_check + [_arm]];
 // One local, temporary check. Validate the same person, authority and physical
 // main during the action. Never reassign a check to the next nearby jumper.
 [{
     disableSerialization;
-    params ["_check","_handle"];
+    params ["_attempt","_handle"];
+    _attempt params ["_check","_arm","_lower"];
     _check params ["_u","_a","_ticket","_op","_other","_serial","_due","_peerKey","_main","_hadPack","_human","_role"];
     private _expires = _check param [12,-1];
     private _showing = _expires >= 0;
     private _finish = {
+        [_u,_ticket,_serial,_arm] call _lower;
         [_handle] call CBA_fnc_removePerFrameHandler;
         private _view = uiNamespace getVariable ["SLPO_report",[]];
         if ((_view param [0,-1]) == _serial) then {
@@ -48,6 +81,18 @@ _u setVariable ["SLPO_check",_check];
             if (_hadPack) then {!isNull _main && {unitBackpack _other == _main}} else {isNull unitBackpack _other}
         }} &&
         {[_u,_a,_op,_b,_r,_other] call SLPO_fnc_allowed};
+    if (_arm isNotEqualTo []) then {
+        if (!_ok || {animationState _u != "slpo_idle"}) then {
+            [_u,_ticket,_serial,_arm] call _lower;
+        } else {
+            if (_arm # 0 && {!SLPO_kitMotion}) then {
+                [_u,"lowerCheck"] call SLPO_fnc_gesture;
+                _arm set [0,false];
+            };
+            // A completed one-shot winds down naturally, even behind a menu.
+            if (_now >= _due) then {_arm resize 0};
+        };
+    };
     if (_ok && {_now < _due}) exitWith {};
     if (!_showing) then {
         _u setVariable ["SLPO_check",nil];
@@ -111,4 +156,4 @@ _u setVariable ["SLPO_check",_check];
     _box ctrlCommit 0;
     uiNamespace setVariable ["SLPO_report",[_serial,_box]];
     _check append [_now+4.5,_message];
-},0.05,_check] call CBA_fnc_addPerFrameHandler;
+},0.05,[_check,_arm,_lower]] call CBA_fnc_addPerFrameHandler;

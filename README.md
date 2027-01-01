@@ -14,7 +14,7 @@ The first-person view now keeps the same default scale through Stand, walking an
 
 **Running a stick?** Use the [jumpmaster checks and signals](docs/Jumpmaster.md#checks-and-hand-signals) and the [optional safety assistant](docs/Player.md#assistance-on-red). Readiness is advisory. Each jumper keeps control over changes to their own hook.
 
-**Checking your rig?** The development branch shows the worn main on the standing support. Look for your harness and yellow webbing. [Personal options](docs/Administration.md#settings) control the reaching motion, gear sounds and wind. These effects carry no release authority.
+**Checking your rig?** The development branch shows the worn main on the standing support. Look for your harness and yellow webbing. Stop and choose **Check my main and line** to check the worn pack and line. Others can see your character reach for the shoulder strap. [Personal options](docs/Administration.md#settings) control the reaching motion, gear sounds and wind. These effects carry no release authority.
 
 **Running a training flight?** Enable [instructor review](docs/Missions.md#review-a-training-flight) to check order, door intervals and actual canopy observations in the Altis drill. It starts off.
 

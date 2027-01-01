@@ -2,6 +2,8 @@
 
 ## Unreleased · 0.6.0-work
 
+- **Check my main and line** now includes a short left-handed pull at the shoulder when standing still. Each player can hide the movement in Presentation. The inspection result stays on the inspecting player’s screen.
+
 - A stationary jumpmaster gives a visible nod to observers when reporting the stick ready. A hand signal can take over immediately. Joining a crew with an existing ready mark does not trigger a new gesture.
 
 - Standing no longer widens the default first-person view with aircraft speed. Normal manual zoom limits are unchanged. Native seats can still hide people in the aisle.

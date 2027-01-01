@@ -190,8 +190,8 @@
             <English>Horizontal tolerance at the first position or the assigned aft station.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_KITMOTION">
-            <Original>Show the overhead movement when a passenger connects or releases a snap hook. The server still checks every hookup.</Original>
-            <English>Show the overhead movement when a passenger connects or releases a snap hook. The server still checks every hookup.</English>
+            <Original>Show overhead hookup and release motions and personal harness checks on this client. This does not change equipment or inspection results.</Original>
+            <English>Show overhead hookup and release motions and personal harness checks on this client. This does not change equipment or inspection results.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_KITVOLUME">
             <Original>Your own snap hook, boots and webbing. Set to zero to silence the extra equipment sounds.</Original>
@@ -430,8 +430,8 @@
             <English>Jump radius (m)</English>
         </Key>
         <Key ID="STR_SLPO_OPT_KITMOTION">
-            <Original>Reach for the static line</Original>
-            <English>Reach for the static line</English>
+            <Original>Equipment movements</Original>
+            <English>Equipment movements</English>
         </Key>
         <Key ID="STR_SLPO_OPT_KITVOLUME">
             <Original>Equipment and deck volume</Original>

@@ -27,6 +27,7 @@ private _claim = {
 };
 private _phase = if (_role >= 0) then {[_a,_role] call SLPO_fnc_phase} else {-1};
 switch _op do {
+    case "checkMotion": {_walk};
     case "handSignal": {SLPO_gestures && {_role >= 0} && {_walk}};
     case "signals": {SLPO_gestures && {_role >= 0} && {_walk} && {animationState _u == "slpo_idle"} && {isNil {_u getVariable "SLPO_gesture"}} && {isNil {_u getVariable "SLPO_check"}}};
     case "cancelCheck": {!isNil {_u getVariable "SLPO_check"}};
