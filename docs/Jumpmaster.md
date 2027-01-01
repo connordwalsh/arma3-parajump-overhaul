@@ -55,9 +55,9 @@ Red stops new automatic departures. Use voice as well. Already committed jumpers
 | Hook Up | Right hand raised overhead |
 | Check Static Lines | Pointing cue |
 | Check Equipment | Hand toward the shoulder |
-| Stand By | Hold |
+| Stand By | Hold, raised fist |
 | Go | Forward sweep |
-| Stop | Freeze |
+| Stop | Freeze, raised open hand |
 
 These are native Arma approximations. Brief the cues together and keep voice primary. A gesture sends no order, changes no authorization and starts no exit. Give a red light as well as a Stop call when halting a release.
 

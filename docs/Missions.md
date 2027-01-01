@@ -25,7 +25,7 @@ Host a private cooperative session. Leave the pilot empty for an AI flight north
 |---|---|
 | Test time of day | 12 day (default), 21 night |
 | Initial altitude ASL | 430, 650 (default), 950 metres |
-| Log body and view samples | Off or On (default). Disable for ordinary sessions. Keep diagnostic files private. |
+| Write detailed movement, view and equipment data to RPT | Off by default. Turn on for an agreed diagnostic flight only. Keep each participant’s logs private. |
 | Training parachute | Vanilla (default), T-11, mixed, T-10 Olive, T-10 Modern, MC6, Intruder, Intruder Blue AFF |
 
 Mixed assigns T-11 to slots 0, 2 and 6 and vanilla to the other passengers. Check actual bags before standing. If a selected JH main is unavailable the exercise can issue vanilla. A normal mission does not inherit this equipment logic. A respawning participant attempts to rejoin their assigned position. A busy seat is a failed boarding check.
@@ -46,10 +46,14 @@ Start with both lamps red. Ask one master to report ready and confirm both lamps
 
 ## Review a training flight
 
-1. Enable **Training evaluation** in the server’s Static Line options before the first pass. To avoid the exercise’s separate local diagnostic traces, set **Log body and view samples to RPT** to **Off** in the lobby.
+1. Enable **Training evaluation** in the server’s Static Line options before the first pass. Leave detailed RPT logging off. The review works without it.
 2. Join the pilot, left jumpmaster or right jumpmaster slot. These are mission slots. Taking over a vacant cabin station gives operational authority only.
-3. After the jump, use **Review training exits** on the wheel. Read up to four entries, newest first. Select it again to see earlier pages. A new result brings you back to the latest page.
+3. After the jump, use **Review training exits** on the wheel. Read up to three entries, newest first. Select it again for earlier pages. After the oldest page, the next selection returns to the newest. A new result brings you back to the latest page.
 4. Read the number for overall departure order, then the door, name, hook state and pack. **Gap** measures the time since the previous separation acknowledgement at that door. The first jumper on each side has no gap. Unnumbered entries include changed mains and interrupted exits.
-5. The wing class and time are the first canopy the server saw after acknowledgement. Network and polling delays affect this time. A manual opening can match the expected canopy. **Unconfirmed** means the observation ended without a visible canopy. Check the player’s account of the jump before drawing conclusions.
+5. **Canopy** gives the time from separation acknowledgement until the server saw a wing. **Wrong canopy** also shows the unexpected wing. Network and polling delays affect this time. A manual opening can match the expected canopy. **Canopy unconfirmed** means the observation ended without a visible canopy. Check the player’s account of the jump before drawing conclusions.
 
 This exercise keeps up to 64 recent entries for that aircraft. It does not produce a score or write a permanent review. Turn off evaluation to clear the sheet. Changes to the lobby’s separate diagnostic logging apply at the next mission start.
+
+### Reading the timing fields
+
+A left T-11 followed by a right vanilla jumper can show **First on side** for both. The next left jumper might show **Gap 4.21 s** and **Canopy 2.42 s**. The first number is the interval between the two left exits. The second is the server’s observation of this jumper’s canopy. Interrupted attempts have no invented exit time. Use the visual result and the jumper’s account to investigate a missing or unexpected wing.

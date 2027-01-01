@@ -1,3 +1,5 @@
+// Only an explicit lobby choice enables detailed RPT sampling. Independent of instructor review.
+SLT_trace = (["SLT_Samples",0] call BIS_fnc_getParamValue) == 1;
 // Exercise-only loadout. The addon never issues or swaps anyone's pack.
 SLT_main = {
     params ["_index","_choice"];
@@ -27,7 +29,7 @@ SLT_kit = {
         if (isClass (configFile >> "CfgPatches" >> "bocr_main")) then {[_u] call bocr_main_fnc_actionOnChest} else {[_u] call zade_boc_fnc_actionOnChest};
     };
     if (backpack _u == "") then {_u addBackpack _selected};
-    diag_log format ["[SLT] drill gear %1",[_index,_choice,_requested,_selected,backpack _u]];
+    if (SLT_trace) then {diag_log format ["[SLT] drill gear %1",[_index,_choice,_requested,_selected,backpack _u]]};
     if (backpack _u != _selected) then {systemChat "Training kit unavailable. Check the selected mods before standing."};
 };
 SLT_inventory = {
@@ -113,6 +115,39 @@ SLT_begin = {
         _a setVariable ["SLT_lesson",[SLT_course,0.1,[_a,-1,[]]] call CBA_fnc_addPerFrameHandler];
     };
 };
+// Present short labels for the training mains. Other classes use their own display name.
+SLT_itemName = {
+    params ["_class"];
+    switch (toLower _class) do {
+        case "": {"No main"};
+        case "b_parachute": {"Vanilla"};
+        case "j_e_j_backpack_t11": {"T-11"};
+        case "j_e_j_backpack_t10_old": {"T-10 Olive"};
+        case "j_e_j_backpack_t10_35": {"T-10 Modern"};
+        case "j_e_j_backpack_mc6": {"MC6"};
+        case "j_e_j_backpack_intruder": {"Intruder"};
+        case "j_e_j_backpack_intruder_blue_aff": {"Intruder Blue AFF"};
+        default {
+            private _label = getText (configFile >> "CfgVehicles" >> _class >> "displayName");
+            [_label,_class] select (_label == "")
+        };
+    }
+};
+SLT_attempt = {
+    params ["","_who","_side","_hook","_pack","_result","_order","_gap","_wing","_delay"];
+    private _outcome = ["Exiting","Awaiting canopy","Canopy matched","Wrong canopy","Interrupted","Main changed or unusable","Canopy unconfirmed"] select _result;
+    private _lines = [
+        format ["%1  %2  %3",["-",str _order] select (_order>0),["Left","Right"] select _side,_who],
+        format ["%1  |  %2  |  %3",[_pack] call SLT_itemName,["Free","Hooked"] select _hook,_outcome]
+    ];
+    if (_result == 3 && {_wing != ""}) then {_lines pushBack ("Observed "+([_wing] call SLT_itemName))};
+    if (_order > 0) then {
+        private _interval = ["First on side","Gap "+(_gap toFixed 2)+" s"] select (_gap >= 0);
+        if (_delay >= 0) then {_interval = _interval+"  |  Canopy "+(_delay toFixed 2)+" s"};
+        _lines pushBack _interval;
+    };
+    _lines
+};
 SLT_review = {
     params ["_target","_u"];
     if (_u != player || {vehicle _u != _target} || {!SLPO_evaluation}) exitWith {};
@@ -122,17 +157,16 @@ SLT_review = {
     if (_entries isEqualTo []) exitWith {hintSilent "No recorded attempts this flight."};
     private _cursor = _u getVariable ["SLT_page",[-1,0]];
     private _page = [0,_cursor # 1] select (_cursor # 0 == _revision);
-    private _pages = ceil (count _entries / 4);
-    private _end = (count _entries) - 4*_page;
-    private _lines = [format ["Flight review  %1/%2",_page+1,_pages],"Gap by door / canopy after separation","Server observations in seconds"];
-    for "_i" from (_end-1) to (0 max (_end-4)) step -1 do {
-        (_entries # _i) params ["","_who","_side","_hook","_pack","_result","_order","_gap","_wing","_delay"];
-        private _outcome = ["Exiting","Awaiting canopy","Canopy matched","Unexpected canopy","Interrupted","Main changed or unusable","Canopy unconfirmed"] select _result;
-        _lines pushBack format ["%1  %2  %3  %4",["-",str _order] select (_order>0),["Left","Right"] select _side,_who,["free","hooked"] select _hook];
-        _lines pushBack format ["%1  %2",["No main",_pack] select (_pack != ""),_outcome];
-        _lines pushBack format ["Gap %1  %2 %3",["-",_gap toFixed 2] select (_gap>=0),_wing,["",_delay toFixed 2] select (_delay>=0)];
+    private _pages = ceil (count _entries / 3);
+    private _end = (count _entries) - 3*_page;
+    private _lines = [format ["Flight review  %1/%2",_page+1,_pages],"Server estimates from separation"];
+    for "_i" from (_end-1) to (0 max (_end-3)) step -1 do {
+        _lines pushBack "";
+        _lines append ((_entries # _i) call SLT_attempt);
     };
-    if (_pages > 1) then {_lines pushBack "Select again for older entries."};
+    if (_pages > 1) then {
+        _lines pushBack (["Select again for older entries.","Select again for newest entries."] select (_page+1==_pages));
+    };
     hintSilent (_lines joinString toString [10]);
     _u setVariable ["SLT_page",[_revision,(_page+1) mod _pages]];
 };
@@ -166,17 +200,16 @@ if (isServer) then {
         [_a] call SLT_begin;
         sleep 2;
         if (alive _a && {speed _a > 100} && {driver _a == _auto}) then {
-            diag_log format ["[SLT] flight boot %1 %2 %3 %4",typeOf _a,speed _a,getPosASL _a,date];
+            if (SLT_trace) then {diag_log format ["[SLT] flight boot %1 %2 %3 %4",typeOf _a,speed _a,getPosASL _a,date]};
             if (isDedicated) then {diag_log "[A3TEST] PASS exercise aircraft and AI flight started"};
         } else {diag_log "[A3TEST] FAIL flight boot"};
-        private _log = ["SLT_Samples",1] call BIS_fnc_getParamValue;
         while {alive _a} do {
             [_a] call SLT_begin;
             private _pilot = missionNamespace getVariable ["SLT_1",objNull];
             if (!isNull _auto && {driver _a == _auto} && {!isPlayer _auto} && {isPlayer _pilot} && {alive _pilot} && {_pilot getVariable ["SLT_fly",false]}) then {
                 _a deleteVehicleCrew _auto;
             };
-            if (isDedicated && {_log == 1}) then {[_a,-1] call SLT_sample};
+            if (isDedicated && {SLT_trace}) then {[_a,-1] call SLT_sample};
             sleep 0.35;
         };
     };
@@ -185,7 +218,7 @@ if (!hasInterface) exitWith {};
 // Scheduled trace samples and rendered eyes have different clocks. Sample both.
 // Read the engine's menu flag. No mouse/key handlers, UI controls or menu overrides.
 SLT_drawDue = 0;
-if ((["SLT_Samples",1] call BIS_fnc_getParamValue) == 1) then {
+if (SLT_trace) then {
     addMissionEventHandler ["Draw3D",{
         if (diag_tickTime < SLT_drawDue || {isNull player}) exitWith {};
         SLT_drawDue = diag_tickTime + 0.25;
@@ -243,7 +276,7 @@ SLT_board = {
         if (!isNull _u) then {_u setVariable ["SLT_fly",false,true]};
     } else {
         [_u,_index] call SLT_kit;
-        _u setVariable ["SLT_before",[_u] call SLT_inventory];
+        if (SLT_trace) then {_u setVariable ["SLT_before",[_u] call SLT_inventory]};
         _u moveInCargo [_a,SLT_seats # _index];
     };
     private _state = "";
@@ -255,11 +288,11 @@ SLT_board = {
         false
     };
     if (!(call _current)) exitWith {};
-    diag_log format ["[SLT] boarding slot %1 seat %2 result %3 vehicle %4",_index,SLT_seats # _index,_state,typeOf vehicle _u];
+    if (SLT_trace) then {diag_log format ["[SLT] boarding slot %1 seat %2 result %3 vehicle %4",_index,SLT_seats # _index,_state,typeOf vehicle _u]};
     if (_state != "") then {
         // Restore native UI in this exercise only. No stored settings changes.
         showHUD [true,true,true,true,true,true,true,true,true,true,false];
-        diag_log format ["[SLT] hud %1 %2 %3 %4",shownHUD,[safeZoneX,safeZoneY,safeZoneW,safeZoneH],profileNamespace getVariable ["IGUI_GRID_MENU_X",0],localNamespace getVariable ["SLPO_visible",[]]];
+        if (SLT_trace) then {diag_log format ["[SLT] hud %1 %2 %3 %4",shownHUD,[safeZoneX,safeZoneY,safeZoneW,safeZoneH],profileNamespace getVariable ["IGUI_GRID_MENU_X",0],localNamespace getVariable ["SLPO_visible",[]]]};
         if (_state == "seat" && {([_u,_a,_index] call SLT_boardState) == "seat"}) then {
             private _first = switch _index do {
                 case 0: {"Scroll to Stand. The left station is just past the door on your right as you face the ramp."};
@@ -268,10 +301,9 @@ SLT_board = {
             };
             systemChat (_first+" Click the wheel to select. Avoid Eject.");
         };
-        diag_log format ["[SLT] assigned %1 %2 %3 kit %4",_index,SLT_seats # _index,backpack _u,_u getVariable ["SLT_before",[]]];
+        if (SLT_trace) then {diag_log format ["[SLT] assigned %1 %2 %3 kit %4",_index,SLT_seats # _index,backpack _u,_u getVariable ["SLT_before",[]]]};
         diag_log "[A3TEST] PASS exercise local boarding only";
     } else {diag_log "[A3TEST] FAIL exercise seat busy or aircraft unavailable"};
-    private _samples = ["SLT_Samples",1] call BIS_fnc_getParamValue;
     private _guide = _index != 1;
     private _wasFlying = false;
     private _reported = false;
@@ -298,25 +330,27 @@ SLT_board = {
                 systemChat format ["Scroll for Hook On. Look with the mouse. Walk toward your view or hold free look to walk relative to your body. Door on the %1 facing the ramp.",_side];
             };
         };
-        if (_samples == 1 && {alive _a} && {!_reported}) then {[_a,_index] call SLT_sample};
-        if (!_wasFlying && {vehicle _u isKindOf "ParachuteBase"}) then {
+        if (SLT_trace && {alive _a} && {!_reported}) then {[_a,_index] call SLT_sample};
+        if (SLT_trace && {!_wasFlying} && {vehicle _u isKindOf "ParachuteBase"}) then {
             _wasFlying = true;
-            if (_samples == 1) then {diag_log format ["[SLT] drill wing %1",[_index,typeOf vehicle _u,animationState _u,backpack _u]]};
+            diag_log format ["[SLT] drill wing %1",[_index,typeOf vehicle _u,animationState _u,backpack _u]];
         };
         if (_wasFlying && {vehicle _u == _u} && {isTouchingGround _u} && {!_reported}) then {
             private _after = [_u] call SLT_inventory;
             diag_log format ["[SLT] landed %1 gearEqual %2 worn %3 after %4",_index,_after isEqualTo (_u getVariable ["SLT_before",[]]),backpack _u,_after];
+            _u setVariable ["SLT_before",nil];
             _reported = true;
         };
         sleep 0.33;
     };
     if (!isNull _prior) then {_prior removeAction _review};
+    if (SLT_trace && {!isNull _u}) then {_u setVariable ["SLT_before",nil]};
 };
 [] spawn {
     waitUntil {sleep 0.2; !isNull player};
     private _id = [player] call SLT_index;
     player setVariable ["SLT_id",_id];
-    player createDiaryRecord ["Diary",["Exercise","The lobby parameter Training parachute chooses the main for this drill only. Vanilla is the default. Pilot slot takes over on joining. Otherwise AI flies north toward the airport. The two rearmost bench slots start as ordinary passengers. Stand and walk just past your door. Use the action menu at its aft frame to assume the vacant station. You face aft until you take a station. You turn toward the line on taking it and back toward the ramp when you relinquish it. Hooking on leaves your heading alone. Walk toward your view or use free look to move relative to your body. Check Jump on green in Addon Options. A hooked jumper on deliberate needs a new step if waiting when green appears. Immediate releases a waiting jumper as soon as the green door is clear. Manual uses Jump. Jumpmasters always choose Jump. Use voice for all calls. If the server enables training evaluation, the pilot and both jumpmaster slots can scroll to Review training exits. Select again for an older page. Times are approximate server observations. See PLAYER and TEST PLAN for binding defaults and the two-door drill. Respawns rejoin their assigned seat when vacant."]];
+    player createDiaryRecord ["Diary",["Exercise","The lobby parameter Training parachute chooses the main for this drill only. Vanilla is the default. Pilot slot takes over on joining. Otherwise AI flies north toward the airport. The two rearmost bench slots start as ordinary passengers. Stand and walk just past your door. Use the action menu at its aft frame to assume the vacant station. You face aft until you take a station. You turn toward the line on taking it and back toward the ramp when you relinquish it. Hooking on leaves your heading alone. Walk toward your view or use free look to move relative to your body. Check Jump on green in Addon Options. A hooked jumper on deliberate needs a new step if waiting when green appears. Immediate releases a waiting jumper as soon as the green door is clear. Manual uses Jump. Jumpmasters always choose Jump. Use voice for all calls. If the server enables training evaluation, the pilot and both jumpmaster slots can scroll to Review training exits. Select again to cycle through pages. Gap measures time between exits on one side. Canopy measures time from separation to the first observed canopy. Both are server estimates. Detailed diagnostic logging is off by default and independent of review. Respawns rejoin their assigned seat when vacant."]];
     [player,_id] spawn SLT_board;
     addMissionEventHandler ["EntityRespawned",{
         params ["_new","_old"];

@@ -2,6 +2,9 @@
 
 ## Unreleased · 0.6.0-work
 
+- The Altis drill now keeps detailed RPT diagnostics off by default. Choosing Off also skips loadout snapshots and HUD logging. The instructor sheet remains an independent server option.
+- Training reviews show three attempts per page, short main names, mismatched canopies and separate timings for spacing and canopy observation.
+
 - A hooked exit now checks the original pack before showing **Jump** and before requesting an automatic departure. Swapping to another pack of the same type also cancels the connection. The server retains its final check.
 - Added brief explanations for an occupied station, the wrong cable, a second hookup, a blocked lean, closing while leaning, a pending jump interval and a return to the aisle after a cancelled seat transfer.
 

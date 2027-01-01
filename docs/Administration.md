@@ -93,3 +93,7 @@ For the [Altis drill](Missions.md#review-a-training-flight), enable the option o
 ```sqf
 force SLPO_evaluation = true;
 ```
+
+### Exercise diagnostics
+
+The Altis lobby parameter `SLT_Samples` defaults to 0. Set it to 1 for a planned diagnostic run. This can log input axes, viewing direction, position, HUD state, equipment and landing details to local RPTs. Inform participants first. Restore 0 at the next start. Instructor review uses its own temporary register and needs no detailed logs. Existing server presets that explicitly select 1 will still turn tracing on.

@@ -22,10 +22,10 @@ class Params {
         default = 650;
     };
     class SLT_Samples {
-        title = "Log body and view samples to RPT";
+        title = "Write detailed movement, view and equipment data to RPT";
         values[] = {0,1};
         texts[] = {"Off","On"};
-        default = 1;
+        default = 0;
     };
     class SLT_Main {
         title = "Training parachute (JH options require JH Parachutes)";

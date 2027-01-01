@@ -49,7 +49,7 @@ With the same vanilla equipment and AI flight, measure the last attached and fir
 | dev.15 third person | Left | −0.076 m | +0.873 m | 3.067 m | 2.402 s |
 | dev.15 third person | Right | −0.209 m | +0.929 m | 2.693 m | 2.402 s |
 
-In separate right-side controls, a seated passenger saw a 16.82 m step 200 ms after observing the jumper leave. Direct native cargo departure without any standing support produced 16.80 m at 196 ms. Letting the game select the freefall animation produced 16.89 m at 193 ms. All used a scripted release position and inherited aircraft speed. The delay can occur without the custom support or explicit animation call. These are passenger measurements, separate from the jumper’s first frame and from physical clearance.
+In separate right-side controls, a seated passenger saw a 16.82 m step 200 ms after observing the jumper leave. Direct native cargo departure without any standing support produced 16.80 m at 196 ms. Letting the game select the freefall animation produced 16.89 m at 193 ms. All used a scripted release position and inherited aircraft speed. The delay can occur without the custom support or explicit animation call. A further control used native Eject at about 290 km/h from cargo 41, observed from 38, without adjusting position, velocity or animation. The observer saw a 16.62 m forward step at 201 ms as the animation changed to freefall. The same step appeared in simulated and rendered positions. These are passenger measurements, separate from the jumper’s first frame and from physical clearance.
 
 Each pair used the same camera setting on both doors. All six runs cleared the sampled geometry and opened once. The third-person camera moved upward and the first-person camera moved downward. **The seated observer still saw a delayed correction.** In the dev.13 first-person pair, the largest forward steps were 16.83 m and 16.92 m at 195 ms and 194 ms after the observer first saw separation. In the right-door trace, the remote jumper's world Y stayed unchanged at log precision for 87 ms while the plane covered 7.4 m. The owner moved continuously. Measure this independently of cabin walking. In the separate dev.15 mixed flight, the T-11 jumper saw a 16.84 m step in the vanilla jumper at 197 ms. The other view showed a 4.29 m step at 57 ms. Both observers were leaving the aircraft in this test.
 
@@ -181,6 +181,8 @@ Two local graphical clients on a dedicated server each made a fresh step from a 
 
 ## Instructor checks
 
+- Run the drill with **Write detailed movement, view and equipment data to RPT** off. Check that the mission still boards you. The new portion of the log should contain no `[SLT] view`, `trace`, `assigned`, `hud` or `landed` details. A short boarding receipt can still appear. Repeat in a private test with logging on and confirm the sampler returns. This switch has no effect on the addon’s separate debug option.
+
 - With **Training evaluation** off, confirm that nobody receives a sheet. Turn it on in the Altis drill. Inspect the two master slots and pilot, then an ordinary jumper. Only the first three should get the wheel action.
 - Follow a left T-11 with a right vanilla main and a second left jumper. Expect overall order 1, 2, 3 and a same-door gap on entry 3 alone. Check actual canopies separately. Compare observations with the opening command on each owner.
 - Replace the main after hookup, interrupt a committed exit, and exercise two pages. A late participant in an instructor slot should receive the current sheet. Disable the option and check that both data and action disappear.
@@ -188,7 +190,7 @@ Two local graphical clients on a dedicated server each made a fresh step from a 
 
 ## Contested native cargo
 
-On the ground, compare a passenger and aircraft owned by different peers. Log every actual entry as well as final occupancy. In separate runs with position 39 or 42 occupied, an ordinary native entry request still placed the passenger in position 1. A request disabling automatic reassignment could leave an empty target unused. Matching assignments on both owners did not guarantee entry. Keep the airborne warning. A human listen-host flight is also outstanding. Scripted host selection failed before gameplay, so those results cannot establish a gameplay failure on a normal host.
+On the ground, compare a passenger and aircraft owned by different peers. Log every actual entry as well as final occupancy. In separate runs with position 39 or 42 occupied, an ordinary native entry request still placed the passenger in position 1. A request disabling automatic reassignment could leave an empty target unused. Matching assignments on both owners did not guarantee entry. With position 3 taken and position 1 free, even locking 1 on the aircraft did not reliably prevent fallback into it. A graphical passenger and a separate headless control both reproduced this. Keep the airborne warning. A human listen-host flight is also outstanding. Scripted host selection failed before gameplay, so those results cannot establish a gameplay failure on a normal host.
 
 ## Harness, sound and full cabins
 
