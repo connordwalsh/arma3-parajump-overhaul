@@ -44,8 +44,11 @@ if (!_dispose && {diag_tickTime >= _due}) then {
 };
 for "_i" from (count _proxies - 1) to 0 step -1 do {
     (_proxies # _i) params ["_u","_item","_proxy","_origin","_stored","_replaced"];
+    // Null object references never compare equal. Use isNull to detect a
+    // parked provider item returning to an attachment.
     if (_dispose || {!alive _a} || {!alive _u} || {isNull _item} || {([_u] call SLPO_fnc_plane) != _a} ||
-        {_replaced} || {isObjectHidden _u} || {attachedTo _item != ([ _u,objNull ] select _stored)} || {!isObjectHidden _item}) then {
+        {_replaced} || {isObjectHidden _u} || {!isObjectHidden _item} ||
+        {if (_stored) then {!isNull attachedTo _item} else {attachedTo _item != _u}}) then {
         if (!_stored && {!isNull _item} && {isObjectHidden _item} && {isNull objectParent _u || {objectParent _u != _a}}) then {_item hideObject false};
         _proxy hideObject true;
         deleteVehicle _proxy;
