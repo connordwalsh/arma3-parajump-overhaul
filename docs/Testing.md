@@ -392,3 +392,18 @@ Use a fresh settings profile with **Optional drills** off. Sit in rear cargo 41 
 These are addon entries for the stated positions. The aircraft has its own menu. Scroll to the matching **Open Left Jump Door** or **Open Right Jump Door** and operate it. Verify the opposite door stays closed. After returning inside, choose the matching close action and check the red lamp. Repeat with a second player closing the door during a lean. Never reseat in flight.
 
 With only readiness enabled, check for **Report stick ready** and no inspection. Add checks and hand signals, choose the signal submenu, then disable those options. Check that the submenu disappears and that role and hook actions still work. Repeat on a joiner. The controlled animation tests do not establish that a human can select the aircraft's action in every view.
+
+## Working length at the aft stop
+
+On an isolated training flight set **Unstowed length (m)** to **1.05**, enable the line constraint and keep the lights red. Hook on before approaching the rear of the cabin. On each side, move aft and toward the centre until the snap stops and the strap reaches its limit. Push straight away from the end of the cable, then try moving across the pull. The first input should stop with idle feet. The second should let you follow the arc. Walk back under the cable and repeat with the normal 1.38 m setting.
+
+For a repeatable scripted comparison, use aircraft coordinates in metres. The aft stop is at Y −2.68. Begin at X −0.204534 on port or +0.204534 on starboard, Y −3.23. Apply three 45 ms radial steps and then test a tangent step from the same initial point. Compare both the accepted server point and the displayed body.
+
+| Check | Result in the development build |
+|---|---|
+| Radial push on each side | Less than 1 mm total drift, down from about 13 cm |
+| Tangent at a requested 47.87 mm | 47.79 mm along the tangent |
+| Sweep at minimum length | 1,584 headings and positions per side, no excess reach, step gain over 0.1% or repeat projection error over 0.1 mm |
+| Dedicated geometry comparison | 22,752 short-line samples met the limits. 9,216 comparisons at ordinary lengths, with the limit disabled or with the hook off, agreed with the previous solver. |
+
+The flights used scripted local players with a vanilla main on port and a T-11 on starboard. The geometry comparison ran separately on a dedicated server. A human crew should check movement with loaded chest packs on a banking aircraft.

@@ -2,6 +2,8 @@
 
 ## Unreleased · 0.6.0-work
 
+- At the aft end of a short static line, pushing directly against the line now stops the jumper. Walking along the limit no longer adds a sideways step. The default working length and the existing station and exit rules stay the same.
+
 - The default wheel now keeps voice-led operations simple. Optional drills group checks, hand signals, safety assistance and readiness. All four start off. Existing server preferences still apply.
 - Use the aircraft's own left and right door actions at the frame. The training flight names the appropriate door. SLPO offers its matching action only as a fallback.
 - Continuous body turning and body-relative walking move to the second phase. The historical plan remains available.

@@ -49,10 +49,22 @@ if (_hook >= 0 && {SLPO_limit}) then {
     private _sign = [-1,1] select _hook;
     private _offset = _sign * SLPO_cable;
     private _dz = SLPO_top - SLPO_deck - 1.37;
-    private _dy = (0 max (SLPO_aftStop - _y)) max (_y - SLPO_foreStop);
-    private _dx = sqrt (0 max (SLPO_reach^2 - _dz^2 - _dy^2));
-    _x = (_x max (_offset - _dx)) min (_offset + _dx);
+    private _stop = (_y max SLPO_aftStop) min SLPO_foreStop;
+    private _radius2 = 0 max (SLPO_reach^2 - _dz^2);
+    // Clamp the side of the aisle first. On a short line at the end stop,
+    // solving only for X can turn a straight pull into a faster sideways step.
+    // The nearest point on the circle removes radial motion and keeps the tangent.
     _x = _sign * (0.15 max (_x * _sign));
+    if ((_x-_offset)^2 + (_y-_stop)^2 > _radius2) then {
+        // Project the original request before clipping a component at the
+        // floor edge. A radial push at the intersection must also stay still.
+        private _dx = (_want # 0)-_offset;
+        private _dy = (_want # 1)-_stop;
+        private _scale = sqrt (_radius2 / (0.000001 max (_dx^2 + _dy^2)));
+        private _along = _stop + _dy*_scale;
+        _x = _sign * (0.15 max (((_offset + _dx*_scale)*_sign) min _wall));
+        _y = (_along max -3.32) min 8.84;
+    };
 };
 private _next = [_x,_y,SLPO_deck];
 if (_next isEqualTo _from) exitWith {_next};

@@ -228,3 +228,11 @@ A cancelled gesture needs a separate return path. Clearing to the generic empty 
 The USAF aircraft supplies the left and right jump-door controls. The aircraft profile caches each action's position and radius independently. At the station the addon compares the current deck point with the matching memory point in aircraft coordinates. A world-space test mixed frames at flight speed and made the duplicate fallback appear intermittently. Keep the server's role checks for addon requests. Read the physical door phase for lean, release and red-on-closure even when someone operates an aircraft action outside SLPO. Aircraft actions have their own permissions.
 
 Optional drills are independent. The wheel registers only enabled groups, with the original label and priority index for each entry. A setting change removes obsolete handles even if the passenger remains on the same support.
+
+## Movement at the cable end
+
+[The shared constraint function](../source/addons/core/functions/fn_constrain.sqf) runs on both the owner and the server. The snap follows the jumper along the cable until it reaches an end stop. The height difference already consumes part of the working length. For a line of length L with a vertical distance h from the pack connection, the squared horizontal reach is L² − h².
+
+When the proposed step would exceed that reach, project the original horizontal request back onto the circle about the stop. Scale both horizontal components together. Reapply the cabin bounds and keep the jumper on the connected side. A directly outward step then stays put, while a glancing step can still move along the arc. Solving only for the lateral component previously made some aft inputs move the jumper farther than the requested step.
+
+Retain the collision and occupancy checks after the projection. Reapplying the same constraint to the accepted point must reproduce it. Test the short end of the shared slider as well as the default, where the aisle often limits motion first.

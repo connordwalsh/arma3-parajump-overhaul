@@ -37,7 +37,7 @@ Under **Options → Controls → Configure Addons → Static Line**, check confl
 | Stations • Hold to lean (`SLPO_hold`) | Off | Local | Release the lean key to come inside. Off selects toggle. The native Lean outside action always stays braced until Return inside or another valid transition. |
 | Cabin • Walking speed (m/s) (`SLPO_pace`) | 0.55–1.85 m/s, 1.24 | Shared | Maximum deck-relative pace before weight adjustment. |
 | Cabin • Limit travel after hookup (`SLPO_limit`) | On | Shared | Restrict movement to the connected cable side and available length. |
-| Cabin • Unstowed length (m) (`SLPO_reach`) | 1.05–2.10 m, 1.38 | Shared | Effective pack-to-cable working span, including height. The rest remains stowed. |
+| Cabin • Unstowed length (m) (`SLPO_reach`) | 1.05–2.10 m, 1.38 | Shared | Effective pack-to-cable working span, including height. The rest remains stowed. At short settings the [aft travel check](Testing.md#working-length-at-the-aft-stop) can reach the line before the cabin boundary. |
 | Cabin • Hook range (m) (`SLPO_hookRange`) | 0.86–1.45 m, 1.13 | Shared | Distance from upper pack to cable for Hook On, capped by working span. |
 | Exit • Jump radius (m) (`SLPO_jumpRange`) | 0.31–0.92 m, 0.62 | Shared | Horizontal tolerance at the first position or the assigned aft station. |
 | Exit • Opening delay (s) (`SLPO_delay`) | 0.40–6 s, 2.40 | Shared | Time from confirmed physical separation to the native open action. Captured at commitment. |
