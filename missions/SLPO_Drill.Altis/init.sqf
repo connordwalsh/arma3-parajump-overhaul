@@ -68,6 +68,74 @@ SLT_sample = {
     } forEach SLT_slots;
     diag_log format ["[SLT] trace %1 %2 %3 %4 %5 %6 %7 %8 %9",serverTime,_role,diag_fps,getPosASL _a,velocity _a,[vectorDir _a,vectorUp _a],(_a getVariable ["SLPO_board",[]]) param [1,[false,false]],_view,_rows];
 };
+// Only the pilot and designated jumpmaster training slots receive the
+// current exercise sheet. Never send names or results to the whole lobby.
+SLT_course = {
+    params ["_state","_handler"];
+    _state params ["_a","_last","_sent"];
+    private _on = alive _a && {SLPO_evaluation};
+    if (_on) then {[_a,"poll"] call SLPO_fnc_evaluate};
+    private _recipients = [];
+    if (_on) then {
+        {
+            private _u = missionNamespace getVariable [_x,objNull];
+            if (alive _u && {isPlayer _u} && {local _u || {owner _u > 2}}) then {
+                _recipients pushBack [_u,owner _u];
+            };
+        } forEach ["SLT_0","SLT_1","SLT_4"];
+    };
+    {
+        _x params ["_u","_peer"];
+        if (!isNull _u && {_peer == owner _u} && {!(_x in _recipients)}) then {
+            _u setVariable ["SLT_sheet",nil,[false,_peer] select (!local _u)];
+        };
+    } forEach _sent;
+    if (!_on) exitWith {
+        [_a,"stop"] call SLPO_fnc_evaluate;
+        [_handler] call CBA_fnc_removePerFrameHandler;
+        _a setVariable ["SLT_lesson",nil];
+    };
+    if (_sent isNotEqualTo _recipients) then {_last = -1};
+    private _data = [_a,"read",[],_last] call SLPO_fnc_evaluate;
+    if (_data isNotEqualTo []) then {
+        {
+            _x params ["_u","_peer"];
+            _u setVariable ["SLT_sheet",_data,[false,_peer] select (!local _u)];
+        } forEach _recipients;
+        _state set [1,_data # 0];
+        _state set [2,_recipients];
+    };
+};
+SLT_begin = {
+    params ["_a"];
+    if (SLPO_evaluation && {isNil {_a getVariable "SLT_lesson"}}) then {
+        [_a,"start"] call SLPO_fnc_evaluate;
+        _a setVariable ["SLT_lesson",[SLT_course,0.1,[_a,-1,[]]] call CBA_fnc_addPerFrameHandler];
+    };
+};
+SLT_review = {
+    params ["_target","_u"];
+    if (_u != player || {vehicle _u != _target} || {!SLPO_evaluation}) exitWith {};
+    private _data = _u getVariable ["SLT_sheet",[]];
+    if (_data isEqualTo []) exitWith {};
+    _data params ["_revision","_entries"];
+    if (_entries isEqualTo []) exitWith {hintSilent "No recorded attempts this flight."};
+    private _cursor = _u getVariable ["SLT_page",[-1,0]];
+    private _page = [0,_cursor # 1] select (_cursor # 0 == _revision);
+    private _pages = ceil (count _entries / 4);
+    private _end = (count _entries) - 4*_page;
+    private _lines = [format ["Flight review  %1/%2",_page+1,_pages],"Gap by door / canopy after separation","Server observations in seconds"];
+    for "_i" from (_end-1) to (0 max (_end-4)) step -1 do {
+        (_entries # _i) params ["","_who","_side","_hook","_pack","_result","_order","_gap","_wing","_delay"];
+        private _outcome = ["Exiting","Awaiting canopy","Canopy matched","Unexpected canopy","Interrupted","Main changed or unusable","Canopy unconfirmed"] select _result;
+        _lines pushBack format ["%1  %2  %3  %4",["-",str _order] select (_order>0),["Left","Right"] select _side,_who,["free","hooked"] select _hook];
+        _lines pushBack format ["%1  %2",["No main",_pack] select (_pack != ""),_outcome];
+        _lines pushBack format ["Gap %1  %2 %3",["-",_gap toFixed 2] select (_gap>=0),_wing,["",_delay toFixed 2] select (_delay>=0)];
+    };
+    if (_pages > 1) then {_lines pushBack "Select again for older entries."};
+    hintSilent (_lines joinString toString [10]);
+    _u setVariable ["SLT_page",[_revision,(_page+1) mod _pages]];
+};
 if (isServer) then {
     [] spawn {
         waitUntil {time > 1};
@@ -95,6 +163,7 @@ if (isServer) then {
         private _mark = createMarker ["SLT_mark",[14550,16725,0]];
         _mark setMarkerType "mil_circle"; _mark setMarkerText "Airfield reference";
         SLT_air = _a; publicVariable "SLT_air";
+        [_a] call SLT_begin;
         sleep 2;
         if (alive _a && {speed _a > 100} && {driver _a == _auto}) then {
             diag_log format ["[SLT] flight boot %1 %2 %3 %4",typeOf _a,speed _a,getPosASL _a,date];
@@ -102,6 +171,7 @@ if (isServer) then {
         } else {diag_log "[A3TEST] FAIL flight boot"};
         private _log = ["SLT_Samples",1] call BIS_fnc_getParamValue;
         while {alive _a} do {
+            [_a] call SLT_begin;
             private _pilot = missionNamespace getVariable ["SLT_1",objNull];
             if (!isNull _auto && {driver _a == _auto} && {!isPlayer _auto} && {isPlayer _pilot} && {alive _pilot} && {_pilot getVariable ["SLT_fly",false]}) then {
                 _a deleteVehicleCrew _auto;
@@ -205,7 +275,20 @@ SLT_board = {
     private _guide = _index != 1;
     private _wasFlying = false;
     private _reported = false;
+    private _prior = objNull;
+    private _review = -1;
     while {alive _u && {player == _u}} do {
+        if (_index in [0,1,4]) then {
+            private _target = if (SLPO_evaluation && {alive _a} && {!isNil {_u getVariable "SLT_sheet"}}) then {vehicle _u} else {objNull};
+            if (_target != _prior) then {
+                if (!isNull _prior) then {_prior removeAction _review};
+                _prior = _target;
+                if (!isNull _target) then {
+                    _review = _target addAction ["Review training exits",SLT_review,nil,0,false,true,"",
+                        "_this == player && {vehicle _this == _target} && {SLPO_evaluation} && {!isNil {_this getVariable 'SLT_sheet'}}"];
+                };
+            };
+        };
         if (_guide && {((_u getVariable ["SLPO_trip",[]]) param [1,0]) == 1} && {(_u getVariable ["SLPO_local",[]]) param [7,false]}) then {
             _guide = false;
             private _side = ["right","left"] select (_index >= 4);
@@ -227,12 +310,13 @@ SLT_board = {
         };
         sleep 0.33;
     };
+    if (!isNull _prior) then {_prior removeAction _review};
 };
 [] spawn {
     waitUntil {sleep 0.2; !isNull player};
     private _id = [player] call SLT_index;
     player setVariable ["SLT_id",_id];
-    player createDiaryRecord ["Diary",["Exercise","The lobby parameter Training parachute chooses the main for this drill only. Vanilla is the default. Pilot slot takes over on joining. Otherwise AI flies north toward the airport. The two rearmost bench slots start as ordinary passengers. Stand and walk just past your door. Use the action menu at its aft frame to assume the vacant station. You face aft until you take a station. You turn toward the line on taking it and back toward the ramp when you relinquish it. Hooking on leaves your heading alone. Walk toward your view or use free look to move relative to your body. Check Jump on green in Addon Options. A hooked jumper on deliberate needs a new step if waiting when green appears. Immediate releases a waiting jumper as soon as the green door is clear. Manual uses Jump. Jumpmasters always choose Jump. Use voice for all calls. See PLAYER and TEST PLAN for binding defaults and the two-door drill. Respawns rejoin their assigned seat when vacant."]];
+    player createDiaryRecord ["Diary",["Exercise","The lobby parameter Training parachute chooses the main for this drill only. Vanilla is the default. Pilot slot takes over on joining. Otherwise AI flies north toward the airport. The two rearmost bench slots start as ordinary passengers. Stand and walk just past your door. Use the action menu at its aft frame to assume the vacant station. You face aft until you take a station. You turn toward the line on taking it and back toward the ramp when you relinquish it. Hooking on leaves your heading alone. Walk toward your view or use free look to move relative to your body. Check Jump on green in Addon Options. A hooked jumper on deliberate needs a new step if waiting when green appears. Immediate releases a waiting jumper as soon as the green door is clear. Manual uses Jump. Jumpmasters always choose Jump. Use voice for all calls. If the server enables training evaluation, the pilot and both jumpmaster slots can scroll to Review training exits. Select again for an older page. Times are approximate server observations. See PLAYER and TEST PLAN for binding defaults and the two-door drill. Respawns rejoin their assigned seat when vacant."]];
     [player,_id] spawn SLT_board;
     addMissionEventHandler ["EntityRespawned",{
         params ["_new","_old"];

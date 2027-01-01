@@ -2,6 +2,9 @@
 
 ## Unreleased · 0.6.0-work
 
+- Added an [opt-in training review](docs/Missions.md#review-a-training-flight) for the pilot and assigned jumpmaster slots. It tracks exit order, door intervals, main changes, interrupted commitments and observed canopies.
+- Kept a TFAR disconnect made while standing through a return to the same aircraft. Voice support remains experimental.
+
 - Added voluntary stick readiness, seven hand signals, short door and equipment checks, optional safety assistance and contextual feedback. Voice remains primary.
 - Added an optional passenger intercom experiment for ACRE2 and TFAR beta. It starts disabled. See the [provider limits and test](docs/Compatibility.md#passenger-intercom).
 - Updated the Altis briefing to explain each green-light policy. Corrected the settings list order in the language table.

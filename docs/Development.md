@@ -95,3 +95,21 @@ The aircraft board keeps two advisory flags, a single optional safety role and a
 The local inspection callback binds the initiator, aircraft, ticket and subject. After 0.85 seconds it checks the context again and reads the current state. An interruption invalidates the check. No additional inventory view or camera is created.
 
 The native upper-body signal plays on its owner immediately. An ordinary request carries a fixed numeric index, with no client-supplied state name. The server checks the current standing station and samples one cue per accepted change. A graphical observer consumes a new cue only on the matching ticket, from a standing pose, within a short freshness window. The first snapshot seeds its history. No queued remote call replays a completed order.
+
+
+## Instructor register
+
+The addon never enrolls aircraft on its own. Only the server may call `SLPO_fnc_evaluate`. The Altis mission demonstrates how to start an opt-in sheet, poll it and share updates only with crew slots. The ordinary jump authority never consumes the review. For another training scenario use this sequence in server code with the CBA option enabled.
+
+```sqf
+[_air, "start"] call SLPO_fnc_evaluate;
+// In a short server callback while training, roughly ten times a second
+[_air, "poll"] call SLPO_fnc_evaluate;
+private _update = [_air, "read", [], _lastRevision] call SLPO_fnc_evaluate;
+// Once, at the end of training, then remove the callback
+[_air, "stop"] call SLPO_fnc_evaluate;
+```
+
+Initialize `_lastRevision` to -1. An empty response means no change or no enrollment. A new response contains the revision and the bounded rows. Each row contains the trip ticket, name, zero-based side, hook state, pack, outcome, overall order, same-side gap, observed wing, delay and expected wing. Negative seconds mean unavailable. Outcome values 0 to 6 mean committed, separated, matching wing, unexpected wing, interrupted, changed main and unconfirmed, respectively. Main replacement before exit can be reported even without a later commitment. Rejected input without a trip produces no row.
+
+The owner still schedules deployment from physical separation. This independent register measures from the acknowledgement on the server to the first observed canopy parent. A pending observation ends on replacement, loss of ownership, another trip, landing or four seconds beyond the configured delay. Keep names within the exercise. Send only changed rows or snapshots to explicitly assigned instructors and clear recipient state at the end of the session.

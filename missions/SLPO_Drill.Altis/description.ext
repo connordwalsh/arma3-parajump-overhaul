@@ -1,5 +1,5 @@
 onLoadName = "Static Line | Altis corridor | SLPO-0.6.0-work";
-onLoadMission = "Load up. Use the airport as your visual reference. All calls and exits are manual.";
+onLoadMission = "Use voice for commands. Check Jump on green before approaching either door. Jumpmasters always initiate their own exits.";
 author = "Static-Line project";
 class Header {gameType = COOP; minPlayers = 1; maxPlayers = 9;};
 disabledAI = 1;

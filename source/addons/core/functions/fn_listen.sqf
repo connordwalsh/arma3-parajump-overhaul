@@ -12,11 +12,32 @@ private _own = if (_standing) then {_here getVariable ["SLPO_link",[]]} else {[]
 if (_standing && {(_own param [1,objNull]) != _listener || {(_own param [0,objNull]) != _air}}) then {_valid = false};
 if (localNamespace getVariable ["SLPO_tfar",false]) exitWith {
     private _previous = localNamespace getVariable ["SLPO_tfarPlace",objNull];
+    // The unit has no native parent during the seat handoff. Preserve this
+    // exact support for a possible rollback, never a lost life or another trip.
+    if (!isNull _previous && {isNull _here} && {alive _listener} && {local _listener} && {
+        private _return = _listener getVariable ["SLPO_trip",[]];
+        (_return param [1,0]) == 4 && {alive (_return # 0)} &&
+        {((_return param [11,[]]) param [2,objNull]) == _previous}
+    }) exitWith {};
+    if (_valid && {_standing} && {count _own == 4}) then {
+        private _key = "TFAR_IntercomSlot_"+netId _listener;
+        private _slot = _here getVariable [_key,_own # 3];
+        // Copy a deliberate channel choice once, while membership is certain.
+        // If the mission changed the corresponding native slot, it takes priority.
+        private _prior = _here getVariable ["SLPO_tfarLast",_own # 3];
+        if (_slot isEqualType 0 && {_slot != _prior} && {finite _slot}) then {
+            if (([_air,_listener] call TFAR_fnc_getIntercomChannel) == _prior) then {
+                _air setVariable [_key,_slot,true];
+                _here setVariable ["SLPO_tfarLast",_slot];
+            };
+        };
+    };
     if (!isNull _previous && {_previous != _here || {!_valid}}) then {
         private _link = _previous getVariable ["SLPO_link",[]];
         if (count _link == 4 && {local (_link # 1)} && {objectParent (_link # 1) != _previous || {!alive (_link # 0)} || {!alive (_link # 1)}}) then {
             _link params ["_plane","_owner","","_old"];
             private _key = "TFAR_IntercomSlot_"+netId _owner;
+            _old = _previous getVariable ["SLPO_tfarLast",_old];
             private _last = _previous getVariable [_key,_old];
             // A selection made while standing belongs to the same unit only.
             // Do not replace an intervening change on the native aircraft.
@@ -24,6 +45,7 @@ if (localNamespace getVariable ["SLPO_tfar",false]) exitWith {
                 {_last != _old} && {([_plane,_owner] call TFAR_fnc_getIntercomChannel) == _old}) then {
                 _plane setVariable [_key,_last,true];
             };
+            _previous setVariable ["SLPO_tfarLast",nil];
             _previous setVariable [_key,nil,true];
             _previous setVariable ["TFAR_vehicleIDOverride",nil,true];
             _previous setVariable ["SLPO_link",nil,true];

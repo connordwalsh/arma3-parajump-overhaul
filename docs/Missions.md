@@ -42,3 +42,14 @@ For a restricted remote execution policy use the [server entry](Administration.m
 ### Crew calls
 
 Start with both lamps red. Ask one master to report ready and confirm both lamps remain red. Have the other inspect the door and read back both sides. Withdraw readiness and repeat with coordinated lights. If the safety role is enabled, try declining a hook offer before accepting a fresh one. The instructor should check the actual line and equipment before release.
+
+
+## Review a training flight
+
+1. Enable **Training evaluation** in the server’s Static Line options before the first pass. To avoid the exercise’s separate local diagnostic traces, set **Log body and view samples to RPT** to **Off** in the lobby.
+2. Join the pilot, left jumpmaster or right jumpmaster slot. These are mission slots. Taking over a vacant cabin station gives operational authority only.
+3. After the jump, use **Review training exits** on the wheel. Read up to four entries, newest first. Select it again to see earlier pages. A new result brings you back to the latest page.
+4. Read the number for overall departure order, then the door, name, hook state and pack. **Gap** measures the time since the previous separation acknowledgement at that door. The first jumper on each side has no gap. Unnumbered entries include changed mains and interrupted exits.
+5. The wing class and time are the first canopy the server saw after acknowledgement. Network and polling delays affect this time. A manual opening can match the expected canopy. **Unconfirmed** means the observation ended without a visible canopy. Check the player’s account of the jump before drawing conclusions.
+
+This exercise keeps up to 64 recent entries for that aircraft. It does not produce a score or write a permanent review. Turn off evaluation to clear the sheet. Changes to the lobby’s separate diagnostic logging apply at the next mission start.

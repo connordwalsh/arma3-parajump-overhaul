@@ -59,3 +59,8 @@ All five items are active. [Measured results](docs/Testing.md#reliability-previe
 | 23 | Clear the opening in unit kit | Pack offsets, brace and exit motion | Chest bags, weapons, helmets, reserves and varied mains clear both frames and remain accounted for after landing. |
 | 24 | Keep a full aircraft responsive | Movement, animation, webbing and network profiles | Compare baseline and loaded frame-time distributions, bandwidth and handler counts on real clients. No accumulating cost or lost motion accuracy. |
 | 25 | Complete a human multiplayer acceptance flight | All prior gates and realistic network conditions | Two human masters run repeated loaded passes with mixed mains, changing lights and successive exits. Record every participant's clearance, canopy, inventory, timing and recovery. |
+
+
+### Instructor review in development
+
+The Altis drill now includes an optional, temporary exit review. It shares results with selected mission slots, with no compulsory score. Verify instructor and ordinary participant views, interrupted exits, repeated operations and the effects of real network delay during a human flight.

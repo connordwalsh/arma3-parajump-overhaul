@@ -33,6 +33,7 @@ if (_row isNotEqualTo []) then {
     private _ask = _b # 11;
     if (_ask isNotEqualTo [] && {_u in [_ask # 0,_ask # 1]}) then {_b set [11,[]]};
     if (_forget) then {
+        if (SLPO_evaluation && {_row # 1 == 3}) then {[_a,"interrupt",_row] call SLPO_fnc_evaluate};
         if ((_row # 1) == 3 && {_row # 8 >= 0} && {((_locks # (_row # 8)) # 1) == -2}) then {
             _locks set [_row # 8,[0,-1]];
         };

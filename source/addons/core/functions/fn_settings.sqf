@@ -28,6 +28,7 @@ private _title = localize "STR_SLPO_TITLE";
 ["SLPO_detail","LIST",[localize "STR_SLPO_OPT_DETAIL",localize "STR_SLPO_HELP_DETAIL"],[_title,localize "STR_SLPO_CAT_PRESENTATION"],[[4,5,6],["Low","Standard","High"],1],0] call CBA_fnc_addSetting;
 ["SLPO_feedback","CHECKBOX",[localize "STR_SLPO_OPT_FEEDBACK",localize "STR_SLPO_HELP_FEEDBACK"],[_title,localize "STR_SLPO_CAT_PRESENTATION"],true,0] call CBA_fnc_addSetting;
 ["SLPO_viewWalk","CHECKBOX",[localize "STR_SLPO_OPT_VIEWWALK",localize "STR_SLPO_HELP_VIEWWALK"],[_title,localize "STR_SLPO_CAT_CABIN"],true,0] call CBA_fnc_addSetting;
+["SLPO_evaluation","CHECKBOX",[localize "STR_SLPO_OPT_EVALUATION",localize "STR_SLPO_HELP_EVALUATION"],[_title,localize "STR_SLPO_CAT_DIAGNOSTICS"],false,1] call CBA_fnc_addSetting;
 ["SLPO_debug","CHECKBOX",[localize "STR_SLPO_OPT_DEBUG",localize "STR_SLPO_HELP_DEBUG"],[_title,localize "STR_SLPO_CAT_DIAGNOSTICS"],false,0] call CBA_fnc_addSetting;
 if (!hasInterface) exitWith {};
 private _mod = [true,true,false];

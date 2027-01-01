@@ -12,6 +12,8 @@ Run a two-door jump from a moving USAF C-130J. Walk the aisle, clip onto the ove
 
 **Running a stick?** Use the [jumpmaster checks and signals](docs/Jumpmaster.md#checks-and-hand-signals) and the [optional safety assistant](docs/Player.md#assistance-on-red). Readiness is advisory. Each jumper keeps control over changes to their own hook.
 
+**Running a training flight?** Enable [instructor review](docs/Missions.md#review-a-training-flight) to check order, door intervals and actual canopy observations in the Altis drill. It starts off.
+
 **Testing voice mods?** [Passenger intercom](docs/Compatibility.md#passenger-intercom) is an opt-in experiment. Use a separate flight for each provider. The versioned stable source remains [v0.5.0](https://github.com/connordwalsh/arma3-parajump-overhaul/tree/v0.5.0).
 
 ## Using an existing mission

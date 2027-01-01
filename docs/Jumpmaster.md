@@ -60,3 +60,8 @@ Red stops new automatic departures. Use voice as well. Already committed jumpers
 | Stop | Freeze |
 
 These are native Arma approximations. Brief the cues together and keep voice primary. A gesture sends no order, changes no authorization and starts no exit. Give a red light as well as a Stop call when halting a release.
+
+
+## Debrief a stick
+
+In the optional Altis exercise the two designated master slots and pilot can [review training exits](Missions.md#review-a-training-flight) if the server enables evaluation. Compare order and gaps within each line. Ask about unconfirmed openings and pack changes over voice. A recorded canopy alone cannot tell you who commanded the opening.

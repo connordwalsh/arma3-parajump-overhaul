@@ -172,6 +172,7 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
             };
             private _update = false;
             if (_stage in [1,2] && {_hook >= 0} && {unitBackpack _u != _object || {!([_u,_bag] call SLPO_fnc_usable)}}) then {
+                if (SLPO_evaluation) then {[_a,"changed",_r] call SLPO_fnc_evaluate};
                 _r set [4,-1]; _r set [5,""]; _r set [13,objNull]; _update = true;
             };
             if (_stage == 2 && {[_a,_side] call SLPO_fnc_phase != 1}) then {

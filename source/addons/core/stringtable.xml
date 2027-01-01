@@ -145,6 +145,10 @@
             <Original>Segment count for the moving strap.</Original>
             <English>Segment count for the moving strap.</English>
         </Key>
+        <Key ID="STR_SLPO_HELP_EVALUATION">
+            <Original>Let enrolled training aircraft keep a temporary list of attempts, door intervals and observed canopies. The Altis exercise lets the pilot and both jumpmaster slots review these by scroll wheel.</Original>
+            <English>Let enrolled training aircraft keep a temporary list of attempts, door intervals and observed canopies. The Altis exercise lets the pilot and both jumpmaster slots review these by scroll wheel.</English>
+        </Key>
         <Key ID="STR_SLPO_HELP_FEEDBACK">
             <Original>Show feedback for explicit attempts and crew events.</Original>
             <English>Show feedback for explicit attempts and crew events.</English>
@@ -360,6 +364,10 @@
         <Key ID="STR_SLPO_OPT_DETAIL">
             <Original>Webbing detail</Original>
             <English>Webbing detail</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_EVALUATION">
+            <Original>Training evaluation</Original>
+            <English>Training evaluation</English>
         </Key>
         <Key ID="STR_SLPO_OPT_FEEDBACK">
             <Original>Show feedback</Original>

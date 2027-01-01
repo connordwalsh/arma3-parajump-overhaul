@@ -77,3 +77,16 @@ force SLPO_closeRed = true;
 ```
 
 The spacing period begins when the previous ordinary jumper confirms separation. It adds to the exit animation. Zero removes only this extra wait. The master can still call red or leave manually once clear.
+
+
+## Training evaluation
+
+| CBA setting | Scope | Default | Effect |
+|---|---|---|---|
+| Training evaluation (`SLPO_evaluation`) | Shared, Diagnostics | Off | Permit explicitly enrolled exercise aircraft to keep a temporary exit register. |
+
+For the [Altis drill](Missions.md#review-a-training-flight), enable the option on the server before the exercise. The pilot and two designated jumpmaster slots can request the review. Disabling it clears the sheet. Ordinary missions do not enroll aircraft automatically.
+
+```sqf
+force SLPO_evaluation = true;
+```

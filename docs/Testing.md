@@ -177,3 +177,15 @@ Two local graphical clients on a dedicated server each made a fresh step from a 
 4. Use the seven voluntary signals from a stationary station. Check both arms and the slung rifle on another graphical client. Interrupt one by walking. A late observer must see no completed signal replay. Record the host, observer, aircraft and equipment separately.
 
 **Current scope of evidence.** A stationary dedicated test used two local graphical clients with scripted actions and a headless peer. The owner and standing observer each showed all seven native gestures and measured hand movement. Separate controls without the observer correction showed zero on the observer. Captured views showed no rifle raised during the corrected signals. This does not establish seated visibility, recognition under real network delay, or human interpretation of the cues. A separate airborne drill used five scripted passengers to check advisory status, recipient choice, distance, stale replies and interruption. It used a simulated incapacitation flag. Continue testing with actual ACE treatment, equipment changes and distinct human players.
+
+
+## Instructor checks
+
+- With **Training evaluation** off, confirm that nobody receives a sheet. Turn it on in the Altis drill. Inspect the two master slots and pilot, then an ordinary jumper. Only the first three should get the wheel action.
+- Follow a left T-11 with a right vanilla main and a second left jumper. Expect overall order 1, 2, 3 and a same-door gap on entry 3 alone. Check actual canopies separately. Compare observations with the opening command on each owner.
+- Replace the main after hookup, interrupt a committed exit, and exercise two pages. A late participant in an instructor slot should receive the current sheet. Disable the option and check that both data and action disappear.
+- A local test using scripted characters observed three correct wings on a dedicated server. A solo control exposed a missing offline slot because the local owner ID was zero. Rechecking local ownership restored the report and exercised two pages. This does not establish human readability.
+
+## Contested native cargo
+
+On the ground, compare a passenger and aircraft owned by different peers. Log every actual entry as well as final occupancy. In separate runs with position 39 or 42 occupied, an ordinary native entry request still placed the passenger in position 1. A request disabling automatic reassignment could leave an empty target unused. Matching assignments on both owners did not guarantee entry. Keep the airborne warning. A human listen-host flight is also outstanding. Scripted host selection failed before gameplay, so those results cannot establish a gameplay failure on a normal host.

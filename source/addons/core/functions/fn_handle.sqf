@@ -45,6 +45,7 @@ if (_op == "confirmSeat") exitWith {
 if (_op in ["released","abort","seated","resumeStand"]) exitWith {
     if (_idx < 0) exitWith {};
     if (_op == "abort" || {_op == "released" && {_stage == 3}}) then {
+        if (SLPO_evaluation && {_op == "released"}) then {[_a,"release",_r] call SLPO_fnc_evaluate};
         if (_op == "released" && {_r param [20,false]} && {SLPO_jumpInterval > 0}) then {
             // Start only on confirmed physical separation. Jumpmasters and
             // the opposite door remain usable during the ordinary-jumper gap.
@@ -254,3 +255,6 @@ switch _op do {
     };
 };
 [_f,[_r,[]] select (!_publishRow),_remove] call SLPO_fnc_publish;
+if (SLPO_evaluation && {_op in ["auto","jump"]} && {_r # 1 == 3}) then {
+    [_a,"commit",_r] call SLPO_fnc_evaluate;
+};
