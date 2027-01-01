@@ -30,7 +30,11 @@ _u setVariable ["SLPO_check",_check];
         {isPlayer _other == _human} && {(_r param [6,-1]) == _ticket} &&
         {((_b # 0) find _u) == _role} && {[_u] call SLPO_fnc_plane == _a} &&
         {((_other getVariable ["SLPO_trip",[]]) param [6,-1]) == _peerKey} &&
-        {_op == "inspectDoor" || {unitBackpack _other == _main && {_hadPack == (!isNull _main)}}} &&
+        // Two empty slots compare unequal with ==. Keep the original presence
+        // flag too, since deleting a worn pack can invalidate its saved handle.
+        {_op == "inspectDoor" || {
+            if (_hadPack) then {!isNull _main && {unitBackpack _other == _main}} else {isNull unitBackpack _other}
+        }} &&
         {[_u,_a,_op,_b,_r,_other] call SLPO_fnc_allowed};
     if (_ok && {CBA_missionTime < _due}) exitWith {};
     [_handle] call CBA_fnc_removePerFrameHandler;
@@ -53,10 +57,14 @@ _u setVariable ["SLPO_check",_check];
     private _line = _trip # 4;
     private _linked = _line >= 0;
     private _intact = !_linked || {unitBackpack _other == _trip # 10};
-    private _pack = if (!_intact) then {localize "STR_SLPO_KIT_CHANGED"} else {
-        if ([_other] call SLPO_fnc_usable) then {
+    // The named jumper may be someone else. Only identify supported mains.
+    private _pack = switch (true) do {
+        case (!_intact): {localize "STR_SLPO_REPORT_CHANGED"};
+        case (isNull unitBackpack _other): {localize "STR_SLPO_REPORT_NONE"};
+        case ([_other] call SLPO_fnc_usable): {
             getText (configFile >> "CfgVehicles" >> backpack _other >> "displayName")
-        } else {localize "STR_SLPO_NO_MAIN"}
+        };
+        default {localize "STR_SLPO_REPORT_UNSUPPORTED"};
     };
     private _state = [localize "STR_SLPO_FREE",localize "STR_SLPO_PORT",localize "STR_SLPO_STARBOARD"] # (_line+1);
     hintSilent format [localize "STR_SLPO_KIT_REPORT",name _other,_pack,_state,endl];

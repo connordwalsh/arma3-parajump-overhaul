@@ -249,3 +249,9 @@ A controlled 960 × 540 camera comparison placed the upper and lower lens centre
 1. Enable safety assistance on a private server with two players. Stand near one another on the same side under red. Give the recipient a main before standing. Have the other player volunteer and offer help. Only the recipient should see the reply actions.
 2. Decline once. Take a second offer, remove the main and equip another of the same type before answering. Check both players’ menus and the visible line. The old offer should disappear. No line should attach. Repeat with a different supported main. Use a controlled equipment change in the test mission if necessary.
 3. With the replacement in place, ask for help again. Accept and check the connection on both screens. Repeat to disconnect. End safety duty and verify the normal jumper actions return. Recheck the same sequence with no parachute addon loaded.
+
+### Distinguish an empty slot from an interrupted inspection
+
+1. With inspections enabled, put a jumper within 1.65 m of a jumpmaster on the same side. Have the jumper leave the backpack slot empty. Use **Check my main and line** and **Check nearest jumper**. Both should name the same jumper, show **None equipped** and give the actual line status.
+2. Repeat with an ordinary kitbag on the back. Both reports should say **Unsupported pack** without revealing the kitbag’s contents. Equip a supported main and repeat. Both reports should give its display name.
+3. During separate checks, add a pack, remove a pack and exchange two packs of the same model. No old result should arrive. Check again, hook on, then verify the line side. Verify a chest-mounted kitbag alone never counts as the main.

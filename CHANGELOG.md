@@ -2,6 +2,8 @@
 
 ## Unreleased · 0.6.0-work
 
+- Equipment checks now report an empty back. They distinguish a missing main from an unsupported pack without identifying unrelated gear. Adding, removing or replacing a pack during a check still cancels it.
+
 - An optional safety assistant’s offer now applies only to the jumper, main and side selected when help was requested. Changing packs, even for another of the same type, requires a new offer. Use matching builds on the server and all clients.
 
 - The stride now follows partial movement and sliding along a bench. This changes the walking animation on the player and observers. It leaves speed limits, turning and stopping positions alone. Use matching server and client builds.

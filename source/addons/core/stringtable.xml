@@ -513,6 +513,18 @@
             <Original>Red light. Wait for green.</Original>
             <English>Red light. Wait for green.</English>
         </Key>
+        <Key ID="STR_SLPO_REPORT_CHANGED">
+            <Original>Pack changed since hookup</Original>
+            <English>Pack changed since hookup</English>
+        </Key>
+        <Key ID="STR_SLPO_REPORT_NONE">
+            <Original>None equipped</Original>
+            <English>None equipped</English>
+        </Key>
+        <Key ID="STR_SLPO_REPORT_UNSUPPORTED">
+            <Original>Unsupported pack</Original>
+            <English>Unsupported pack</English>
+        </Key>
         <Key ID="STR_SLPO_RIGHT">
             <Original>Assume right jumpmaster</Original>
             <English>Assume right jumpmaster</English>
