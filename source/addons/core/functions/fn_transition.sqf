@@ -64,10 +64,11 @@ private _here = _a worldToModel ASLToAGL getPosASL _place;
 private _pending = ((_u getVariable ["SLPO_transfer",[]]) param [0,-1]) == _ticket;
 if (_dir * (_here # 0) < 2.47 && {_age < _total+0.12} && {alive _a}) exitWith {_local set [7,false]};
 if (!_pending && {([_u] call SLPO_fnc_plane) != _a || {_dir * (_here # 0) < 2.47} || {!alive _a}}) exitWith {["abort",[],_u] call SLPO_fnc_send};
-// On remote aircraft the last simulated pivot can lead the rendered foot.
+// Even an aircraft piloted on this machine can draw behind its simulation.
+// Check the last rendered foot for the actual player on either owner.
 // Use only the existing clearance window, never hold an unparented actor.
 private _out = SLPO_exitX;
-if (!_pending && {hasInterface} && {_u == player} && {!local _a}) then {
+if (!_pending && {hasInterface} && {_u == player}) then {
     private _seen = _a worldToModelVisual (_u modelToWorldVisual [0,0,0]);
     _out = _dir * (_seen # 0);
 };
@@ -78,11 +79,11 @@ private _speed = (velocity _a) vectorAdd (_a vectorModelToWorld [_dir*4.1,0,-1.9
 private _status = [_u,_ticket,_place,objNull,-1] call SLPO_fnc_transfer;
 if (_status == 0) exitWith {_local set [7,false]};
 if (_status == -1) exitWith {["abort",[],_u] call SLPO_fnc_send};
-// A remote aircraft can be rendered well behind its simulation transform.
+// A local or remote aircraft can draw well behind its simulation transform.
 // Keep the owner beside the rendered door when the support leaves cargo.
 // Use the real simulation frame to bound the candidate. Fall back on a turn,
 // an exceptional time gap or an obstruction. Never move or accelerate the plane.
-if (hasInterface && {_u == player} && {!local _a} && {alive _a}) then {
+if (hasInterface && {_u == player} && {alive _a}) then {
     private _draw = _a modelToWorldVisualWorld _end;
     private _check = _a worldToModel ASLToAGL _draw;
     private _diff = _check vectorDiff _end;

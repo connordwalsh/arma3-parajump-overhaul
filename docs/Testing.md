@@ -255,3 +255,10 @@ A controlled 960 × 540 camera comparison placed the upper and lower lens centre
 1. With inspections enabled, put a jumper within 1.65 m of a jumpmaster on the same side. Have the jumper leave the backpack slot empty. Use **Check my main and line** and **Check nearest jumper**. Both should name the same jumper, show **None equipped** and give the actual line status.
 2. Repeat with an ordinary kitbag on the back. Both reports should say **Unsupported pack** without revealing the kitbag’s contents. Equip a supported main and repeat. Both reports should give its display name.
 3. During separate checks, add a pack, remove a pack and exchange two packs of the same model. No old result should arrive. Check again, hook on, then verify the line side. Verify a chest-mounted kitbag alone never counts as the main.
+
+### Compare an aircraft on the jumper’s machine and one on another client
+
+1. Fly the same course with an AI pilot and a vanilla main in the solo drill. Repeat with a dedicated server running the pilot. Confirm which machine owns the aircraft at the instant of release. Match equipment, speed, weather, camera and controls on the two doors.
+2. In the moving aircraft's coordinate frame, compare the last attached draw, first detached draw and next draw. Measure the simulation position, drawn body origin, head, camera and aircraft separately. Report the forward and vertical changes and the elapsed milliseconds. The freefall pose can finish blending after the first free frame.
+3. Test for an aircraft hit across the simulated clearance path at 0.18, 0.95 and 1.55 m above the model origin. Check the parent, health, outward velocity, actual canopy and command count. A successful opening alone cannot rule out an obstruction.
+4. Repeat in third person and with a seated observer. Continue the observer trace for at least half a second after separation. Keep any delayed jump in that view separate from the departing player's first two frames.
