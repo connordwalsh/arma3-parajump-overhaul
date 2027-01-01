@@ -1,6 +1,11 @@
 call SLPO_fnc_profile;
 call SLPO_fnc_mains;
 private _title = localize "STR_SLPO_TITLE";
+["SLPO_gestures","CHECKBOX",[localize "STR_SLPO_OPT_GESTURES",localize "STR_SLPO_HELP_GESTURES"],[_title,localize "STR_SLPO_CAT_STATIONS"],true,1] call CBA_fnc_addSetting;
+["SLPO_readiness","CHECKBOX",[localize "STR_SLPO_OPT_READINESS",localize "STR_SLPO_HELP_READINESS"],[_title,localize "STR_SLPO_CAT_STATIONS"],true,1] call CBA_fnc_addSetting;
+["SLPO_safety","CHECKBOX",[localize "STR_SLPO_OPT_SAFETY",localize "STR_SLPO_HELP_SAFETY"],[_title,localize "STR_SLPO_CAT_STATIONS"],false,1] call CBA_fnc_addSetting;
+["SLPO_checks","CHECKBOX",[localize "STR_SLPO_OPT_CHECKS",localize "STR_SLPO_HELP_CHECKS"],[_title,localize "STR_SLPO_CAT_STATIONS"],true,1] call CBA_fnc_addSetting;
+["SLPO_context","CHECKBOX",[localize "STR_SLPO_OPT_CONTEXT",localize "STR_SLPO_HELP_CONTEXT"],[_title,localize "STR_SLPO_CAT_PRESENTATION"],true,0] call CBA_fnc_addSetting;
 ["SLPO_intercom","CHECKBOX",[localize "STR_SLPO_OPT_INTERCOM",localize "STR_SLPO_HELP_INTERCOM"],[_title,localize "STR_SLPO_CAT_CABIN"],false,1] call CBA_fnc_addSetting;
 ["SLPO_mode","LIST",[localize "STR_SLPO_OPT_MODE",localize "STR_SLPO_HELP_MODE"],[_title,localize "STR_SLPO_CAT_SIGNALS"],[[0,1,2],["Independent","Synchronized","Coordinated"],0],1] call CBA_fnc_addSetting;
 ["SLPO_strict","CHECKBOX",[localize "STR_SLPO_OPT_STRICT",localize "STR_SLPO_HELP_STRICT"],[_title,localize "STR_SLPO_CAT_SIGNALS"],false,1] call CBA_fnc_addSetting;

@@ -9,6 +9,7 @@ if (SLPO_autoJump == 2 || {_side < 0} || {_r # 12 >= 0} || {_r # 1 != 1} ||
 };
 private _air = _r # 0;
 private _board = _air getVariable ["SLPO_board",SLPO_blank];
+if (_board # 10 == _u) exitWith {_u setVariable ["SLPO_intent",nil]};
 private _epoch = (_board # 8) # _side;
 private _go = (_board # 1) # _side;
 private _mark = SLPO_first # _side;

@@ -3,8 +3,8 @@ params ["_u","_a","_op","_board","_r"];
 if (!alive _u || {!alive _a} || {lifeState _u in ["INCAPACITATED","DEAD"]} || {_u getVariable ["ACE_isUnconscious",false]}) exitWith {false};
 _board params ["_roles","_lamps","_ready","_rev","_mode","_busy"];
 private _role = _roles find _u;
-private _seat = [_u,_a] call SLPO_fnc_seat;
 private _stage = _r param [1,0];
+private _seat = if (_stage == 0 && {_op in ["stand","red"]}) then {[_u,_a] call SLPO_fnc_seat} else {-1};
 private _p = _r param [2,[0,0,0]];
 private _hook = _r param [4,-1];
 private _side = parseNumber ((_p # 0)>0);
@@ -26,6 +26,34 @@ private _claim = {
 };
 private _phase = if (_role >= 0) then {[_a,_role] call SLPO_fnc_phase} else {-1};
 switch _op do {
+    case "handSignal": {SLPO_gestures && {_role >= 0} && {_walk}};
+    case "signals": {SLPO_gestures && {_role >= 0} && {_walk} && {animationState _u == "slpo_idle"} && {isNil {_u getVariable "SLPO_gesture"}} && {isNil {_u getVariable "SLPO_check"}}};
+    case "cancelCheck": {!isNil {_u getVariable "SLPO_check"}};
+    case "selfCheck": {SLPO_checks && {_walk} && {isNil {_u getVariable "SLPO_check"}}};
+    case "inspectDoor": {(SLPO_checks || SLPO_readiness) && {_near} && {isNil {_u getVariable "SLPO_check"}}};
+    case "inspectKit": {
+        SLPO_checks && {_walk} && {_role >= 0 || {_board # 10 == _u}} &&
+        {isNil {_u getVariable "SLPO_check"}} && {!isNull ([_u,_a,_board] call SLPO_fnc_peer)}
+    };
+    case "ready": {SLPO_readiness && {_role >= 0} && {_walk || _lean} && {!((_board # 9) # _role)}};
+    case "waitStick": {_role >= 0 && {_walk || _lean} && {(_board # 9) # _role}};
+    case "safety": {SLPO_safety && {_walk} && {_role < 0} && {_hook < 0} && {isNull (_board # 10)}};
+    case "leaveSafety": {_walk && {_board # 10 == _u}};
+    case "aid": {
+        SLPO_safety && {_walk} && {_board # 10 == _u} && {_board # 11 isEqualTo []} &&
+        {!(_lamps # _side)} && {!isNull ([_u,_a,_board] call SLPO_fnc_peer)}
+    };
+    case "declineAid";
+    case "acceptAid": {
+        private _ask = _board # 11;
+        if (!SLPO_safety || {!_walk} || {count _ask != 6} || {_ask # 1 != _u} || {_role >= 0} ||
+            {_r # 6 != _ask # 2} || {serverTime >= _ask # 4}) exitWith {false};
+        if (_op == "declineAid") exitWith {true};
+        private _helper = _ask # 0;
+        _helper == _board # 10 && {alive _helper} && {!(_lamps # _side)} &&
+            {[_helper,_a,_board] call SLPO_fnc_peer == _u} &&
+            {[_u,_a,_ask # 3,_board,_r] call SLPO_fnc_allowed}
+    };
     case "left": {[0] call _claim};
     case "right": {[1] call _claim};
     case "give": {_role >= 0 && {_stage <= 1}};
@@ -77,7 +105,7 @@ switch _op do {
         private _jm = _role == _side;
         if (!_jm && {(_board param [7,[false,false]]) # _side}) exitWith {false};
         if (_op == "auto" && {
-            !_walk || {_role >= 0} || {SLPO_autoJump == 2} || {_hook != _side} ||
+            !_walk || {_role >= 0} || {(_board # 10) == _u} || {SLPO_autoJump == 2} || {_hook != _side} ||
             {!(_lamps # _side)} || {_p distance2D (SLPO_first # _side) > (SLPO_jumpRange min 0.38)}
         }) exitWith {false};
         // A braced jumpmaster occupies this opening until they return or commit.

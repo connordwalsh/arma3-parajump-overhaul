@@ -1,6 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="SLPO">
     <Package name="Core">
+        <Key ID="STR_SLPO_ACCEPT_HELP">
+            <Original>Accept static-line help</Original>
+            <English>Accept static-line help</English>
+        </Key>
+        <Key ID="STR_SLPO_ACCEPT_HOOK">
+            <Original>Accept help hooking on</Original>
+            <English>Accept help hooking on</English>
+        </Key>
+        <Key ID="STR_SLPO_ACCEPT_OFF">
+            <Original>Accept help unhooking</Original>
+            <English>Accept help unhooking</English>
+        </Key>
+        <Key ID="STR_SLPO_AID_HOOK">
+            <Original>Safety can help you hook on. Use the action menu.</Original>
+            <English>Safety can help you hook on. Use the action menu.</English>
+        </Key>
+        <Key ID="STR_SLPO_AID_OFF">
+            <Original>Safety can help you unhook. Use the action menu.</Original>
+            <English>Safety can help you unhook. Use the action menu.</English>
+        </Key>
+        <Key ID="STR_SLPO_AISLE_FULL">
+            <Original>Wait for the aisle to clear.</Original>
+            <English>Wait for the aisle to clear.</English>
+        </Key>
+        <Key ID="STR_SLPO_BACK">
+            <Original>Back to jump actions</Original>
+            <English>Back to jump actions</English>
+        </Key>
+        <Key ID="STR_SLPO_CANCEL_CHECK">
+            <Original>Cancel inspection</Original>
+            <English>Cancel inspection</English>
+        </Key>
         <Key ID="STR_SLPO_CAT_CABIN">
             <Original>Cabin</Original>
             <English>Cabin</English>
@@ -25,29 +57,77 @@
             <Original>Stations</Original>
             <English>Stations</English>
         </Key>
+        <Key ID="STR_SLPO_CHECK_CLEAR">
+            <Original>Check clearance visually.</Original>
+            <English>Check clearance visually.</English>
+        </Key>
         <Key ID="STR_SLPO_CLOSE">
             <Original>Close jump door</Original>
             <English>Close jump door</English>
+        </Key>
+        <Key ID="STR_SLPO_CONFIRMED">
+            <Original>ready</Original>
+            <English>ready</English>
+        </Key>
+        <Key ID="STR_SLPO_DECLINE_HELP">
+            <Original>Decline static-line help</Original>
+            <English>Decline static-line help</English>
         </Key>
         <Key ID="STR_SLPO_DENIED">
             <Original>Check your position, the door and the jump light.</Original>
             <English>Check your position, the door and the jump light.</English>
         </Key>
+        <Key ID="STR_SLPO_DOOR_MOVING">
+            <Original>moving</Original>
+            <English>moving</English>
+        </Key>
+        <Key ID="STR_SLPO_DOOR_OPEN">
+            <Original>open</Original>
+            <English>open</English>
+        </Key>
+        <Key ID="STR_SLPO_DOOR_REPORT">
+            <Original>%1 door %2 · light %3%6%4%6Sticks, port / starboard · %5</Original>
+            <English>%1 door %2 · light %3%6%4%6Sticks, port / starboard · %5</English>
+        </Key>
+        <Key ID="STR_SLPO_DOOR_SHUT">
+            <Original>shut</Original>
+            <English>shut</English>
+        </Key>
+        <Key ID="STR_SLPO_FREE">
+            <Original>Unhooked</Original>
+            <English>Unhooked</English>
+        </Key>
         <Key ID="STR_SLPO_GIVE">
             <Original>Relinquish station</Original>
             <English>Relinquish station</English>
+        </Key>
+        <Key ID="STR_SLPO_GIVE_SAFETY">
+            <Original>End safety duty</Original>
+            <English>End safety duty</English>
         </Key>
         <Key ID="STR_SLPO_GREEN">
             <Original>Green light</Original>
             <English>Green light</English>
         </Key>
+        <Key ID="STR_SLPO_GROUNDED">
+            <Original>Wait until the aircraft is airborne.</Original>
+            <English>Wait until the aircraft is airborne.</English>
+        </Key>
         <Key ID="STR_SLPO_HELP_AUTOJUMP">
             <Original>Hooked jumpers at the first mark step toward the door, depart immediately or use Jump. Jumpmasters always use Jump.</Original>
             <English>Hooked jumpers at the first mark step toward the door, depart immediately or use Jump. Jumpmasters always use Jump.</English>
         </Key>
+        <Key ID="STR_SLPO_HELP_CHECKS">
+            <Original>Offer short, cancellable checks of your main, a nearby jumper or a jumpmaster’s door.</Original>
+            <English>Offer short, cancellable checks of your main, a nearby jumper or a jumpmaster’s door.</English>
+        </Key>
         <Key ID="STR_SLPO_HELP_CLOSERED">
             <Original>A closing door resets its signal when fully shut. Synchronized or coordinated lights reset together.</Original>
             <English>A closing door resets its signal when fully shut. Synchronized or coordinated lights reset together.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_CONTEXT">
+            <Original>Show a short reason for an unavailable command. Turn off for a general warning. Feedback must be enabled.</Original>
+            <English>Show a short reason for an unavailable command. Turn off for a general warning. Feedback must be enabled.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_CONTROLRANGE">
             <Original>Maximum horizontal distance to the assigned aft station for controls and lean.</Original>
@@ -66,8 +146,12 @@
             <English>Segment count for the moving strap.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_FEEDBACK">
-            <Original>Brief notice when the jump key cannot be used in a supported aircraft.</Original>
-            <English>Brief notice when the jump key cannot be used in a supported aircraft.</English>
+            <Original>Show feedback for explicit attempts and crew events.</Original>
+            <English>Show feedback for explicit attempts and crew events.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_GESTURES">
+            <Original>Offer seven voluntary gestures to a stationary jumpmaster. Signals never move a jumper or change the lights.</Original>
+            <English>Offer seven voluntary gestures to a stationary jumpmaster. Signals never move a jumper or change the lights.</English>
         </Key>
         <Key ID="STR_SLPO_HELP_HOLD">
             <Original>Release the lean key to come inside. Off selects toggle. The action menu always uses Lean outside and Return inside.</Original>
@@ -117,6 +201,14 @@
             <Original>Effective pack-to-cable working span, including height. The rest remains stowed.</Original>
             <English>Effective pack-to-cable working span, including height. The rest remains stowed.</English>
         </Key>
+        <Key ID="STR_SLPO_HELP_READINESS">
+            <Original>Let jumpmasters mark a stick ready and check both reports at a door. Readiness never grants permission to jump.</Original>
+            <English>Let jumpmasters mark a stick ready and check both reports at a door. Readiness never grants permission to jump.</English>
+        </Key>
+        <Key ID="STR_SLPO_HELP_SAFETY">
+            <Original>Allow one standing safety assistant per aircraft to inspect nearby jumpers and offer help with hooking or unhooking. The jumper must accept.</Original>
+            <English>Allow one standing safety assistant per aircraft to inspect nearby jumpers and offer help with hooking or unhooking. The jumper must accept.</English>
+        </Key>
         <Key ID="STR_SLPO_HELP_SEATRANGE">
             <Original>Search radius for the closest vacant passenger place.</Original>
             <English>Search radius for the closest vacant passenger place.</English>
@@ -141,9 +233,33 @@
             <Original>Return inside</Original>
             <English>Return inside</English>
         </Key>
+        <Key ID="STR_SLPO_INSPECT_DOOR">
+            <Original>Inspect jump door</Original>
+            <English>Inspect jump door</English>
+        </Key>
+        <Key ID="STR_SLPO_INSPECT_KIT">
+            <Original>Check nearest jumper</Original>
+            <English>Check nearest jumper</English>
+        </Key>
         <Key ID="STR_SLPO_JUMP">
             <Original>Jump</Original>
             <English>Jump</English>
+        </Key>
+        <Key ID="STR_SLPO_KIT_CHANGED">
+            <Original>Main changed. Check your pack and hook again.</Original>
+            <English>Main changed. Check your pack and hook again.</English>
+        </Key>
+        <Key ID="STR_SLPO_KIT_REPORT">
+            <Original>%1%4Main · %2%4Line · %3</Original>
+            <English>%1%4Main · %2%4Line · %3</English>
+        </Key>
+        <Key ID="STR_SLPO_LAMP_GREEN">
+            <Original>green</Original>
+            <English>green</English>
+        </Key>
+        <Key ID="STR_SLPO_LAMP_RED">
+            <Original>red</Original>
+            <English>red</English>
         </Key>
         <Key ID="STR_SLPO_LEAN">
             <Original>Brace at door</Original>
@@ -157,9 +273,57 @@
             <Original>Assume left jumpmaster</Original>
             <English>Assume left jumpmaster</English>
         </Key>
+        <Key ID="STR_SLPO_LINE_SIDE">
+            <Original>Use the door on your static-line side.</Original>
+            <English>Use the door on your static-line side.</English>
+        </Key>
+        <Key ID="STR_SLPO_MARK_HOLD">
+            <Original>Withdraw stick readiness</Original>
+            <English>Withdraw stick readiness</English>
+        </Key>
+        <Key ID="STR_SLPO_MARK_READY">
+            <Original>Report stick ready</Original>
+            <English>Report stick ready</English>
+        </Key>
+        <Key ID="STR_SLPO_MASTER_OUT">
+            <Original>Wait for the jumpmaster to return inside.</Original>
+            <English>Wait for the jumpmaster to return inside.</English>
+        </Key>
+        <Key ID="STR_SLPO_NEED_CABLE">
+            <Original>Move within reach of the cable.</Original>
+            <English>Move within reach of the cable.</English>
+        </Key>
+        <Key ID="STR_SLPO_NEED_FRAME">
+            <Original>Move to the correct mark and check clearance.</Original>
+            <English>Move to the correct mark and check clearance.</English>
+        </Key>
+        <Key ID="STR_SLPO_NEED_MASTER">
+            <Original>Take a jumpmaster station first.</Original>
+            <English>Take a jumpmaster station first.</English>
+        </Key>
+        <Key ID="STR_SLPO_NEED_OPEN">
+            <Original>Wait for the door to open fully.</Original>
+            <English>Wait for the door to open fully.</English>
+        </Key>
+        <Key ID="STR_SLPO_NEED_PEER">
+            <Original>Stay beside your partner on the same line.</Original>
+            <English>Stay beside your partner on the same line.</English>
+        </Key>
+        <Key ID="STR_SLPO_NO_MAIN">
+            <Original>No supported main on your back.</Original>
+            <English>No supported main on your back.</English>
+        </Key>
         <Key ID="STR_SLPO_OFF">
             <Original>Unhook</Original>
             <English>Unhook</English>
+        </Key>
+        <Key ID="STR_SLPO_OFFER_HELP">
+            <Original>Offer help with static line</Original>
+            <English>Offer help with static line</English>
+        </Key>
+        <Key ID="STR_SLPO_OFFER_SENT">
+            <Original>Assistance offered. Wait for the jumper to accept.</Original>
+            <English>Assistance offered. Wait for the jumper to accept.</English>
         </Key>
         <Key ID="STR_SLPO_OPEN">
             <Original>Open jump door</Original>
@@ -169,9 +333,17 @@
             <Original>Jump on green</Original>
             <English>Jump on green</English>
         </Key>
+        <Key ID="STR_SLPO_OPT_CHECKS">
+            <Original>Cabin checks</Original>
+            <English>Cabin checks</English>
+        </Key>
         <Key ID="STR_SLPO_OPT_CLOSERED">
             <Original>Reset to red when a door closes</Original>
             <English>Reset to red when a door closes</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_CONTEXT">
+            <Original>Explain blocked actions</Original>
+            <English>Explain blocked actions</English>
         </Key>
         <Key ID="STR_SLPO_OPT_CONTROLRANGE">
             <Original>Station reach (m)</Original>
@@ -190,8 +362,12 @@
             <English>Webbing detail</English>
         </Key>
         <Key ID="STR_SLPO_OPT_FEEDBACK">
-            <Original>Show blocked jump hint</Original>
-            <English>Show blocked jump hint</English>
+            <Original>Show feedback</Original>
+            <English>Show feedback</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_GESTURES">
+            <Original>Jumpmaster hand signals</Original>
+            <English>Jumpmaster hand signals</English>
         </Key>
         <Key ID="STR_SLPO_OPT_HOLD">
             <Original>Hold to lean</Original>
@@ -241,6 +417,14 @@
             <Original>Unstowed length (m)</Original>
             <English>Unstowed length (m)</English>
         </Key>
+        <Key ID="STR_SLPO_OPT_READINESS">
+            <Original>Jumpmaster readiness</Original>
+            <English>Jumpmaster readiness</English>
+        </Key>
+        <Key ID="STR_SLPO_OPT_SAFETY">
+            <Original>Optional safety assistant</Original>
+            <English>Optional safety assistant</English>
+        </Key>
         <Key ID="STR_SLPO_OPT_SEATRANGE">
             <Original>Reseat distance (m)</Original>
             <English>Reseat distance (m)</English>
@@ -257,13 +441,69 @@
             <Original>Walk in view direction</Original>
             <English>Walk in view direction</English>
         </Key>
+        <Key ID="STR_SLPO_PEER_READY">
+            <Original>%1 stick ready.</Original>
+            <English>%1 stick ready.</English>
+        </Key>
+        <Key ID="STR_SLPO_PEER_WAIT">
+            <Original>%1 stick readiness withdrawn.</Original>
+            <English>%1 stick readiness withdrawn.</English>
+        </Key>
+        <Key ID="STR_SLPO_PORT">
+            <Original>Port</Original>
+            <English>Port</English>
+        </Key>
         <Key ID="STR_SLPO_RED">
             <Original>Red light</Original>
             <English>Red light</English>
         </Key>
+        <Key ID="STR_SLPO_RED_HOLD">
+            <Original>Red light. Wait for green.</Original>
+            <English>Red light. Wait for green.</English>
+        </Key>
         <Key ID="STR_SLPO_RIGHT">
             <Original>Assume right jumpmaster</Original>
             <English>Assume right jumpmaster</English>
+        </Key>
+        <Key ID="STR_SLPO_SEAT_FULL">
+            <Original>No available seat within reach.</Original>
+            <English>No available seat within reach.</English>
+        </Key>
+        <Key ID="STR_SLPO_SELF_CHECK">
+            <Original>Check my main and line</Original>
+            <English>Check my main and line</English>
+        </Key>
+        <Key ID="STR_SLPO_SIGNALS">
+            <Original>Give hand signal</Original>
+            <English>Give hand signal</English>
+        </Key>
+        <Key ID="STR_SLPO_SIGNAL_0">
+            <Original>Signal · Stand Up</Original>
+            <English>Signal · Stand Up</English>
+        </Key>
+        <Key ID="STR_SLPO_SIGNAL_1">
+            <Original>Signal · Hook Up</Original>
+            <English>Signal · Hook Up</English>
+        </Key>
+        <Key ID="STR_SLPO_SIGNAL_2">
+            <Original>Signal · Check Static Lines</Original>
+            <English>Signal · Check Static Lines</English>
+        </Key>
+        <Key ID="STR_SLPO_SIGNAL_3">
+            <Original>Signal · Check Equipment</Original>
+            <English>Signal · Check Equipment</English>
+        </Key>
+        <Key ID="STR_SLPO_SIGNAL_4">
+            <Original>Signal · Stand By</Original>
+            <English>Signal · Stand By</English>
+        </Key>
+        <Key ID="STR_SLPO_SIGNAL_5">
+            <Original>Signal · Go</Original>
+            <English>Signal · Go</English>
+        </Key>
+        <Key ID="STR_SLPO_SIGNAL_6">
+            <Original>Signal · Stop</Original>
+            <English>Signal · Stop</English>
         </Key>
         <Key ID="STR_SLPO_SIT">
             <Original>Return to seat</Original>
@@ -273,9 +513,29 @@
             <Original>Stand</Original>
             <English>Stand</English>
         </Key>
+        <Key ID="STR_SLPO_STARBOARD">
+            <Original>Starboard</Original>
+            <English>Starboard</English>
+        </Key>
+        <Key ID="STR_SLPO_TAKE_SAFETY">
+            <Original>Assist as safety</Original>
+            <English>Assist as safety</English>
+        </Key>
         <Key ID="STR_SLPO_TITLE">
             <Original>Static Line</Original>
             <English>Static Line</English>
+        </Key>
+        <Key ID="STR_SLPO_UNCLIP_FIRST">
+            <Original>Unhook before sitting down.</Original>
+            <English>Unhook before sitting down.</English>
+        </Key>
+        <Key ID="STR_SLPO_UNCONFIRMED">
+            <Original>unconfirmed</Original>
+            <English>unconfirmed</English>
+        </Key>
+        <Key ID="STR_SLPO_WAIT">
+            <Original>Wait for the opening to clear.</Original>
+            <English>Wait for the opening to clear.</English>
         </Key>
     </Package>
 </Project>

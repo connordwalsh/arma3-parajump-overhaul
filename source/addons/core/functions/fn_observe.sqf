@@ -16,7 +16,7 @@ if (_stage == 4) then {_p = +(SLPO_seats # _seat); _p set [2,SLPO_deck]};
 private _previous = _u getVariable ["SLPO_view",[]];
 private _now = diag_tickTime;
 if (count _previous == 0 || {(_previous # 0) isNotEqualTo _pair}) then {
-    _previous = [_pair,-1,_p,_yaw,_p,_yaw,_now,_p,_yaw,0,0,0,false,_stage,"","",0];
+    _previous = [_pair,-1,_p,_yaw,_p,_yaw,_now,_p,_yaw,0,0,0,false,_stage,"","",0,_u getVariable ["SLPO_cue",[]],[],serverTime];
     _u setVariable ["SLPO_view",_previous];
 };
 if (_previous # 1 != _ticket || {_p isNotEqualTo (_previous # 2)} || {_yaw != (_previous # 3)}) then {
@@ -108,6 +108,31 @@ if (!isDedicated && {_now >= (_previous param [11,0])} && {alive _u} && {lifeSta
     private _base = _state == "passenger_quadbike";
     if (_stage == 2 && {_base || {_state == "slpo_idle"}}) then {_u switchMove ["SLPO_Brace",0,0.18,false]};
     if (_stage == 1 && {_base || {_state == "slpo_brace"}}) then {_u switchMove ["SLPO_Idle",0,0.18,false]};
+};
+// Arma can omit upper body overlays for a remote cargo proxy. Play only
+// one new, validated signal on this exact standing ticket. A late passenger
+// adopts the current snapshot, even if the previous cue is still in scope.
+if (hasInterface && {_r # 12 >= 0 || {_previous # 18 isNotEqualTo []}}) then {
+    private _active = _previous # 18;
+    if (_active isNotEqualTo [] && {
+        _active # 1 != _ticket || {_stage != 1} || {!SLPO_gestures} || {animationState _u != "slpo_idle"} ||
+        {gestureState _u != _active # 0} || {_now > _active # 2}
+    }) then {
+        if (alive _u && {gestureState _u == _active # 0}) then {_u switchGesture ["GestureEmpty",0,0.24,false]};
+        _previous set [18,[]];
+    };
+    private _cue = _u getVariable ["SLPO_cue",[]];
+    if (_cue isNotEqualTo _previous # 17) then {
+        _previous set [17,_cue];
+        if (SLPO_gestures && {_stage == 1} && {_r # 12 >= 0} && {alive _u} &&
+            {_cue isEqualTypeParams [0,0,0]} && {_cue # 0 == _ticket} && {_cue # 1 in [0,1,2,3,4,5,6]} &&
+            {_cue # 2 >= _previous # 19} && {abs (serverTime - (_cue # 2)) < 1} &&
+            {animationState _u == "slpo_idle"} && {gestureState _u in ["","<none>","gestureempty"]}) then {
+            private _action = SLPO_handSignals # (_cue # 1);
+            _u switchGesture [_action,0,0.28,false];
+            _previous set [18,[toLower _action,_ticket,_now+4.1]];
+        };
+    };
 };
 if (_t >= 1 && {(_previous param [10,-1]) > _now}) exitWith {};
 private _from = _previous # 4;

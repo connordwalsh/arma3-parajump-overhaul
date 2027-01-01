@@ -74,8 +74,25 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
     _f params ["_a","_b","_rows","_locks"];
     private _roles = _b # 0;
     private _dirty = false;
+    if (!SLPO_readiness && {true in (_b # 9)}) then {_b set [9,[false,false]]; _dirty = true};
+    private _helper = _b # 10;
+    if (!isNull _helper && {!SLPO_safety || {!alive _helper} || {lifeState _helper == "INCAPACITATED"} ||
+        {_helper getVariable ["ACE_isUnconscious",false]} || {_helper in _roles} ||
+        {((_helper getVariable ["SLPO_trip",[]]) param [1,0]) != 1}}) then {
+        _b set [10,objNull]; _dirty = true;
+    };
+    private _ask = _b # 11;
+    if (_ask isNotEqualTo []) then {
+        _ask params ["_offeredBy","_for","_key","","_expires"];
+        private _trip = _for getVariable ["SLPO_trip",[]];
+        if (serverTime >= _expires || {isNull _offeredBy} || {_offeredBy != _b # 10} || {!alive _for} ||
+            {(_trip param [6,-1]) != _key} || {_trip # 1 != 1} || {(_b # 1) # parseNumber ((_trip # 2) # 0 > 0)} ||
+            {[_offeredBy,_a,_b] call SLPO_fnc_peer != _for}) then {
+            _b set [11,[]]; _dirty = true;
+        };
+    };
     if ((_b # 4) != SLPO_mode) then {
-        _b set [4,SLPO_mode]; _b set [1,[false,false]]; _b set [2,[false,false]]; _dirty = true;
+        _b set [4,SLPO_mode]; _b set [9,[false,false]]; _b set [1,[false,false]]; _b set [2,[false,false]]; _dirty = true;
     };
     {
         _x params ["_until","_goal"];
@@ -85,6 +102,9 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
             (_b # 7) set [_side,false]; _dirty = true;
         };
         private _prior = (_f # 5) # _side;
+        if (_actual == 0 && {_prior != 0} && {_prior != -1} && {(_b # 9) # _side}) then {
+            (_b # 9) set [_side,false]; _dirty = true;
+        };
         if (SLPO_closeRed && {_actual == 0} && {_prior != 0} && {_prior != -1}) then {
             private _red = [_b # 4,_side,false,_roles,_b # 1,_b # 2] call SLPO_fnc_signal;
             _b set [1,_red # 0]; _b set [2,_red # 1]; _dirty = true;
@@ -94,7 +114,7 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
             _locks set [_forEachIndex,[0,-1]]; _dirty = true;
         };
         // A deleted actor may already compare equal to objNull. Invalidate its vote too.
-        if (isNull (_roles # _forEachIndex) && {(_b # 2) # _forEachIndex}) then {
+        if (isNull (_roles # _forEachIndex) && {(_b # 2) # _forEachIndex || {(_b # 9) # _forEachIndex}}) then {
             [_f,_forEachIndex] call SLPO_fnc_clear; _dirty = true;
         };
     } forEach _locks;

@@ -38,3 +38,7 @@ Mixed assigns T-11 to slots 0, 2 and 6 and vanilla to the other passengers. Chec
 - Restart for another pass. Avoid airborne reseating. Validate your own respawn system, medical mods, AI routes, JIP and server policies separately.
 
 For a restricted remote execution policy use the [server entry](Administration.md). Preserve native flight controls and test a clean aircraft before introducing mission automation.
+
+### Crew calls
+
+Start with both lamps red. Ask one master to report ready and confirm both lamps remain red. Have the other inspect the door and read back both sides. Withdraw readiness and repeat with coordinated lights. If the safety role is enabled, try declining a hook offer before accepting a fresh one. The instructor should check the actual line and equipment before release.

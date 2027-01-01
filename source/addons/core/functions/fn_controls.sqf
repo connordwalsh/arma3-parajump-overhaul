@@ -3,30 +3,41 @@
 private _u = player;
 private _r = _u getVariable ["SLPO_trip",[]];
 private _a = _r param [0,vehicle _u];
+if (!isNil {_u getVariable "SLPO_gesture"}) then {[_u,"update"] call SLPO_fnc_gesture};
 private _target = if (alive _u && {[_a] call SLPO_fnc_supported} && {count _r > 0 || {[_u,_a] call SLPO_fnc_seat > 0}}) then {vehicle _u} else {objNull};
 private _old = localNamespace getVariable ["SLPO_actions",[objNull,[]]];
-private _ops = ["left","right","give","stand","sit","open","close","hook","off","jump","inside","lean"];
+private _ops = ["left","right","give","stand","sit","open","close","hook","off","jump","inside","lean","inspectDoor","inspectKit","selfCheck","cancelCheck","ready","waitStick","safety","leaveSafety","aid","acceptAid","declineAid","signals"];
+private _hands = ["hand0","hand1","hand2","hand3","hand4","hand5","hand6","back"];
+private _menu = _ops + _hands;
 if (_target != _old # 0 || {isNull _target && {count (_old # 1)>0}}) then {
     if (!isNull (_old # 0)) then {{(_old # 0) removeAction _x} forEach (_old # 1)};
     private _ids = [];
     if (!isNull _target) then {
         private _names = [localize "STR_SLPO_LEFT",localize "STR_SLPO_RIGHT",localize "STR_SLPO_GIVE",localize "STR_SLPO_STAND",localize "STR_SLPO_SIT",localize "STR_SLPO_OPEN",localize "STR_SLPO_CLOSE",localize "STR_SLPO_HOOK",localize "STR_SLPO_OFF",localize "STR_SLPO_JUMP",localize "STR_SLPO_INSIDE",localize "STR_SLPO_LEAN_OUTSIDE"];
+        _names append [localize "STR_SLPO_INSPECT_DOOR",localize "STR_SLPO_INSPECT_KIT",localize "STR_SLPO_SELF_CHECK",localize "STR_SLPO_CANCEL_CHECK",localize "STR_SLPO_MARK_READY",localize "STR_SLPO_MARK_HOLD",localize "STR_SLPO_TAKE_SAFETY",localize "STR_SLPO_GIVE_SAFETY",localize "STR_SLPO_OFFER_HELP",localize "STR_SLPO_ACCEPT_HELP",localize "STR_SLPO_DECLINE_HELP",localize "STR_SLPO_SIGNALS"];
+        _names append [localize "STR_SLPO_SIGNAL_0",localize "STR_SLPO_SIGNAL_1",localize "STR_SLPO_SIGNAL_2",localize "STR_SLPO_SIGNAL_3",localize "STR_SLPO_SIGNAL_4",localize "STR_SLPO_SIGNAL_5",localize "STR_SLPO_SIGNAL_6",localize "STR_SLPO_BACK"];
         {
             private _cond = format ["'%1' in (localNamespace getVariable ['SLPO_visible',[]]) && {_this == player}",_x];
             // Announce the next safe step using Arma's own action prompt.
             // Never give an exit, close or role handoff the default prompt.
-            private _priority = [4.5,4.4,-0.5,5,1.2,5.3,1.1,5.2,1.3,2.5,5.1,5.4] # _forEachIndex;
+            private _priority = [4.5,4.4,-0.5,5,1.2,5.3,1.1,5.2,1.3,2.5,5.1,5.4,0.9,0.7,0.6,1.15,0.5,0.49,-1.1,-1,0.42,0.45,0.44,0.84,0.99,0.98,0.97,0.96,0.95,0.94,0.93,0.92] # _forEachIndex;
             _ids pushBack (_target addAction [
                 _names # _forEachIndex,{
                     params ["_target","_caller","","_op"];
                     if (_caller != player || {_target != vehicle _caller}) exitWith {};
+                    if (_op == "signals" || {_op == "back"} || {_op find "hand" == 0}) exitWith {
+                        [_caller,_op] call SLPO_fnc_gesture;
+                    };
+                    if (_op in ["inspectDoor","inspectKit","selfCheck","cancelCheck"]) exitWith {
+                        [_op,_caller,[_caller] call SLPO_fnc_plane] call SLPO_fnc_inspect;
+                    };
                     // A wheel lean has no key-up event. Clear any earlier key release
                     // so it stays braced until Return inside even with Hold enabled.
                     if ([_op] call SLPO_fnc_send && {_op == "lean"}) then {_caller setVariable ["SLPO_key",nil]};
                 },_x,
                 _priority,(_x in ["stand","hook","open","inside","lean"]),true,"",_cond,25,false,"",""
             ]);
-        } forEach _ops;
+        } forEach _menu;
     };
     localNamespace setVariable ["SLPO_actions",[_target,_ids]];
 };
@@ -37,10 +48,42 @@ if (!isNull _target) then {
     private _ui = +_r;
     if (count _local > 0 && {(_r param [1,0]) == 1}) then {_ui set [2,_local # 4]};
     _visible = _ops select {[_u,_a,_x,_b,_ui] call SLPO_fnc_allowed};
+    if ("signals" in _visible && {diag_tickTime < (_u getVariable ["SLPO_menu",0])}) then {
+        _visible = (_visible - ["signals","inspectKit","selfCheck","ready","waitStick","inspectDoor"]) + _hands;
+    } else {
+        if (!isNil {_u getVariable "SLPO_menu"}) then {_u setVariable ["SLPO_menu",nil]};
+    };
+    private _role = (_b # 0) find _u;
+    private _ask = _b # 11;
+    private _keys = (localNamespace getVariable ["SLPO_actions",[objNull,[]]]) # 1;
+    // Update only when something changes, never per-frame on the action list.
+    private _previous = localNamespace getVariable ["SLPO_notices",[]];
+    private _current = [_a,_u,_target,_role,+(_b # 9),+_ask];
+    if (_previous isNotEqualTo _current) then {
+        if (_previous isNotEqualTo [] && {_previous # 0 == _a} && {_previous # 1 == _u} &&
+            {_role >= 0} && {_previous # 3 == _role} && {SLPO_feedback}) then {
+            private _other = 1-_role;
+            private _new = (_b # 9) # _other;
+            if (_new isNotEqualTo ((_previous # 4) # _other)) then {
+                hintSilent format [[localize "STR_SLPO_PEER_WAIT",localize "STR_SLPO_PEER_READY"] select _new,
+                    [localize "STR_SLPO_PORT",localize "STR_SLPO_STARBOARD"] select _other];
+            };
+        };
+        if (_ask isNotEqualTo []) then {
+            if (_ask # 1 == _u) then {
+                private _off = _ask # 3 == "off";
+                _target setUserActionText [_keys # (_ops find "acceptAid"),[localize "STR_SLPO_ACCEPT_HOOK",localize "STR_SLPO_ACCEPT_OFF"] select _off];
+                if (SLPO_feedback) then {hintSilent ([localize "STR_SLPO_AID_HOOK",localize "STR_SLPO_AID_OFF"] select _off)};
+            };
+            if (_ask # 0 == _u && {SLPO_feedback}) then {hintSilent localize "STR_SLPO_OFFER_SENT"};
+        };
+        localNamespace setVariable ["SLPO_notices",_current];
+    };
     // A release can precede the server's lean acknowledgement. Retry only for
     // an explicitly released key (false), never for a native action (nil).
     if (SLPO_hold && {(_r param [1,0]) == 2} && {!(_u getVariable ["SLPO_key",true])}) then {["inside"] call SLPO_fnc_send};
 };
+if (isNull _target) then {localNamespace setVariable ["SLPO_notices",nil]};
 localNamespace setVariable ["SLPO_visible",_visible];
 private _d = findDisplay 46;
 if (!isNull _d && {isNil {_d getVariable "SLPO_handler"}}) then {

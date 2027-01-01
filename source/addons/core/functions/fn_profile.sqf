@@ -15,6 +15,7 @@ SLPO_snapDrop = 0.0595;
 SLPO_aftStop = -2.68;
 SLPO_foreStop = 8.68;
 SLPO_turnTime = 0.68;
+SLPO_handSignals = ["HandSignalGetUp","GestureCover","HandSignalPoint","HandSignalRadio","HandSignalHold","HandSignalMoveForward","HandSignalFreeze"];
 SLPO_gaits = ["SLPO_Forward","SLPO_ForwardRight","SLPO_Right","SLPO_BackRight","SLPO_Back","SLPO_BackLeft","SLPO_Left","SLPO_ForwardLeft"];
 SLPO_steps = [44,54,65,77,90,107,126,150,178] apply {
     private _suffix = "_" + str _x;
@@ -81,4 +82,4 @@ SLPO_aisles = SLPO_seats apply {
     }
 };
 // Roles, lamps, consent, revision, policy, occupied, people, spacing and green epochs.
-SLPO_blank = [[objNull,objNull],[false,false],[false,false],0,-1,[false,false],[],[false,false],[0,0]];
+SLPO_blank = [[objNull,objNull],[false,false],[false,false],0,-1,[false,false],[],[false,false],[0,0],[false,false],objNull,[]];

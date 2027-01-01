@@ -41,3 +41,22 @@ Procedural red leaves discipline to the crew. Strict red blocks fresh ordinary e
 ## Stopping a stick
 
 Red stops new automatic departures. Use voice as well. Already committed jumpers continue outward. A fresh green lets a waiting jumper take another deliberate step. By default a fully closed door resets its signal. Independent mode leaves the other line untouched, while linked modes stop both and clear consent. The extra spacing time applies only to ordinary jumpers at that door.
+
+## Checks and hand signals
+
+- **Inspect jump door** reports door travel, light, clearance warnings and the two advisory ready flags in port/starboard order. Look through the opening yourself. The status cannot detect terrain, drop-zone suitability or all obstructions.
+- **Check nearest jumper** reads the closest standing jumper on your side within 1.65 m. Confirm the main and line over voice. It does not reveal ammunition, medical details or other inventory. Use **Cancel inspection** to stop before the report.
+- **Report stick ready** tells the other master that your line is prepared. **Withdraw stick readiness** reverses it. Readiness cannot illuminate a lamp or cast a coordinated vote. A stop clears affected readiness. Recheck after role changes.
+- Stop walking before choosing **Give hand signal** on the wheel. Choose a command or go back. The menu expires after 12 seconds. Finish one gesture before giving another. Movement and role changes take priority.
+
+| Voice call | Visual cue in the current build |
+| --- | --- |
+| Stand Up | Upward motion |
+| Hook Up | Right hand raised overhead |
+| Check Static Lines | Pointing cue |
+| Check Equipment | Hand toward the shoulder |
+| Stand By | Hold |
+| Go | Forward sweep |
+| Stop | Freeze |
+
+These are native Arma approximations. Brief the cues together and keep voice primary. A gesture sends no order, changes no authorization and starts no exit. Give a red light as well as a Stop call when halting a release.

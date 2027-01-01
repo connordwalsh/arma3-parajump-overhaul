@@ -88,10 +88,45 @@ if (_op == "move") exitWith {
 };
 // A plausible path alone does not grant access at a door. Confirm the replicated
 // body as well. Allow for a few network frames, never a walk from another row.
-if (_stage == 1 && {_op in ["lean","open","close","green","hook","jump","auto","sit","left","right"]} && {
+if (_stage == 1 && {_op in ["lean","open","close","green","hook","jump","auto","sit","left","right","ready","safety","aid","acceptAid"]} && {
     (_a worldToModel ASLToAGL getPosASL vehicle _u) distance (_r # 2) > 0.43
 }) exitWith {[_f,_r] call SLPO_fnc_publish};
 if !([_u,_a,_op,_b,_r] call SLPO_fnc_allowed) exitWith {};
+if (_op == "handSignal") exitWith {
+    if (count _extra != 1 || {!(_extra # 0 in [0,1,2,3,4,5,6])}) exitWith {};
+    private _last = _u getVariable ["SLPO_cue",[]];
+    if (serverTime - (_last param [2,-1]) < 0.50) exitWith {};
+    _u setVariable ["SLPO_cue",[_ticket,_extra # 0,serverTime],true];
+};
+// Readiness is advisory and never a release vote. A helper can offer one
+// action at a time. Only the intended recipient can accept on their own trip.
+if (_op == "aid") exitWith {
+    private _jumper = [_u,_a,_b] call SLPO_fnc_peer;
+    private _other = _rows findIf {_x # 0 == _jumper};
+    if (_other < 0 || {isNull _jumper} || {_extra isNotEqualTo [_jumper]}) exitWith {};
+    private _subject = _rows # _other;
+    private _command = ["hook","off"] select (_subject # 4 >= 0);
+    if (_subject # 1 != 1 || {_subject # 12 != owner _jumper} ||
+        {(_a worldToModel ASLToAGL getPosASL vehicle _jumper) distance (_subject # 2) > 0.43} ||
+        {!([_jumper,_a,_command,_b,_subject] call SLPO_fnc_allowed)}) exitWith {};
+    _b set [11,[_u,_jumper,_subject # 6,_command,serverTime+10,(_b # 3)+1]];
+    [_f] call SLPO_fnc_publish;
+};
+// A delayed response to an earlier offer can never accept a later one.
+if (_op in ["acceptAid","declineAid"] && {_extra isNotEqualTo [(_b # 11) # 5]}) exitWith {};
+if (_op == "acceptAid" && {
+    private _helper = _b # 10;
+    _rows findIf {_x # 0 == _helper && {_x # 1 == 1} && {_x # 12 == owner _helper} &&
+        {(_a worldToModel ASLToAGL getPosASL vehicle _helper) distance (_x # 2) <= 0.43}} < 0
+}) exitWith {};
+if (_op == "declineAid") exitWith {
+    _b set [11,[]];
+    [_f] call SLPO_fnc_publish;
+};
+if (_op == "acceptAid") then {
+    _op = (_b # 11) # 3;
+    _b set [11,[]];
+};
 if (_op == "auto" && {
     private _door = _r # 4;
     private _target = SLPO_first # _door;
@@ -116,6 +151,13 @@ private _remove = false;
 private _p = _r # 2;
 private _side = parseNumber ((_p # 0) > 0);
 switch _op do {
+    case "ready";
+    case "waitStick": {
+        _publishRow = false;
+        (_b # 9) set [_role,_op == "ready"];
+    };
+    case "safety": {_b set [10,_u]};
+    case "leaveSafety": {_b set [10,objNull]};
     case "left";
     case "right": {_roles set [_side,_u]; _r set [3,0]};
     case "give": {[_f,_role] call SLPO_fnc_clear; _r set [3,180]; _remove = _stage == 0};
@@ -185,6 +227,9 @@ switch _op do {
     case "red";
     case "green": {
         _publishRow = false;
+        if (_op == "red") then {
+            if (_mode == 0) then {(_b # 9) set [_role,false]} else {_b set [9,[false,false]]};
+        };
         private _result = [_mode,_role,_op == "green",_roles,_lamps,_votes] call SLPO_fnc_signal;
         {
             if (_x && {!(_lamps # _forEachIndex)}) then {(_b # 8) set [_forEachIndex,(_b # 3)+1]};

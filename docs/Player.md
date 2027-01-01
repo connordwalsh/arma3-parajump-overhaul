@@ -33,3 +33,11 @@ Check that you actually entered the expected canopy. If you have no canopy, use 
 | Wrong pack in the drill | Check the selected parameter and [provider table](Compatibility.md). Missing training equipment can fall back to vanilla. |
 
 See [bindings and options](Administration.md) and [known limits](Testing.md).
+
+## Assistance on red
+
+Stand, stop near the appropriate line and choose **Check my main and line**. The report shows your main and connected side. Recheck after changing equipment. Choose **Cancel inspection** to stop a check.
+
+A server can enable one optional safety assistant per aircraft. To volunteer, stand as an unhooked ordinary passenger, choose **Assist as safety**, and stay on the jumper’s side within 1.65 m. Use **Check nearest jumper** before offering help. With a red light, choose **Offer help with static line**. This asks to connect an unhooked jumper or disconnect a hooked one. Confirm the person and side over voice. No one can use the offer to change your line on their own.
+
+As the recipient, read the specific action, then accept or decline from your own wheel. An unanswered offer expires after ten seconds. Moving away, losing the role, changing trip or going green cancels it. While assisting, stay clear of the exit. Choose **End safety duty** before returning to the stick. A safety assistant never leaves automatically.

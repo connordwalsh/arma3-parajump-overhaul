@@ -21,6 +21,10 @@ class CfgFunctions {
             class settings {};
             class intercom {};
             class listen {};
+            class peer {};
+            class inspect {};
+            class reason {};
+            class gesture {};
             class init {postInit = 1;};
             class supported {};
             class seat {};

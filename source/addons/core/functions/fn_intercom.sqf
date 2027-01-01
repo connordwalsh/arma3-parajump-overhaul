@@ -38,7 +38,7 @@ private _access = [];
         {([_x,"hasAccess"] call CBA_fnc_hashGet) isEqualTo true} &&
         {([_x,"isLimited"] call CBA_fnc_hashGet) isEqualTo false} &&
         {_connected in [1,2,3]};
-    _access pushBack (if (_ok) then {_connected} else {0});
+    _access pushBack ([0,_connected] select _ok);
     [_x,"masterStation",false] call CBA_fnc_hashSet;
     if (!_ok) then {
         [_x,"hasAccess",false] call CBA_fnc_hashSet;

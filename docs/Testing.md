@@ -168,3 +168,12 @@ A local scripted two-door run confirmed a fresh step on port, an immediate depar
 ### Measured departure checks
 
 Two local graphical clients on a dedicated server each made a fresh step from a waiting position after their own light went green. Both began facing aft and rotated outward. Each entered one correct canopy. The T-11 and vanilla commands came 2.403 and 2.402 seconds after separation. A separate controlled flight held forward from red through green, released it, and paired a fresh step with manual Jump. Each jumper received one opening. These exercises used scripted input.
+
+## Crew interaction checks
+
+1. From the native wheel, stand two masters and two jumpers on opposite sides. Mark both sticks ready and verify lamps and coordinated votes have stayed clear. Withdraw one, then call red and inspect again. Repeat with readiness disabled.
+2. Check a main, cancel, inspect a nearby jumper, then change distance or role before completion. The report must not reveal unrelated kit or a different subject. Repeat with feedback and checks off.
+3. Enable one safety volunteer, offer on red, decline once, then accept a fresh offer. A delayed response to the old offer must do nothing. Interrupt with green, distance, timeout, incapacitation and seat recovery. Check both the actual pack and the other jumper’s hook.
+4. Use the seven voluntary signals from a stationary station. Check both arms and the slung rifle on another graphical client. Interrupt one by walking. A late observer must see no completed signal replay. Record the host, observer, aircraft and equipment separately.
+
+**Current scope of evidence.** A stationary dedicated test used two local graphical clients with scripted actions and a headless peer. The owner and standing observer each showed all seven native gestures and measured hand movement. Separate controls without the observer correction showed zero on the observer. Captured views showed no rifle raised during the corrected signals. This does not establish seated visibility, recognition under real network delay, or human interpretation of the cues. A separate airborne drill used five scripted passengers to check advisory status, recipient choice, distance, stale replies and interruption. It used a simulated incapacitation flag. Continue testing with actual ACE treatment, equipment changes and distinct human players.

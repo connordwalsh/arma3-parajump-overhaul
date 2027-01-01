@@ -87,3 +87,11 @@ The ordered server queue validates the owner, active ticket, automatic mode, cur
 The warm-up before a passenger leaves cargo is the last reliable place to read native permissions. `fn_intercom.sqf` uses the actual cargo index and vehicle identity. TFAR’s identity lives on the temporary support, keyed to the passenger. ACRE2’s copied seat has its own role and no master access. `fn_listen.sqf` maintains a local list of extra speaker positions for that listener’s aircraft. It removes only entries created for this purpose. A seat owner, live trip, physical attachment chain and current aircraft must agree.
 
 No provider function is replaced. The version checks are deliberate because the ACRE2 station layout is internal. Recheck access, per-channel transmit and receive, termination, volume and push-to-talk against an updated provider before extending the allowlist. Confirm audible results with independent listeners.
+
+## Crew interactions
+
+The aircraft board keeps two advisory flags, a single optional safety role and a pending offer apart from consent and light state. The client asks to help a specific nearby jumper. The server independently finds the closest eligible participant on that line in simulation space. The offer binds both people, a trip, one operation, an expiry and a revision. Acceptance must match that revision and still pass the original hook or unhook predicate. A new trip retires outstanding offers.
+
+The local inspection callback binds the initiator, aircraft, ticket and subject. After 0.85 seconds it checks the context again and reads the current state. An interruption invalidates the check. No additional inventory view or camera is created.
+
+The native upper-body signal plays on its owner immediately. An ordinary request carries a fixed numeric index, with no client-supplied state name. The server checks the current standing station and samples one cue per accepted change. A graphical observer consumes a new cue only on the matching ticket, from a standing pose, within a short freshness window. The first snapshot seeds its history. No queued remote call replays a completed order.

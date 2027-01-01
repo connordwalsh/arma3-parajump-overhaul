@@ -38,7 +38,7 @@ require(set(re.findall(r'"(STR_SLPO_\w+)"', text)) <= keys, 'Missing English tex
 options = re.findall(r'\["(SLPO_\w+)","(?:LIST|EDITBOX|CHECKBOX|SLIDER)"', text)
 bindings = re.findall(r'\[_title,"(SLPO_\w+)",', functions['settings'])
 admin = read(root/'docs/Administration.md')
-require(len(set(options)) == 23 and len(set(bindings)) == 4, 'Check settings and bindings')
+require(len(set(options)) == 28 and len(set(bindings)) == 4, 'Check settings and bindings')
 for name in options+bindings:
     require(f'`{name}`' in admin, name)
 compat = read(root/'docs/Compatibility.md')

@@ -19,6 +19,11 @@ Under **Options → Controls → Configure Addons → Static Line**, check confl
 |---|---|---|---|
 | Signals • Coordination (`SLPO_mode`) | Independent / Synchronized / Coordinated. Independent | Shared | Independent sides, either master controls both, or two fresh votes. Changing mode resets both to red. |
 | Signals • Red on closure (`SLPO_closeRed`) | On | Shared | A newly closed door cancels green on that side. Linked policies reset both sides and consent. |
+| Stations • Jumpmaster readiness (`SLPO_readiness`) | On | Shared | Advisory stick status, separate from coordinated lamp consent. |
+| Stations • Jumpmaster hand signals (`SLPO_gestures`) | On | Shared | Voluntary only. Stand still as a jumpmaster before opening the signal choices. |
+| Stations • Optional safety assistant (`SLPO_safety`) | Off | Shared | One volunteer can check a line and offer to hook or unhook. Requires the other person to accept while close on red. |
+| Stations • Cabin checks (`SLPO_checks`) | On | Shared | Brief door and equipment checks. When off, door status remains available if readiness is enabled. |
+| Presentation • Explain blocked actions (`SLPO_context`) | On | Local | Show the most useful available reason instead of a generic rejection. Requires feedback. |
 | Cabin • Carry passenger intercom (`SLPO_intercom`) | Off | Shared | Takes effect on the next Stand. Test one compatible voice provider at a time. An off setting leaves the provider’s native behavior in place. |
 | Exit • Jump on green (`SLPO_autoJump`) | 0 deliberate, 1 immediate, 2 manual | Shared | Default 0. A jumper waiting at the mark makes a fresh step toward the door after green. Mode 1 accepts waiting jumpers. Jumpmasters always initiate their own exits. |
 | Exit • Additional spacing (`SLPO_jumpInterval`) | 0–5 s, 0.35 | Shared | Additional time from confirmed ordinary separation until the same door can accept another ordinary request. Zero keeps physical clearance alone. |
@@ -37,7 +42,7 @@ Under **Options → Controls → Configure Addons → Static Line**, check confl
 | Presentation • Lamp spill (`SLPO_light`) | 0–2, 0.65 | Local | Local illumination. Fixture colour always follows server permission. |
 | Presentation • Cabin detail range (m) (`SLPO_range`) | 25–200 m, 75 | Local | Build local props within this distance of the aircraft. |
 | Presentation • Webbing detail (`SLPO_detail`) | Low 4 / Standard 5 / High 6, Standard | Local | Segment count for the moving strap. |
-| Presentation • Show blocked jump hint (`SLPO_feedback`) | On | Local | Brief notice when the jump key cannot be used in a supported aircraft. |
+| Presentation • Show feedback (`SLPO_feedback`) | On | Local | Show feedback for explicit attempts and crew events. |
 | Cabin • Walk in view direction (`SLPO_viewWalk`) | On | Local | Project movement onto the deck along your view. While free look is active the body axes control walking. Off uses body axes throughout. |
 | Diagnostics • Log release times (`SLPO_debug`) | Off | Local | Record role-neutral transition and deployment timings in the local RPT. |
 

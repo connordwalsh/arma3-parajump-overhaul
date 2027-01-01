@@ -10,6 +10,8 @@ Run a two-door jump from a moving USAF C-130J. Walk the aisle, clip onto the ove
 
 **Seated visibility is limited.** A native seated passenger can lose sight of a standing jumper in first person. The passenger may appear only through an opening. Keep commands on voice and confirm readiness with the people in each line. [Reproduce the issue](docs/Testing.md#cabin-visibility-and-stride).
 
+**Running a stick?** Use the [jumpmaster checks and signals](docs/Jumpmaster.md#checks-and-hand-signals) and the [optional safety assistant](docs/Player.md#assistance-on-red). Readiness is advisory. Each jumper keeps control over changes to their own hook.
+
 **Testing voice mods?** [Passenger intercom](docs/Compatibility.md#passenger-intercom) is an opt-in experiment. Use a separate flight for each provider. The versioned stable source remains [v0.5.0](https://github.com/connordwalsh/arma3-parajump-overhaul/tree/v0.5.0).
 
 ## Using an existing mission
