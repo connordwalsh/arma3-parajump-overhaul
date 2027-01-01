@@ -51,6 +51,26 @@ if (_parent == _from && {!(_work # 2)} && {!(_work # 4)}) then {
     };
     _parent = objectParent _u;
 };
+// A pre-release approval never authorizes a move by itself. Wait only
+// on our own live link, within the original deadline. Respect a veto or
+// a local occupant immediately, including while the receipt is in flight.
+if (_return && {isNull _parent} && {!isNull attachedTo _u} && {attachedTo _u != _from}) exitWith {
+    [_u] call SLPO_fnc_seatLink;
+    _u setVariable ["SLPO_vacancy",nil];
+    _u setVariable ["SLPO_transfer",nil];
+    -1
+};
+private _pending = false;
+if (_return && {!isServer} && {_work # 2} && {isNull _parent} && {!(_work # 7)} && {!(_work # 4)}) then {
+    private _ours = (_offer param [0,-1]) == _ticket;
+    if (_age >= 1.32 || {_ours && {!(_offer # 1)}} || {!(call _available)} ||
+        {attachedTo _u != _from}) then {
+        _work set [4,true];
+    } else {
+        _pending = !_ours || {!(_offer param [3,false])};
+    };
+};
+if (_pending) exitWith {0};
 if (isNull _parent && {_seat >= 0} && {_now >= _work # 3}) then {
     _work set [3,_now+0.24];
     if (_return) then {

@@ -335,3 +335,9 @@ Check a subsequent return to a different, vacant seat independently. A single wr
 Start with the HUD visible. Finish a personal check and a same-side jumpmaster check. Look for the correct name, main and line in a short report below the centre of the view. Trigger an unrelated mission hint. The report should remain readable without blocking controls. Replace the main with another of the same class. The old report should clear. Check again and leave the equipment alone. Expect the report to disappear after roughly four seconds.
 
 Repeat with an empty slot, an ordinary kitbag, a valid main, a door changing state, a new inspection and a closed map after an interruption. Confirm the text fits your interface size and the display stays clear during the actual jump.
+
+### Challenge the last seat check
+
+In an isolated exercise, try three different moments for a competing entry. Use the server's initial confirmation, the actual support GetOut event, then the first server tick after it has sent a positive post-release receipt. Verify the original passenger's seat history on the server and both graphical clients. A refusal should restore standing so the player can request another available position. Keep the aircraft, pilot and observer aboard. Repeat after an ownership change.
+
+The GetOut case and a later request both returned to standing in scripted tests. A separate observer was present for the GetOut test only. Both paths still need visual checks. On the returning client one camera sample moved more than seven metres in aircraft coordinates during the handoff. Measure the entire transfer alongside the final seat, the other passenger's location and the first rendered draw after cancellation. Keep the warning in effect.

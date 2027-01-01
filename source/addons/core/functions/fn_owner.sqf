@@ -45,6 +45,7 @@ if (_stage == 0 || {!alive _u} || {!alive _a} || {lifeState _u == "INCAPACITATED
     };
     if (!isNil {_u getVariable "SLPO_transfer"}) then {
         _u setVariable ["SLPO_transfer",nil];
+        _u setVariable ["SLPO_vacancy",nil];
         if (!isNull _a) then {_u enableCollisionWith _a};
     };
     if (!isNil {_u getVariable "SLPO_warm"}) then {_u setVariable ["SLPO_warm",nil]};

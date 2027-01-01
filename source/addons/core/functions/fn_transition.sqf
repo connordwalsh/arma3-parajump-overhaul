@@ -54,7 +54,7 @@ if (_stage == 4) exitWith {
         _u enableCollisionWith _a;
         ["seated",[],_u] call SLPO_fnc_send;
     } else {
-        if (isNull objectParent _u) then {_u moveInCargo [(_r # 11) # 2,0]};
+        if (isNull objectParent _u && {isNull attachedTo _u}) then {_u moveInCargo [(_r # 11) # 2,0]};
         [_u,_r # 11,_p,_yaw] call SLPO_fnc_pivot;
         ["abort",[],_u] call SLPO_fnc_send;
     };

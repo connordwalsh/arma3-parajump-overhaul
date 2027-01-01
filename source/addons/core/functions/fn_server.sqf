@@ -175,6 +175,16 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
                     _r set [18,[0,_now+1.32] select _empty];
                     _u setVariable ["SLPO_vacancy",[_r # 6,_empty],_peer];
                     if (SLPO_debug) then {diag_log format ["[SLPO] return vacancy %1",[_r # 6,_index,_empty]]};
+                } else {
+                    // The native GetOut can itself cause a competing boarding.
+                    // Issue one new receipt only after seeing this passenger leave
+                    // the original support. Keep watching for a veto until entry.
+                    if (isNull objectParent _u && {(_r param [19,-1]) == _r # 6} &&
+                        {(_r param [22,-1]) != _r # 6} && {!isNull ((_r # 14) # 2)}) then {
+                        _r set [22,_r # 6];
+                        _u setVariable ["SLPO_vacancy",[_r # 6,true,true,true],_peer];
+                        if (SLPO_debug) then {diag_log format ["[SLPO] clear after release %1",[_r # 6,_index,systemTimeUTC]]};
+                    };
                 };
             };
             // Once an actual parent arrives, run the same ticket, owner and

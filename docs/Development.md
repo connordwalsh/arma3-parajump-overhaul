@@ -187,6 +187,8 @@ This handles message order. It cannot reserve an Arma cargo position against ano
 
 For a remote return the server offers a specific cargo index and checks it again on the same ticket. Both checks take place with the original support still under the passenger. The server verifies that support belongs to the requested aircraft. The owner rechecks the index locally, including after the reply. A refusal during this step returns the passenger to standing without issuing a native exit or attaching a bridge. A change of parent during the challenge invalidates the request.
 
+A positive response from the seated phase only allows the jumper to leave the support. During the temporary attachment the server must see the passenger leave native cargo, verify the same ticket and check the exact destination again. It sends the owner a single positive post-release receipt for that ticket while the seat is still empty. The owner can request native entry only while its temporary link is intact. A missing receipt reaches the original timeout, and a local or server occupancy change can still cancel the request. A foreign attachment belongs to its creator and ends this transfer.
+
 Only a confirmed, still-vacant destination can start the usual native transfer. The last vacancy observation and Arma’s acceptance of a cargo position are separate events. A mission script can still change occupancy between them. Inspect actual seat indices on both machines through the whole operation. Keep the in-flight warning in effect.
 
 ### Inspection display lifetime

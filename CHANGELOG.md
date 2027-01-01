@@ -2,6 +2,8 @@
 
 ## Unreleased · 0.6.0-work
 
+- A remote passenger now waits for the server to confirm the seat is still free after leaving the standing support. If another passenger has boarded, the return can cancel before Arma picks another seat. **Avoid airborne reseating.** A large camera jump during the handoff and late external boarding remain release concerns.
+
 - Requested equipment and door checks have a short, read-only display of their own. A mission hint can arrive without replacing the report. Changing the checked equipment or starting another inspection clears the old result.
 
 - A remote jumper stays on the standing support during both checks for a free seat. If a passenger has taken that seat, the jumper can remain in place without starting a seat change. An external boarding request can still race the native transfer. **Avoid returning to a seat in flight.**
