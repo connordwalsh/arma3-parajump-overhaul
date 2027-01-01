@@ -172,3 +172,13 @@ The transition uses the animated character and the normal game camera. Aircraft 
 The [live input adapter](../source/addons/core/functions/fn_motion.sqf) calls [advance](../source/addons/core/functions/fn_advance.sqf) with the actor, trip, local controller state, tick time, elapsed time, forward and lateral axes, then a Boolean indicating whether input is blocked. Omission of the last argument means ordinary unblocked movement. Use the game controls for normal play.
 
 Older fixtures passed a numeric heading at the end. The controller ignores that heading for travel. Only Boolean false, including the default, is eligible to feed automatic departure. Other values clear pending intent for that sample. The authority still makes the final decision. Do not use an old numeric argument to test intentional green-light exits.
+
+### When a seat confirmation arrives first
+
+The client can report `resumeStand` or `seated` before Arma tells the server which object now carries the passenger. While the player has no vehicle parent, [the request handler](../source/addons/core/functions/fn_handle.sqf) stores one confirmation on the current return. The record stays on the server. It carries the ticket and operation, with no new timer or client permission.
+
+[The server](../source/addons/core/functions/fn_server.sqf) consumes that receipt when a parent arrives. It checks the actor, owner and ticket again through the same request handler. Standing requires the original passenger support and the same aircraft. Seated status requires the reserved cargo index. A mismatched parent cannot authorize completion. The normal expiry and interruption checks still apply.
+
+For a cancellation, the existing transition starts from the last cabin position. If the same passenger is already playing the standing idle on that support, the owner leaves it playing. An actual change of pose still uses the normal animation path.
+
+This handles message order. It cannot reserve an Arma cargo position against another script force-boarding a unit between the last vacancy check and the engine’s admission decision.

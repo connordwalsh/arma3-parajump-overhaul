@@ -174,6 +174,15 @@ for "_fi" from (count _world - 1) to 0 step -1 do {
                     if (SLPO_debug) then {diag_log format ["[SLPO] vacancy at release %1",[_r # 6,_index,_empty]]};
                 };
             };
+            // Once an actual parent arrives, run the same ticket, owner and
+            // seat checks as a timely receipt. Consume it even on a mismatch.
+            if (_stage == 4 && {!isNull objectParent _u}) then {
+                private _receipt = _r param [21,[]];
+                if ((_receipt param [0,-1]) == _r # 6) then {
+                    _r set [21,[]];
+                    (localNamespace getVariable "SLPO_queue") pushBack [_u,_a,_receipt # 1,_r # 6,[],_peer];
+                };
+            };
             private _update = false;
             if (_stage in [1,2] && {_hook >= 0} && {unitBackpack _u != _object || {!([_u,_bag] call SLPO_fnc_usable)}}) then {
                 if (SLPO_evaluation) then {[_a,"changed",_r] call SLPO_fnc_evaluate};

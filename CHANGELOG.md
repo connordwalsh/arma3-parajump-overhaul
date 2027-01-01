@@ -2,6 +2,8 @@
 
 ## Unreleased · 0.6.0-work
 
+- The server can now match a return confirmation that arrives before the passenger’s vehicle updates. A cancelled return blends back to standing without restarting an idle pose that is already playing. A competing native seat request can still put a jumper in the wrong seat. **Avoid returning to a seat in flight.**
+
 - The yellow static line now bends through pieces of equal length. It keeps a more consistent width through the fold when walking or changing the webbing detail setting. Cable reach, hooking, release and deployment rules are unchanged.
 
 - Older scripted movement calls that pass a numeric heading no longer interrupt the automatic-jump check. These calls can move a jumper but cannot supply consent for automatic departure.

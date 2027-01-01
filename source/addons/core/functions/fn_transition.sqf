@@ -45,7 +45,8 @@ if (_stage == 4) exitWith {
     private _status = [_u,_ticket,(_r # 11) # 2,_a,_seat] call SLPO_fnc_transfer;
     if (_status == 0) exitWith {_local set [7,false]};
     if (_status == 2) exitWith {
-        [_u,_r # 11,_p,_yaw] call SLPO_fnc_pivot;
+        // Retain the current point. Stage one blends back to the previous
+        // stand when the server accepts the cancellation.
         ["resumeStand",[],_u] call SLPO_fnc_send;
         [_u,_a,"seatCancelled",_a getVariable ["SLPO_board",SLPO_blank],_r] call SLPO_fnc_reason;
     };

@@ -55,6 +55,14 @@ if (_op in ["released","abort","seated","resumeStand"]) exitWith {
         if (_role >= 0) then {[_f,_role] call SLPO_fnc_clear};
         [_f,_r,true] call SLPO_fnc_publish;
     };
+    // The owner's receipt can beat native parent replication to the server.
+    // Keep it on this return only. No permission or timeout is renewed.
+    if (_stage == 4 && {_op in ["resumeStand","seated"]} && {isNull objectParent _u}) exitWith {
+        if (((_r param [21,[]]) param [0,-1]) != _ticket) then {
+            _r set [21,[_ticket,_op]];
+            if (SLPO_debug) then {diag_log format ["[SLPO] parent pending %1 %2",_ticket,_op]};
+        };
+    };
     if (_op == "resumeStand" && {_stage == 4} && {([_u] call SLPO_fnc_plane) == _a} &&
         {objectParent _u == (_r # 14) # 2}) then {
         _r set [1,1];

@@ -311,3 +311,15 @@ In a disposable exercise, keep the ordinary hooked jumper waiting at an open doo
 4. Unhook, hook again and make an eligible exit. Watch the line disappear at commitment. Verify the main visually and record the actual canopy after departure. Repeat on another client and check that changing the local detail did not affect the order of release.
 
 For camera comparisons, keep the pack, aircraft, speed, view and door consistent. Measure vertical movement separately from forward movement. A native third-person camera can rise as the view changes from cargo to freefall. Check the passenger's view for a later position correction independently of the jumper's camera.
+
+### Returning to a seat under contention
+
+**Use a disposable test mission. Keep airborne reseating out of ordinary flights.**
+
+1. Start with a dedicated server and two clients. Give the returning jumper seat 39. Keep a seated observer in another place and record their index. Stand, walk back beside 39 unhooked and request a return.
+2. Record the request ticket, cargo index, vehicle parent, attachment and health at both ends. Compare an unobstructed handback with a scripted rival taking 39 just before and just after dispatch. Test with an empty row and with all earlier places occupied. Keep any mission-owned locks intact.
+3. Log each native GetInMan and GetOutMan event. A transient entry in 41 or any other wrong seat fails even if the script later restores standing. Record the first draw after refusal. Verify that the rival and the observer keep their places.
+4. In a controlled server test, reverse the order of the completion message and the native parent change. Neither message alone should grant control. A stale ticket, an unrelated seat or a missing confirmation must never complete the return. Check death or incapacitation during the wait.
+5. Repeat with a disconnection during the reservation. Wait for the server to see the departure and remove the support and outstanding reservation before reconnecting. Verify a fresh ticket when the replacement boards and stands. Keep engine signature verification enabled.
+
+A hidden native passenger may report a model position at the aircraft origin on another machine. Keep that coordinate separate from visible motion. Confirm the appearance from a fixed independent view.

@@ -154,7 +154,11 @@ if (_ticket != (_local param [0,-1])) then {
     };
     if (_before != _stage || {_until > 0} || {(_local param [17,0]) > 0} || {(_local param [13,""]) != _anim}) then {
         private _phase = if (_stage == 3) then {SLPO_exitPhases select (abs (_start # 0) > SLPO_shortExitX)} else {0};
-        _u switchMove [_anim,_phase,0.18,false];
+        // A refused return can leave the body already standing in this place.
+        // Restarting that idle on cancellation jerks the owner's view.
+        private _held = _before == 4 && {_stage == 1} && {_anim == "SLPO_Idle"} &&
+            {objectParent _u == _pair # 2} && {animationState _u == "slpo_idle"};
+        if (!_held) then {_u switchMove [_anim,_phase,0.18,false]};
     };
     private _straight = _stage == 1 && {_before == 1} && {!_turn};
     if (_straight && {_start distance _p > 0.27}) then {_start = _p; [_u,_pair,_p,_yaw] call SLPO_fnc_pivot};
