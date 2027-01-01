@@ -86,7 +86,7 @@ if (_previous # 1 != _ticket || {_p isNotEqualTo (_previous # 2)} || {_yaw != (_
     private _seconds = [0,0.025,0.48,0,0.31] # _stage;
     if (_new && {_stage == 1}) then {_seconds = 0.30};
     if (_stage == 3) then {
-        _seconds = SLPO_exitTimes select (abs ((_previous # 4) # 0)>1.39);
+        _seconds = SLPO_exitTimes select (abs ((_previous # 4) # 0) > SLPO_shortExitX);
         // A new witness starts at the current endpoint. Never replay a
         // departed passenger's initial step from a fresh snapshot.
         if ((_previous # 13) == 3 && {_new}) then {_seconds = 0};
@@ -97,7 +97,10 @@ if (_previous # 1 != _ticket || {_p isNotEqualTo (_previous # 2)} || {_yaw != (_
     // An initial late snapshot has no prior ticket and must never replay it.
     if (_stage == 3 && {_new} && {_previous # 13 in [1,2]} && {!isDedicated} &&
         {alive _u} && {lifeState _u != "INCAPACITATED"} && {!(_u getVariable ["ACE_isUnconscious",false])} &&
-        {animationState _u != "slpo_exit"}) then {_u switchMove ["SLPO_Exit",0,0.18,false]};
+        {animationState _u != "slpo_exit"}) then {
+        private _phase = SLPO_exitPhases select (abs ((_previous # 4) # 0) > SLPO_shortExitX);
+        _u switchMove ["SLPO_Exit",_phase,0.18,false];
+    };
     _previous set [12,_turn]; _previous set [13,_stage];
     // Hosts are also observers. Only a headless authority can skip the visual turn.
     if (isDedicated && {_stage == 1}) then {_seconds = 0.001};

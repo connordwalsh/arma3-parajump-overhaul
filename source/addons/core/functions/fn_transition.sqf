@@ -15,7 +15,7 @@ if (_stage == 2) then {
 };
 if (_stage == 3) then {
     _end = [_dir*SLPO_exitX,SLPO_doorY,SLPO_deck - 0.25];
-    _total = SLPO_exitTimes select (abs (_start # 0) > 1.39);
+    _total = SLPO_exitTimes select (abs (_start # 0) > SLPO_shortExitX);
     _bearing = _dir * 90;
 };
 if (_stage == 4) then {_end = +(SLPO_seats # _seat); _end set [2,SLPO_deck]};
@@ -101,7 +101,9 @@ if (hasInterface && {_u == player} && {alive _a}) then {
 _u setPosASL _world;
 _u setDir ((getDir _a) + _dir*90);
 _u setVelocity _speed;
-_u switchMove ["HaloFreeFall_non",0,0.12,false];
+// moveOut can insert a standing rifle pose here. Finish the authored
+// pitch on the last supported frames, then enter native flight at full weight.
+_u switchMove ["HaloFreeFall_non",0,1,false];
 _u setVariable ["SLPO_collision",[_a,diag_tickTime + 1.1]];
 if (isNull attachedTo _u && {isNull objectParent _u} && {alive _u} && {!isTouchingGround _u}) then {
     if (_hook == _side && {[_u,_bag] call SLPO_fnc_usable} && {unitBackpack _u == _object}) then {

@@ -32,6 +32,13 @@ def pose(kind,t):
         pitch=8-17*h if hook else 8+23*(1-reach)
         drop=.042 if hook else .042+.32*(1-reach)
         base = V((0,.03,-drop))
+    # Fold into flight after clearing the frame. The rig stays in metres
+    # relative to the same moving origin through the handoff to freefall.
+    air=0.0
+    if kind == 'exit':
+        f=min(1,max(0,(t-.43)/.57))
+        air=f*f*(3-2*f)
+        pitch*=1-air
     matrices = {}
     def place(bone,R,dst):
         matrices[bone] = (R,dst-R@bind[bone])
@@ -64,6 +71,10 @@ def pose(kind,t):
         matrices[shoulder]=matrices['spine3']
         armroot=at(arm,shoulder)
         grip = V((s*0.49,0.148,0.19)) if lean else V((s*.094,.32,.18+reach*.05))
+        if air:
+            # Keep the elbows close until the shoulders have cleared.
+            spread=max(0,(air-.24)/.76)
+            grip=grip.lerp(V((s*(.15+.46*spread),-.05,.82)),air)
         if hook:
             grip = V((s*(.133+.067*h),.30-.23*h,.19+.84*h)) if s==1 else V((s*.10,.29,.11+.38*h))
         if rise:
@@ -92,11 +103,28 @@ def pose(kind,t):
         ankle=V((s*0.186,-0.535-s*0.033,-0.895)) if lean else V((s*(.13-.05*reach),s*.19*(1-reach),-.891+.11*reach))
         if hook or rise:
             ankle=V((s*.145,s*.083+(.22*(1-reach) if rise else 0),-.891))
+        if air:
+            ankle=ankle.lerp(V((s*(.28+.09*s),-.495,-.72)),air)
+            ankle.z+=.112*sin(pi*min(1,air*1.58))
         ankle=solve(thigh,knee,foot,at(thigh,'pelvis'),ankle,V((s*.12,1,0)))
         place(foot,rot(-25*reach if kind == 'exit' else 0),ankle)
         matrices[side+'toebase']=matrices[foot]
         for n in (arm,elbow,thigh,knee):
             matrices[n+'roll']=matrices[n]
+    if air:
+        turn=rot(-87*air)
+        # Trail the boots through the opening before lowering the hips.
+        center=base.lerp(V((0,0,-.802)),air**1.65)
+        matrices={n:(turn@r,turn@(d-base)+center) for n,(r,d) in matrices.items()}
+        # Keep upper cervical extension separate from the torso rotation.
+        parent='spine3'
+        for n,limit in (('neck',65),('neck1',47),('head',26)):
+            r,_=matrices[n]
+            place(n,rot((87-limit)*air)@r,at(n,parent))
+            parent=n
+        # Preserve the unpitched view at the native-looking horizon.
+        r,d=matrices['camera']
+        place('camera',rot(87*air)@r,r@bind['camera']+d)
     return matrices
 
 def write(name,count):
@@ -120,6 +148,6 @@ def write(name,count):
     (out/(name+'.rtm')).write_bytes(data)
     print(name,len(keys),count,len(data))
 write('brace',8)
-write('exit',12)
+write('exit',24)
 write('hook',17)
 write('rise',11)

@@ -152,7 +152,10 @@ if (_ticket != (_local param [0,-1])) then {
         _anim = ["SLPO_Left","SLPO_Right"] select (_mid > _angle);
         _until = _now+SLPO_turnTime;
     };
-    if (_before != _stage || {_until > 0} || {(_local param [17,0]) > 0} || {(_local param [13,""]) != _anim}) then {_u switchMove [_anim,0,0.18,false]};
+    if (_before != _stage || {_until > 0} || {(_local param [17,0]) > 0} || {(_local param [13,""]) != _anim}) then {
+        private _phase = if (_stage == 3) then {SLPO_exitPhases select (abs (_start # 0) > SLPO_shortExitX)} else {0};
+        _u switchMove [_anim,_phase,0.18,false];
+    };
     private _straight = _stage == 1 && {_before == 1} && {!_turn};
     if (_straight && {_start distance _p > 0.27}) then {_start = _p; [_u,_pair,_p,_yaw] call SLPO_fnc_pivot};
     _local = [_ticket,_now,_start,_angle,_start,_angle,0,_straight,_a,_stage,_now,_now,_start,_anim,_hook,[_start,_angle],_angle,_until,_pair,0,_turn,_yaw];

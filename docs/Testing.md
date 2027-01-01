@@ -259,7 +259,7 @@ A controlled 960 × 540 camera comparison placed the upper and lower lens centre
 ### Compare an aircraft on the jumper’s machine and one on another client
 
 1. Fly the same course with an AI pilot and a vanilla main in the solo drill. Repeat with a dedicated server running the pilot. Confirm which machine owns the aircraft at the instant of release. Match equipment, speed, weather, camera and controls on the two doors.
-2. In the moving aircraft's coordinate frame, compare the last attached draw, first detached draw and next draw. Measure the simulation position, drawn body origin, head, camera and aircraft separately. Report the forward and vertical changes and the elapsed milliseconds. The freefall pose can finish blending after the first free frame.
+2. In the moving aircraft's coordinate frame, compare the last attached draw, first detached draw and next draw. Measure the simulation position, drawn body origin, head, camera and aircraft separately. Report the forward and vertical changes and the elapsed milliseconds. Check the full committed step as well as the last two frames. A downward movement at commitment can be missed if you measure only the handoff.
 3. Test for an aircraft hit across the simulated clearance path at 0.18, 0.95 and 1.55 m above the model origin. Check the parent, health, outward velocity, actual canopy and command count. A successful opening alone cannot rule out an obstruction.
 4. Repeat in third person and with a seated observer. Continue the observer trace for at least half a second after separation. Keep any delayed jump in that view separate from the departing player's first two frames.
 
@@ -271,3 +271,30 @@ Run the same check on port and starboard with a waiting jumper already in place.
 - Watch both boots at deck level during entry, steady lean and return. Check the sill and the back of the heel. Let the first jumper remain at the normal mark.
 - Repeat without a pack, with a vanilla pack, then with a T-11 and a loaded front kitbag. Compare whether the rig obscures the first jumper or pushes a hand out of sight.
 - Operate the lights, return inside and have the waiting jumper depart. On a second pass, leave directly from the lean. Record the view, role, door, kit and actual outcome. Treat the actor’s animation state as a timing reference only.
+
+### Compare the whole step with the handoff
+
+Hold the view, aircraft speed, wind, main and equipment constant. Leave from each door as an ordinary jumper. Repeat as a jumpmaster jumping voluntarily from the lean. For each pass, sample from the first committed movement until at least half a second after release.
+
+| Interval | What to record |
+| --- | --- |
+| First movement | Both foot and toe heights above the nominal deck, plus a side view of the actual boots at the sill |
+| Last supported draw | Exit animation phase, head height and body origin relative to the drawn aircraft |
+| First two free draws | Camera changes along the aircraft and vertically, reported separately for each draw and the total |
+| Passenger view | Largest change in the jumper’s drawn position, milliseconds since the owner separated and milliseconds since the passenger saw separation |
+| Opening | Physical clearance, damage, command count and time, actual canopy class, occupant and equipment |
+
+Record still images in a separate visual pass. Screenshot capture can change frame pacing. Selection points can be inside a boot or offset from its sole. Use the image to decide how contact looks. Keep the earlier movement tables as historical comparisons.
+
+#### Scripted first-person checks with the revised exit
+
+An AI pilot flew at about 290 km/h in still air. One local graphical client wore a vanilla parachute. Each value is the camera change from the last attached frame through the second free frame in the aircraft’s drawn coordinate system. The last column measures the opening command from confirmed separation.
+
+| Departure | Forward | Vertical | Opening |
+| --- | ---: | ---: | ---: |
+| Ordinary, port | +0.8 cm | −5.8 cm | 2.402 s |
+| Ordinary, starboard | +3.5 cm | −10.8 cm | 2.404 s |
+| From lean, port | +0.7 cm | −4.1 cm | 2.402 s |
+| From lean, starboard | +3.0 cm | −12.1 cm | 2.404 s |
+
+All four flights reached the end of the step and entered one steerable canopy each. The three simulated clearance checks per frame recorded no hits in 864 tests. A foot reference reached 3.4 cm below nominal floor level at the start of a step. Toe references remained above it. These runs leave a larger height change on the right. Verify the boots from the side and repeat with a remote pilot, a separate observer and a human player before drawing conclusions about how the transition feels.

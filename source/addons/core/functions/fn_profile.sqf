@@ -22,6 +22,11 @@ SLPO_steps = [44,54,65,77,90,107,126,150,178] apply {
     SLPO_gaits apply {_x + _suffix}
 };
 SLPO_exitTimes = [0.63,0.39];
+SLPO_shortExitX = 1.39;
+// The shorter arc begins outside the aisle. Omit only the part of the
+// step that cannot fit before release. Read the actual clip rate once.
+private _exitRate = getNumber (configFile >> "CfgMovesMaleSdr" >> "States" >> "SLPO_Exit" >> "speed");
+SLPO_exitPhases = SLPO_exitTimes apply {if (_exitRate > 0) then {0 max (1 - _x * _exitRate)} else {0}};
 SLPO_exitX = 2.89;
 SLPO_doorY = -2.19;
 SLPO_jamb = 1.57;

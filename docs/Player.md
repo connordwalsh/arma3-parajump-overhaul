@@ -20,7 +20,7 @@ In **immediate mode**, a hooked jumper waiting at the first mark can leave as so
 
 A hooked exit with the same eligible main arms one automatic opening request, normally 2.4 seconds after separation. A prior manual deployment into a canopy cancels that request. Changing or losing the main invalidates it. **An unhooked jump gets no automatic opening from this addon.**
 
-Your first-person view can still drop sharply as your body pitches into freefall. Someone watching from the cabin may see a delayed position change. Check that you actually entered the expected canopy. If you have no canopy, use the normal game or provider deployment controls. Fly the canopy using its own controls, land clear of other jumpers and check your weapon, chest load and reserve. A spent main may be gone. Fit a fresh one before a new jump.
+Your view now lowers with the exit motion. Expect a small change as native freefall takes over. A larger drop or a visible jump back toward the aircraft is worth reporting. Someone watching from the cabin may see a delayed position change. Check that you actually entered the expected canopy. If you have no canopy, use the normal game or provider deployment controls. Fly the canopy using its own controls, land clear of other jumpers and check your weapon, chest load and reserve. A spent main may be gone. Fit a fresh one before a new jump.
 
 ## If an action is missing
 
